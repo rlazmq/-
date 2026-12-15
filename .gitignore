@@ -228,6 +228,7 @@ artifacts/
 web/node_modules/
 web/dist/
 web/.vite/
+.wrangler/
 .pytest_cache/
 __pycache__/
 *.pyc

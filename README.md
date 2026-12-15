@@ -83,6 +83,22 @@ npm run dev       # http://localhost:3000
 
 대시보드는 `web/public/data/*.json`을 실행 시 `fetch`로 읽습니다. 큰 모델 JSON을 번들에 넣지 않으며, Vite `base: './'` 설정으로 정적 호스팅 하위 경로에서도 동작합니다. 파일을 `index.html`로 직접 열면 `fetch`가 막히므로 반드시 개발 서버나 정적 서버로 실행하세요. 데이터를 다시 만들었다면 `python -m memristor_ai.cli export-web` 후 브라우저를 새로고침합니다.
 
+### 공개 배포
+
+Freebuff Sites(Cloudflare Workers Static Assets)로 배포되어 있습니다.
+
+- 운영: https://memristor-ai-gauge-lab-nlzcy3.freebuff.site
+- 미리보기: https://memristor-ai-gauge-lab-nlzcy3-preview.freebuff.site
+
+배포 대상은 `web/dist/`의 빌드 산출물뿐입니다. `sites/worker.js`는 `env.ASSETS.fetch(request)`로 정적 자산을 서비스하고, `sites/manifest.json`은 업로드할 Worker 모듈과 자산 폴더를 지정합니다. 사이트 ID는 `sites/site-id.txt`에 있습니다. 로컬 workerd 검증은 프로젝트 루트에서 다음과 같이 실행합니다.
+
+```bash
+npm --prefix web run build
+npx wrangler@4 dev --config sites/wrangler.jsonc
+```
+
+웹 소스를 수정한 뒤에는 `web/dist/`를 다시 빌드하고 Freebuff Sites로 재배포해야 공개 주소에 반영됩니다. Python 재실험 결과를 반영하려면 `export-web` 후 다시 빌드합니다.
+
 ### 테스트
 
 ```bash
@@ -272,6 +288,11 @@ web/
   src/screens/                  5개 화면 컴포넌트
   src/test/parity.test.ts       Python–TypeScript 일치 테스트
   public/data/                  대시보드가 fetch로 읽는 JSON (Python export-web 산출물)
+sites/
+  worker.js                     정적 자산 서비스 Worker (env.ASSETS.fetch)
+  manifest.json                 Freebuff Sites 배포 manifest
+  wrangler.jsonc                로컬 workerd 테스트 설정
+  site-id.txt                   배포 사이트 ID
 ```
 
 `web/public/data/`의 6개 파일:
