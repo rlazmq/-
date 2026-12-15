@@ -85,10 +85,13 @@ npm run dev       # http://localhost:3000
 
 ### 공개 배포
 
-Freebuff Sites(Cloudflare Workers Static Assets)로 배포되어 있습니다.
+같은 대시보드를 GitHub Pages와 Freebuff Sites에서 제공합니다.
 
-- 운영: https://memristor-ai-gauge-lab-nlzcy3.freebuff.site
-- 미리보기: https://memristor-ai-gauge-lab-nlzcy3-preview.freebuff.site
+- GitHub Pages: https://rlazmq.github.io/-/ (화면 경로: `#/principle`, `#/draw`, `#/compare`, `#/health`, `#/results`)
+- Freebuff Sites 운영: https://memristor-ai-gauge-lab-nlzcy3.freebuff.site
+- Freebuff Sites 미리보기: https://memristor-ai-gauge-lab-nlzcy3-preview.freebuff.site
+
+GitHub Pages는 `main`에 푸시하면 `.github/workflows/pages.yml`이 `web` 테스트와 빌드를 거쳐 `web/dist`를 자동 배포합니다. 저장소 Settings → Pages의 Source는 GitHub Actions로 설정되어 있어야 합니다.
 
 배포 대상은 `web/dist/`의 빌드 산출물뿐입니다. `sites/worker.js`는 `env.ASSETS.fetch(request)`로 정적 자산을 서비스하고, `sites/manifest.json`은 업로드할 Worker 모듈과 자산 폴더를 지정합니다. 사이트 ID는 `sites/site-id.txt`에 있습니다. 로컬 workerd 검증은 프로젝트 루트에서 다음과 같이 실행합니다.
 
@@ -97,7 +100,7 @@ npm --prefix web run build
 npx wrangler@4 dev --config sites/wrangler.jsonc
 ```
 
-웹 소스를 수정한 뒤에는 `web/dist/`를 다시 빌드하고 Freebuff Sites로 재배포해야 공개 주소에 반영됩니다. Python 재실험 결과를 반영하려면 `export-web` 후 다시 빌드합니다.
+웹 소스를 수정하면 `main` 푸시 시 GitHub Pages에 자동 배포됩니다. Freebuff Sites 주소에도 반영하려면 `web/dist/`를 다시 빌드하고 Freebuff Sites로 재배포해야 합니다. Python 재실험 결과를 반영하려면 `export-web` 후 다시 빌드합니다.
 
 ### 테스트
 
