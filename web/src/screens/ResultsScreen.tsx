@@ -228,7 +228,7 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
     <div className="space-y-8 sm:space-y-10">
       <SectionTitle
         title="연구 결과 — 숫자로 확인하는 판정 불안정성"
-        description="실험 1~4와 최종 평가의 핵심 수치입니다. Python이 생성한 JSON을 그대로 표시합니다."
+        description="실험 1~4와 최종 평가의 핵심 수치입니다."
         right={
           <div className="flex flex-wrap gap-2">
             <Badge tone="teal">Python 결과 JSON</Badge>
@@ -246,9 +246,9 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
           value={pct(tm.baseline_memristor_clean_accuracy, 2)}
           hint={
             <>
-              일반 float {pct(tm.plain_float_accuracy, 2)} · 양자화 차이 {signedPp(tm.quantization_accuracy_gap_pp)}
+              일반 float {pct(tm.plain_float_accuracy, 2)} · 양자화 {signedPp(tm.quantization_accuracy_gap_pp)} · 편차 고려 모델 {pct(tm.variation_aware_memristor_clean_accuracy, 2)}
               <br />
-              공식 MNIST test 10,000장 · 편차 고려 모델 {pct(tm.variation_aware_memristor_clean_accuracy, 2)}
+              공식 MNIST test 10,000장
             </>
           }
         />
@@ -262,11 +262,7 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
             </span>
           }
           hint={
-            <>
-              평균 읽기 정확도 {pct(read5.accuracy_read_mean, 2)} · 반복 뒤집힘 {pct(read5.flip_rate, 1)}
-              <br />
-              같은 칩에서 다시 읽으면 줄어드는 변동이 있습니다.
-            </>
+            <>평균 읽기 {pct(read5.accuracy_read_mean, 2)} · 반복 뒤집힘 {pct(read5.flip_rate, 1)}</>
           }
         />
         <HeadlineCard
@@ -276,8 +272,6 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
             <>
               반복 뒤집힘 <b className="text-teal-700">{pct(device5.flip_rate, 1)}</b> · 칩 불일치{' '}
               <b className="text-amber-800">{pct(device5.chip_disagreement_rate, 1)}</b>
-              <br />
-              반복은 안정적이지만 칩이 바뀌면 판정이 달라집니다.
             </>
           }
         />
@@ -285,11 +279,7 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
           label={`실험 2 · 둘 다 5% 최고 정확도 (${strategyName(bestBoth5[0])})`}
           value={pct(bestBoth5[1].accuracy, 2)}
           hint={
-            <>
-              고정 1회 {pct(both5Fixed1?.accuracy, 2)} → {pct(bestBoth5[1].accuracy, 2)} · 평균 {bestBoth5[1].mean_reads.toFixed(1)}회 읽기
-              <br />
-              같은 조건에서 적응형은 {pct(both5Exp2.methods.adaptive?.accuracy, 2)} (평균 {both5Exp2.methods.adaptive?.mean_reads.toFixed(2)}회)
-            </>
+            <>고정 1회 {pct(both5Fixed1?.accuracy, 2)} → {pct(bestBoth5[1].accuracy, 2)} · 평균 {bestBoth5[1].mean_reads.toFixed(1)}회</>
           }
         />
       </div>
@@ -300,7 +290,7 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
           <div>
             <h3 className="font-display text-[18px] font-bold leading-[1.4] tracking-[-0.015em] text-ink-900">편차가 판정을 어떻게 흔드는가</h3>
             <p className="mt-1 max-w-3xl text-xs leading-5 text-slate-500">
-              검증 이미지 10,000장에서 읽기 편차와 소자 간 편차를 각각, 그리고 함께 키운 결과입니다.
+              읽기 편차와 소자 간 편차를 각각, 그리고 함께 키운 결과입니다.
             </p>
           </div>
           <Badge tone="slate">10,000장 · 주 칩 10회 · 비교 칩 10개</Badge>
@@ -356,7 +346,7 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
                 <p className="text-sm font-bold text-slate-800">반복 뒤집힘 vs 상대 편차</p>
-                <p className="mt-0.5 text-[11px] text-slate-500">10회 반복 중 판정이 모두 같지 않은 비율</p>
+                <p className="mt-0.5 text-[11px] text-slate-500">10회 중 판정이 갈린 비율</p>
               </div>
               <LegendDots
                 items={[
@@ -400,7 +390,8 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
           </div>
         </div>
 
-        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <Fold label="편차 5% 요약과 클리핑">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <div className="border-t-2 border-t-[#6f97e8] pt-3 text-xs leading-5 text-slate-700">
             <p className="font-bold">읽기 편차 5%</p>
             <p className="mt-1">
@@ -425,7 +416,8 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
             </p>
             <p className="text-slate-500">반복 뒤집힘 {pct(both5Exp1.flip_rate, 1)} · 칩 불일치 {pct(both5Exp1.chip_disagreement_rate, 1)}</p>
           </div>
-        </div>
+          </div>
+        </Fold>
 
         <Fold label="실험 1 조건 18개 전체 표 (정확도 · 뒤집힘 · 칩 불일치 · 클리핑)" openLabel="표 접기">
           <div className="overflow-x-auto rounded-lg border border-[#e4e7ec]">
@@ -480,7 +472,7 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
           <div>
             <h3 className="font-display text-[18px] font-bold leading-[1.4] tracking-[-0.015em] text-ink-900">어떤 대응 전략이 효과가 있는가</h3>
             <p className="mt-1 max-w-3xl text-xs leading-5 text-slate-500">
-              검증 이미지 10,000장을 5개 가상 칩에서 10회씩(총 50,000회) 비교했습니다.
+              검증 이미지 10,000장을 5개 칩에서 10회씩 비교했습니다.
             </p>
           </div>
           <Badge tone="slate">5칩 × 10회 · 최대 5번 읽기</Badge>
@@ -500,7 +492,7 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
                 <p className="text-sm font-bold text-slate-800">정확도 vs 상대 편차 — {MODE_LABELS[exp2Mode]}</p>
-                <p className="mt-0.5 text-[11px] text-slate-500">주요 4개 전략. 고정 3회·5회는 오른쪽 표에서 확인할 수 있습니다.</p>
+                <p className="mt-0.5 text-[11px] text-slate-500">주요 4개 전략</p>
               </div>
               <LegendDots
                 items={EXP2_LINE_METHODS.map((m) => ({ label: METHOD_SHORT[m], color: METHOD_COLORS[m] }))}
@@ -591,10 +583,6 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
                 </tbody>
               </table>
             </div>
-            <p className="mt-2.5 text-[11px] leading-5 text-slate-500">
-              고정 1회 {pct(exp2Cond.methods.fixed_1?.accuracy, 1)} → 적응형 {pct(exp2Cond.methods.adaptive?.accuracy, 1)} ({exp2Cond.methods.adaptive?.mean_reads.toFixed(2)}회) →
-              편차 고려+3회 {pct(exp2Cond.methods.variation_aware_fixed_3?.accuracy, 1)} ({exp2Cond.methods.variation_aware_fixed_3?.mean_reads.toFixed(1)}회)
-            </p>
           </div>
         </div>
 
@@ -612,7 +600,7 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
           <div>
             <h3 className="font-display text-[18px] font-bold leading-[1.4] tracking-[-0.015em] text-ink-900">변동을 나누고 판정 일치도를 보다</h3>
             <p className="mt-1 max-w-3xl text-xs leading-5 text-slate-500">
-              1,500회 판정 여유를 네 성분으로 나누고 κ로 일치도를 요약했습니다. 대표 조건 4개를 표시합니다.
+              1,500회 판정 여유를 네 성분으로 나누고 κ로 요약했습니다.
             </p>
           </div>
           <Badge tone="slate">1,500회 · ANOVA · κ</Badge>
@@ -623,7 +611,7 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
                 <p className="text-sm font-bold text-slate-800">조건별 분산 기여 (%) — 100% 누적</p>
-                <p className="mt-0.5 text-[11px] text-slate-500">판정 여유(1등−2등) 분산을 네 성분으로 분해</p>
+                <p className="mt-0.5 text-[11px] text-slate-500">판정 여유 분산의 네 성분 기여</p>
               </div>
               <LegendDots
                 items={[
@@ -692,9 +680,9 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
             </div>
             {exp3Read5 && exp3Device5 && (
               <p className="mt-3 rounded-lg border border-[#eceef2] bg-[#f7f8fa] p-3.5 text-xs leading-5 text-slate-600">
-                <span className="font-semibold text-slate-800">진단이 갈리는 지점:</span> 읽기 5%는 반복 우세(
-                <b className="num">{pct(exp3Read5.shares_of_gauge.repeat, 1)}</b>), 소자 간 5%는 칩 관련 우세(
-                <b className="num">{pct(exp3Device5.shares_of_gauge.chip_related, 1)}</b>)입니다.
+                <span className="font-semibold text-slate-800">진단이 갈리는 지점</span> · 읽기 5%는 반복 우세{' '}
+                <b className="num">{pct(exp3Read5.shares_of_gauge.repeat, 1)}</b> · 소자 간 5%는 칩 관련 우세{' '}
+                <b className="num">{pct(exp3Device5.shares_of_gauge.chip_related, 1)}</b>
               </p>
             )}
           </div>
@@ -717,7 +705,7 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
           <div>
             <h3 className="font-display text-[18px] font-bold leading-[1.4] tracking-[-0.015em] text-ink-900">3σ 재판정 규칙 — 애매하면 다시 읽기</h3>
             <p className="mt-1 max-w-3xl text-xs leading-5 text-slate-500">
-              첫 읽기 여유가 3σ보다 작으면 최대 5회까지 더 읽어 다수결합니다. 공식 test 10,000장, 칩 5개 × 10회 기준입니다.
+              첫 읽기 여유가 3σ보다 작으면 최대 5회까지 더 읽습니다. 공식 test 10,000장 기준입니다.
             </p>
           </div>
           <Badge tone="slate">test 10,000장 · 최대 5회</Badge>
@@ -736,17 +724,14 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
           <div className="border-t-2 border-t-[#c2403a] pt-3">
             <p className="text-[11px] font-semibold text-rose-900/70">3σ 재판정 임계값 ({exp4Cond.sigma_multiplier}×σ_repeat)</p>
             <p className="num mt-1.5 text-2xl font-semibold text-rose-900">{exp4Cond.three_sigma_threshold.toFixed(3)}</p>
-            <p className="mt-1 text-[11px] text-rose-900/60">이 값보다 작으면 더 읽습니다.</p>
           </div>
           <div className="border-t border-[#d9dde4] pt-3">
             <p className="text-[11px] font-semibold text-slate-500">검증 조정 적응형 임계값</p>
             <p className="num mt-1.5 text-2xl font-semibold text-ink-900">{exp4Cond.validation_tuned_threshold.toFixed(3)}</p>
-            <p className="mt-1 text-[11px] text-slate-500">검증 데이터에서 고른 기준</p>
           </div>
           <div className="border-t border-[#d9dde4] pt-3">
             <p className="text-[11px] font-semibold text-slate-500">실험 3에서 가져온 σ_repeat</p>
             <p className="num mt-1.5 text-2xl font-semibold text-teal-700">{exp4Cond.sigma_repeat_from_exp3.toFixed(3)}</p>
-            <p className="mt-1 text-[11px] text-slate-500">실험 3 반복성 표준편차</p>
           </div>
           <div className="border-t border-[#d9dde4] pt-3">
             <p className="text-[11px] font-semibold text-slate-500">재판정 상한 · 결정 횟수</p>
@@ -760,7 +745,6 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
                 <p className="text-sm font-bold text-slate-800">정확도 vs 상대 편차 — {MODE_LABELS[exp4Mode]}</p>
-                <p className="mt-0.5 text-[11px] text-slate-500">{exp4.max_reads - 1}회 추가 읽기 상한, 세 전략 비교</p>
               </div>
               <LegendDots items={EXP4_LINE_METHODS.map((m) => ({ label: METHOD_SHORT[m], color: METHOD_COLORS[m] }))} />
             </div>
@@ -799,7 +783,6 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
                 <p className="text-sm font-bold text-slate-800">평균 읽기 횟수 vs 상대 편차 — {MODE_LABELS[exp4Mode]}</p>
-                <p className="mt-0.5 text-[11px] text-slate-500">첫 읽기 + 추가 재판정 평균 횟수</p>
               </div>
               <LegendDots items={EXP4_LINE_METHODS.map((m) => ({ label: METHOD_SHORT[m], color: METHOD_COLORS[m] }))} />
             </div>
@@ -934,7 +917,7 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
             <div>
               <h3 className="font-display text-[18px] font-bold leading-[1.4] tracking-[-0.015em] text-ink-900">최종 평가 — 0% 편차에서 모델 자체의 성능</h3>
               <p className="mt-1 text-xs leading-5 text-slate-500">
-                공식 MNIST test 10,000장, 0% 편차. 학습·조기 종료·임계값 조정·난이도 선정에 쓰지 않은 데이터입니다.
+                공식 MNIST test 10,000장, 0% 편차.
               </p>
             </div>
             <Badge tone="teal"><CheckCircle2 className="h-3 w-3" /> 미사용 test 분리</Badge>
@@ -988,7 +971,6 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
 
           <div className="mt-4 rounded-lg border border-[#ecd6b4] bg-[#fdf6ea] p-4">
             <p className="text-sm font-bold text-amber-950">검증된 소자 물리 모델이 아직 없습니다</p>
-            <p className="mt-1.5 text-xs leading-5 text-[#6b4414]">검증되지 않은 수치는 계산에 쓰지 않고 보류했습니다.</p>
             <Fold label="보류 이유와 임시 값" className="!mt-3 !border-[#ecd6b4]">
               <div className="space-y-2 text-[12px] leading-[1.75] text-[#6b4414]">
                 <p>{exp5.note}</p>

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { ArrowRight, Grid3X3, RotateCcw, Zap } from 'lucide-react';
-import { Badge, Card, Fold, KeyValue, SectionTitle } from '../components/ui';
+import { Badge, Card, Fold, SectionTitle } from '../components/ui';
 import { cn } from '../lib/format';
 import type { ModelsFile } from '../lib/types';
 
@@ -62,7 +62,7 @@ export function PrincipleScreen({ modelsFile }: { modelsFile: ModelsFile }) {
     <div className="space-y-8 sm:space-y-10">
       <SectionTitle
         title="멤리스터는 어떻게 곱셈과 덧셈을 하는가"
-        description="전도도에 전압을 곱해 전류를 모으면 곱셈과 덧셈이 동시에 됩니다. 전도도는 모두 1.4–3.5 mS, 64단계 격자의 예시값입니다."
+        description="전압과 전도도를 곱해 전류를 모으면 곱셈과 덧셈이 됩니다."
         right={<Badge tone="teal">잠정 설정 · 1.4–3.5 mS · 64단계</Badge>}
       />
 
@@ -93,9 +93,6 @@ export function PrincipleScreen({ modelsFile }: { modelsFile: ModelsFile }) {
               <span className="font-normal text-slate-500">=</span>
               <span className="text-accent-amber">{current.toFixed(3)} mA</span>
             </div>
-            <p className="mt-2 text-xs leading-5 text-slate-500">
-              전압 단위 V, 전도도 단위 mS를 쓰면 전류는 자동으로 mA가 됩니다. (V × mS = mA)
-            </p>
           </div>
 
           <div className="mt-5 space-y-4">
@@ -207,9 +204,6 @@ export function PrincipleScreen({ modelsFile }: { modelsFile: ModelsFile }) {
                 <span>= {exampleSum.toFixed(3)} mA</span>
               </div>
             </div>
-            <p className="mt-2.5 text-[11.5px] leading-[1.7] text-slate-500">
-              3.00 mS(레벨 48)와 1.40 mS(레벨 0)는 모두 64단계 격자 값입니다.
-            </p>
           </div>
         </Card>
 
@@ -257,17 +251,15 @@ export function PrincipleScreen({ modelsFile }: { modelsFile: ModelsFile }) {
                   <p className="text-slate-500">→ 가장 가까운 64단계 레벨로 반올림</p>
                 </div>
               </div>
-              <div className="border-t border-[#e4e7ec] pt-3">
-                <p className="text-[12.5px] font-semibold text-ink-900">왜 차이를 쓰나</p>
-                <p className="mt-1.5 text-xs leading-5 text-slate-600">
-                  기준값을 빼면 양수·음수 가중치를 모두 표현할 수 있습니다. 두 소자에 편차가 생기면 차이에 오차가 더해집니다.
-                </p>
-              </div>
             </div>
           </div>
 
-          <Fold label="행렬 곱셈 연결과 시뮬레이터 가정">
+          <Fold label="원리 보충: 차이를 쓰는 이유 · 행렬 곱셈 · 가정">
             <div className="space-y-2">
+              <p>
+                <b className="text-slate-700">왜 차이를 쓰나.</b> 두 전도도의 차이에서 공통 기준값을 빼면 양수·음수 가중치를 모두 표현할 수 있습니다. 단, 두 소자에 서로 다른 편차가
+                생기면 차이에 오차가 더해집니다. 전압은 V, 전도도는 mS, 전류는 mA 단위를 씁니다.
+              </p>
               <p>
                 <b className="text-slate-700">행렬 곱셈과의 연결.</b> 입력 xᵢ를 전압 Vᵢ = xᵢ · V_read로 바꾸면 한 열의 전류는 <span className="font-mono">I_j = Σᵢ Vᵢ(G₊,ij − G₋,ij)</span>입니다. 전류를
                 읽어 정해진 이득으로 나누면 <span className="font-mono">Σᵢ wᵢⱼxᵢ</span>라는 가중합이 됩니다.
@@ -287,7 +279,7 @@ export function PrincipleScreen({ modelsFile }: { modelsFile: ModelsFile }) {
             <div>
               <h3 className="font-display text-[18px] font-bold leading-[1.4] tracking-[-0.015em] text-ink-900">교차 어레이에서 3개 전압 × 2개 출력 열 계산하기</h3>
               <p className="mt-1.5 max-w-3xl text-sm leading-6 text-slate-500">
-                전압을 바꾸면 각 셀 전류, 열 합, 차동 출력이 다시 계산됩니다. 전도도는 모두 예시값입니다.
+                전압을 바꾸면 각 셀 전류와 차동 출력이 다시 계산됩니다.
               </p>
             </div>
             <div className="flex items-center gap-2 rounded-lg border border-[#e8eaef] px-3 py-1.5">
@@ -373,7 +365,6 @@ export function PrincipleScreen({ modelsFile }: { modelsFile: ModelsFile }) {
                     <div key={row} className="contents">
                       <div className="flex flex-col justify-center border-t border-[#d3dcea] px-1 pt-2.5">
                         <span className="num text-[13px] font-semibold text-accent-blue">{INPUT_LABELS[row]} = {voltages[row].toFixed(2)} V</span>
-                        <span className="mt-1 text-[11px] text-slate-500">입력 뉴런 {row + 1}의 전압</span>
                       </div>
                       {columnResults.map(({ col, deltaG, productTerms }) => (
                         <div key={`${row}-${col.id}`} className="border-t border-[#eceef2] px-1 pt-2.5">
@@ -473,25 +464,6 @@ export function PrincipleScreen({ modelsFile }: { modelsFile: ModelsFile }) {
         </div>
       </Card>
 
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-        <Card>
-          <h4 className="font-display text-[16px] font-bold leading-[1.45] text-ink-900">이 화면에서 확인할 것</h4>
-          <ul className="mt-2 space-y-2 text-[13px] leading-6 text-slate-600">
-            <li>• 전도도가 2배가 되면 전류도 2배가 됩니다. (곱셈)</li>
-            <li>• 한 열의 전류는 모두 더해집니다. (덧셈)</li>
-            <li>• G₊보다 G₋가 크면 차동 출력이 음수가 됩니다. (음수 가중치)</li>
-          </ul>
-        </Card>
-        <Card>
-          <h4 className="font-display text-[16px] font-bold leading-[1.45] text-ink-900">단위 약속</h4>
-          <div className="mt-3 space-y-1">
-            <KeyValue label="전압">V</KeyValue>
-            <KeyValue label="전도도">mS</KeyValue>
-            <KeyValue label="전류">mA = V × mS</KeyValue>
-          </div>
-          <p className="mt-2 text-[12px] leading-5 text-slate-500">예: 0.1 V × 3.0 mS = 0.30 mA</p>
-        </Card>
-      </div>
     </div>
   );
 }

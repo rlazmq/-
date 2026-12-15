@@ -234,9 +234,6 @@ function BlindCasePanel({
       {/* Guess panel */}
       <div className="border-t border-[#e4e7ec] pt-5 xl:col-span-5 xl:border-l xl:border-t-0 xl:border-l-[#e4e7ec] xl:pl-6 xl:pt-0">
         <h4 className="font-display text-[15px] font-bold leading-[1.45] tracking-[-0.01em] text-ink-900">이 세트의 편차, 무엇이 얼마나 클까요?</h4>
-        <p className="mt-1.5 text-xs leading-5 text-slate-500">
-          왼쪽 자료만 보고 편차 종류와 크기를 고르세요. 제출 후 정답이 공개됩니다.
-        </p>
 
         <div className="mt-4">
           <p className="mb-1.5 text-[11px] font-semibold text-slate-600">1. 편차 종류</p>
@@ -276,7 +273,6 @@ function BlindCasePanel({
               </button>
             ))}
           </div>
-          <p className="mt-1.5 text-[11px] text-slate-500">low 1~2% · medium 5~10% · high 20%</p>
         </div>
 
         {!revealed ? (
@@ -327,9 +323,6 @@ function BlindCasePanel({
                 </div>
               </div>
             </div>
-            <p className="text-[11px] leading-[1.65] text-slate-500">
-              low 1~2% · medium 5~10% · high 20% (상대 표준편차)
-            </p>
           </div>
         )}
       </div>
@@ -440,7 +433,7 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
     <div className="space-y-8 sm:space-y-10">
       <SectionTitle
         title="AI 칩 건강검진 — 판정 불안정성 진단"
-        description="1,500회 판정 여유로 변동이 읽기와 칩 중 어디서 오는지 진단하고, 같은 조건의 실험 2 근거로 대응을 제안합니다."
+        description="1,500회 판정 여유로 변동의 원인을 진단하고, 실험 2 근거로 대응을 제안합니다."
         right={
           <div className="flex flex-wrap gap-2">
             <Badge tone="slate">30장 × 10칩 × 5회</Badge>
@@ -458,41 +451,31 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
           value={condition.percent_study_variation_gauge.toFixed(1)}
           unit="%"
           tone={gaugeClass === 'red' ? 'red' : gaugeClass === 'amber' ? 'amber' : 'teal'}
-          hint={`Gauge 분산 기여 ${condition.percent_contribution.gauge.toFixed(1)}%`}
         />
         <StatCard
           label="반복성 σ_repeat"
           value={condition.sigma.repeat.toFixed(3)}
           tone="teal"
-          hint="반복 읽기 때 생기는 표준편차"
         />
         <StatCard
           label="칩 관련 σ"
           value={condition.sigma.chip_related.toFixed(3)}
           tone="amber"
-          hint="칩 간 + 칩×사진 상호작용"
         />
         <StatCard
           label="판정 능력 지수 SNR"
           value={condition.capability_index_snr !== null ? condition.capability_index_snr.toFixed(2) : '—'}
           tone="blue"
-          hint={
-            condition.distinct_categories_ndc !== null
-              ? `σ_image / σ_gauge · ndc ${condition.distinct_categories_ndc.toFixed(1)}`
-              : 'Gauge 분산이 0이라 정의 불가'
-          }
         />
         <StatCard
           label="반복 뒤집힘"
           value={pct(jm.flip_rate_within_chip, 1)}
           tone={jm.flip_rate_within_chip === 0 ? 'teal' : jm.flip_rate_within_chip >= 0.2 ? 'red' : 'amber'}
-          hint="5회 판정이 갈린 셀"
         />
         <StatCard
           label="칩 불일치"
           value={pct(jm.chip_disagreement_rate_chip_majority, 1)}
           tone={jm.chip_disagreement_rate_chip_majority === 0 ? 'teal' : jm.chip_disagreement_rate_chip_majority >= 0.2 ? 'red' : 'amber'}
-          hint="다수결이 갈린 이미지"
         />
       </div>
 
@@ -502,9 +485,7 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
           <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
             <div>
               <h3 className="font-display text-[18px] font-bold leading-[1.4] tracking-[-0.015em] text-ink-900">판정 여유의 분산을 네 성분으로 나누기</h3>
-              <p className="mt-1 text-xs leading-5 text-slate-500">
-                관측값은 판정 여유(1등 − 2등 확률)입니다. 성분별 분산과 전체 기여도를 봅니다.
-              </p>
+              <p className="mt-1 text-xs leading-5 text-slate-500">관측값 = 판정 여유(1등 − 2등 확률)</p>
             </div>
             <Badge tone="slate">{condition.condition_id}</Badge>
           </div>
@@ -603,6 +584,10 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
             <p className="mt-2">
               관측값 = 판정 여유(소프트맥스 1등 − 2등). 균형 이원 확률효과 ANOVA를 쓰고, 음의 분산 추정은 0으로 절단합니다. %GRR = 100·σ_gauge/σ_total, Gauge 분산 기여 = 100·σ²_gauge/σ²_total입니다.
             </p>
+            <p>
+              지표 뜻: Gauge R&amp;R = 100·σ_gauge/σ_total · 반복성 σ_repeat = 같은 칩 반복 읽기의 표준편차 · 칩 관련 σ = √(σ²_칩 + σ²_상호작용) · SNR = σ_image/σ_gauge · 반복
+              뒤집힘 = 5회 판정이 갈린 셀 비율 · 칩 불일치 = 10개 칩 다수결이 갈린 이미지 비율입니다.
+            </p>
           </Fold>
         </Card>
 
@@ -610,9 +595,7 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
           <div className="flex items-start justify-between gap-3">
             <div>
               <h3 className="font-display text-[18px] font-bold leading-[1.4] tracking-[-0.015em] text-ink-900">Gauge 변동은 어디서 오는가</h3>
-              <p className="mt-1 text-xs leading-5 text-slate-500">
-                Gauge 변동 안에서 각 성분이 차지하는 비중입니다.
-              </p>
+              <p className="mt-1 text-xs leading-5 text-slate-500">Gauge 변동 안의 성분별 비중입니다.</p>
             </div>
             <Badge tone={diagnosisTone(rec.diagnosis)}>{rec.diagnosis_ko}</Badge>
           </div>
@@ -701,7 +684,7 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
         <div className="mt-6 grid grid-cols-1 gap-x-6 gap-y-6 sm:grid-cols-2 xl:grid-cols-4">
           <KappaCard
             title="같은 칩 반복 간 일치"
-            subtitle="Fleiss' κ 평균 — 칩마다 30장 × 5회 반복, 10개 칩 평균"
+            subtitle="10개 칩 평균 · 칩마다 30장 × 5회"
             kappa={kappa.within_chip.mean_fleiss_kappa}
             interpretation={kappa.within_chip.mean_fleiss_kappa !== null ? kappa.within_chip.interpretation_ko : null}
             detail={
@@ -712,7 +695,7 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
           />
           <KappaCard
             title="칩 간 일치 — Fleiss"
-            subtitle="이미지 30개 × 평가자 10칩(다수결 라벨)"
+            subtitle="30장 × 10칩 다수결"
             kappa={kappa.between_chip.fleiss_kappa.kappa}
             interpretation={kappa.between_chip.fleiss_kappa.kappa !== null ? kappa.between_chip.fleiss_kappa.interpretation_ko ?? null : null}
             detail={
@@ -723,7 +706,7 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
           />
           <KappaCard
             title="칩 간 쌍별 일치 — Cohen"
-            subtitle="45개 칩 쌍 각각의 Cohen's κ 평균"
+            subtitle="45개 칩 쌍 평균"
             kappa={kappa.between_chip.pairwise_cohen.kappa}
             interpretation={kappa.between_chip.pairwise_cohen.kappa !== null ? kappa.between_chip.pairwise_cohen.interpretation_ko ?? null : null}
             detail={
@@ -734,7 +717,7 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
           />
           <KappaCard
             title="정답 대비 일치 — Cohen"
-            subtitle="칩별 다수결 판정과 실제 정답의 일치, 10개 칩 평균"
+            subtitle="10개 칩 평균 · 다수결 vs 정답"
             kappa={kappa.against_truth.mean_cohen_kappa}
             interpretation={kappa.against_truth.mean_cohen_kappa !== null ? '정답 대비' : null}
             detail={`칩별 κ 범위 ${fmtKappa(kappa.against_truth.min_chip_kappa)} ~ ${fmtKappa(kappa.against_truth.max_chip_kappa)} · 풀링 다수결 정확도 ${pct(kappa.against_truth.pooled_majority_accuracy, 1)}`}
@@ -759,7 +742,7 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
           <div>
             <h3 className="font-display text-[18px] font-bold leading-[1.4] tracking-[-0.015em] text-ink-900">진단에 따른 대응 권고</h3>
             <p className="mt-1 text-xs leading-5 text-slate-500">
-              진단과 같은 조건의 실험 2 비교를 함께 제시합니다.
+              진단과 실험 2 비교를 함께 봅니다.
             </p>
           </div>
           <Badge tone={diagnosisTone(rec.diagnosis)}>{MODE_LABELS[condition.mode]} {smallLevel(condition.level_pct)} · {rec.diagnosis_ko}</Badge>
@@ -767,20 +750,12 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
 
         <div className="mt-5 grid grid-cols-1 gap-5 xl:grid-cols-12">
           <div className="border-t border-[#e4e7ec] pt-4 xl:col-span-5">
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <p className="text-[11px] font-semibold text-slate-500">진단 요약</p>
-                <p className="mt-1 text-base font-bold leading-6 text-ink-900">{rec.diagnosis_summary_ko}</p>
-              </div>
-              <Badge tone={diagnosisTone(rec.diagnosis)}>{rec.diagnosis_ko}</Badge>
-            </div>
-            <div className="mt-4 rounded-lg border border-[#e8eaef] bg-[#f7f8fa] p-4">
+            <div className="rounded-lg border border-[#e8eaef] bg-[#f7f8fa] p-4">
               <p className="text-[11px] font-semibold text-slate-500">1차 권고 전략</p>
               <p className="mt-1.5 text-xl font-bold text-ink-900">{strategy(rec.recommended_primary)}</p>
-              <p className="mt-1 text-[10.5px] text-slate-500">{rec.recommended_primary}</p>
               {rec.candidate_methods.length > 0 ? (
                 <div className="mt-3">
-                  <p className="mb-1.5 text-[11px] font-semibold text-slate-500">함께 비교할 후보</p>
+                  <p className="mb-1.5 text-[11px] font-semibold text-slate-500">후보 비교</p>
                   <div className="flex flex-wrap gap-1.5">
                     {rec.candidate_methods.map((m) => (
                       <Badge key={m} tone="slate">
@@ -808,10 +783,7 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
 
           <div className="min-w-0 xl:col-span-7">
             <div className="flex flex-wrap items-start justify-between gap-2">
-              <div>
-                <p className="text-[11px] font-semibold text-slate-500">실험 2 같은 조건 근거</p>
-                <h4 className="font-display text-[15px] font-bold leading-[1.45] tracking-[-0.01em] text-ink-900">실제 판정 시뮬레이션 비교 {rec.evidence_condition ? `(${rec.evidence_condition})` : ''}</h4>
-              </div>
+              <h4 className="font-display text-[15px] font-bold leading-[1.45] tracking-[-0.01em] text-ink-900">실험 2 비교 {rec.evidence_condition ? `(${rec.evidence_condition})` : ''}</h4>
               {rec.evidence_supports_primary === null ? (
                 <Badge tone="slate"><Target className="h-3 w-3" /> 비교 대상 없음</Badge>
               ) : rec.evidence_supports_primary ? (
@@ -868,9 +840,6 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
                     </tbody>
                   </table>
                 </div>
-                <p className="mt-2.5 text-[11px] leading-5 text-slate-500">
-                  기준은 {rec.evidence[0] ? strategy(rec.evidence[0].baseline) : '고정 1회'}입니다. 뒤집힘 감소는 양수(+)일 때 줄었다는 뜻입니다.
-                </p>
               </>
             ) : (
               <div className="mt-3 rounded-lg border border-dashed border-[#e4e7ec] px-4 py-6 text-center">
@@ -881,7 +850,9 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
 
             <Fold label="진단 근거 · 채택 규칙 · 주의사항">
               <div className="space-y-2">
-                <p><b className="text-slate-700">진단 근거.</b> {rec.rationale_ko}</p>
+                <p>
+                  <b className="text-slate-700">진단 근거.</b> {rec.rationale_ko} 기준은 {rec.evidence[0] ? strategy(rec.evidence[0].baseline) : '고정 1회'}이며, 뒤집힘 감소는 양수(+)일 때 줄었다는 뜻입니다.
+                </p>
                 {rec.evidence_note_ko && <p><b className="text-slate-700">실험 2 비교.</b> {rec.evidence_note_ko}</p>}
                 <p><b className="text-slate-700">채택 규칙.</b> {rec.adoption_rule_ko}</p>
                 <p><b className="text-slate-700">면책.</b> {rec.disclaimer_ko}</p>
@@ -897,7 +868,7 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
           <div>
             <h3 className="font-display text-[18px] font-bold leading-[1.4] tracking-[-0.015em] text-ink-900">난이도별 판정 안정성</h3>
             <p className="mt-1 text-xs leading-5 text-slate-500">
-              기준 모델의 clean 판정 여유 순으로 나눈 30장입니다. 어려운 이미지에서 지표가 어떻게 무너지는지 봅니다.
+기준 모델의 clean 판정 여유 순 30장입니다.
             </p>
           </div>
           <Badge tone="slate">난이도별 10장</Badge>
@@ -947,9 +918,7 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
         <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <h3 className="font-display text-[18px] font-bold leading-[1.4] tracking-[-0.015em] text-ink-900">블라인드 진단 연습</h3>
-            <p className="mt-1 max-w-3xl text-xs leading-5 text-slate-500">
-              진단 지표만 보고 편차 종류와 상대 크기를 고르세요. 제출 후 정답과 자동 분류기 예측이 공개됩니다.
-            </p>
+            <p className="mt-1 text-xs leading-5 text-slate-500">지표만 보고 편차 종류와 크기를 고르세요.</p>
           </div>
           <div className="flex shrink-0 flex-wrap gap-2">
             <Badge tone="teal">자동 분류기 종류 {pct(blind.accuracy_mode, 0)}</Badge>
@@ -959,7 +928,7 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
         </div>
 
         <p className="mt-4 text-[11.5px] leading-5 text-slate-500">
-          자동 분류 정확도 {pct(blind.accuracy_mode, 0)}({blind.n_cases}세트)는 파이프라인 점검용이며, 사람 블라인드 테스트는 아직 수행되지 않았습니다.
+          자동 분류 {pct(blind.accuracy_mode, 0)}({blind.n_cases}세트)는 점검용이며 사람 검증은 아직 없습니다.
         </p>
 
         <div className="mt-4 flex flex-wrap items-center gap-2">

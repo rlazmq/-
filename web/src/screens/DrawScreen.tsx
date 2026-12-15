@@ -239,7 +239,7 @@ export function DrawScreen({ modelsFile, models, gaugeImages, manifest }: DrawSc
     <div className="space-y-8 sm:space-y-10">
       <SectionTitle
         title="직접 그려서 AI 칩의 판정을 관찰하기"
-        description="숫자를 그리면 28×28로 정리되어 브라우저에서 바로 판정됩니다. 편차나 다시 읽기를 바꿔 같은 그림의 판정 흔들림을 봅니다."
+        description="숫자를 그리면 브라우저에서 바로 판정합니다. 편차를 바꿔 같은 그림의 흔들림을 봅니다."
         right={
           <div className="flex flex-wrap gap-2">
             <Badge tone="teal">Python과 동일 계산 · 허용 오차 검증</Badge>
@@ -310,9 +310,7 @@ export function DrawScreen({ modelsFile, models, gaugeImages, manifest }: DrawSc
             <PixelImage pixels={previewPixels} size={72} className="border-slate-300" label="전처리된 28×28 입력 이미지" />
             <div className="min-w-0">
               <p className="text-xs font-bold text-slate-800">전처리된 28×28 입력</p>
-              <p className="mt-1 text-[11px] leading-5 text-slate-500">
-                가장 긴 변을 20px로 맞추고 무게중심을 중앙에 둡니다. 784개 픽셀이 입력 전압이 됩니다.
-              </p>
+
             </div>
           </div>
 
@@ -334,20 +332,7 @@ export function DrawScreen({ modelsFile, models, gaugeImages, manifest }: DrawSc
                                 <p className="mt-2 max-w-md text-[13px] leading-[1.8] text-slate-600">
                   왼쪽 캔버스에 숫자를 그리거나 검증 샘플을 불러오세요.
                 </p>
-                <div className="mt-7 grid w-full max-w-lg grid-cols-1 gap-x-5 gap-y-4 text-left sm:grid-cols-3">
-                  {
-                    [
-                      ['01', '그리기', '자동 전처리'],
-                      ['02', '읽기', '새 잡음으로 추론'],
-                      ['03', '비교', '다시 읽어 흔들림 확인'],
-                    ].map(([n, t, d]) => (
-                    <div key={n} className="border-t border-[#d9dde4] pt-2.5">
-                      <span className="num font-display text-[15px] font-bold text-[#1b44bd]">{n}</span>
-                      <p className="mt-1 text-[12.5px] font-semibold text-ink-900">{t}</p>
-                      <p className="mt-0.5 text-[11.5px] leading-[1.6] text-slate-500">{d}</p>
-                    </div>
-                  ))}
-                </div>
+                
               </div>
             ) : (
               <div className="">
@@ -537,7 +522,6 @@ export function DrawScreen({ modelsFile, models, gaugeImages, manifest }: DrawSc
                 </span>
               ))}
             </div>
-            <p className="mt-3 text-[11px] leading-5 text-slate-500">같은 칩에서 반복 읽기의 흔들림을 봅니다.</p>
           </div>
 
           {/* Device noise */}
@@ -566,7 +550,6 @@ export function DrawScreen({ modelsFile, models, gaugeImages, manifest }: DrawSc
                 </span>
               ))}
             </div>
-            <p className="mt-3 text-[11px] leading-5 text-slate-500">같은 시드에서 고정 오프셋의 크기만 바뀝니다. 새 칩 생성은 배치를 바꿉니다.</p>
           </div>
 
           {/* Chip state */}
@@ -600,9 +583,9 @@ export function DrawScreen({ modelsFile, models, gaugeImages, manifest }: DrawSc
 
         <Fold label="편차 정의 · 클리핑 · 계산 방식">
           <div className="space-y-2">
-            <p>편차 크기는 전도도에 곱하는 상대 표준편차 ε의 표준편차(%)이며, 1.4–3.5 mS 범위에 대한 %가 아닙니다. 전도도는 64단계로 양자화되고, 범위를 벗어나는 값은 경계로 잘립니다. 칩 생성 클리핑은 실제 셀 수, 읽기 클리핑은 기대 셀 수입니다.</p>
+            <p>편차 크기는 전도도에 곱하는 상대 표준편차(%)이며, 1.4–3.5 mS 범위에 대한 %가 아닙니다. 읽기 편차는 같은 칩에서 반복 읽을 때의 흔들림, 소자 간 편차는 같은 시드에서 고정되는 오프셋입니다. 새 칩 생성은 오프셋 배치를 바꿉니다. 전도도는 64단계로 양자화되고, 범위를 벗어나는 값은 경계로 잘립니다. 칩 생성 클리핑은 실제 셀 수, 읽기 클리핑은 기대 셀 수입니다.</p>
             <p>추론은 Python에서 내보낸 반올림 모델 가중치와 같은 멤리스터 방정식으로 브라우저에서 실행됩니다. 같은 입력·시드에서 Python과 웹의 확률·로짓·판정 여유가 허용 오차 안에 일치하는지 자동 테스트로 확인합니다.</p>
-            <p>손글씨 전처리는 MNIST 스타일(20×20 상자, 무게중심 정렬)이며 실제 칩 측정이 아니라 가상 모델 시뮬레이션입니다. 읽기 이력은 브라우저에서 계산한 값이고, 실험 1~4의 수치는 Python이 생성한 별도 JSON 결과입니다.</p>
+            <p>가장 긴 변을 20px로 맞추고 무게중심을 중앙에 둡니다. 784개 픽셀이 입력 전압이 됩니다. 실제 칩 측정이 아니라 가상 모델 시뮬레이션이며, 읽기 이력은 브라우저에서 계산하고 실험 1~4 수치는 Python이 생성한 별도 JSON입니다.</p>
           </div>
         </Fold>
       </Card>

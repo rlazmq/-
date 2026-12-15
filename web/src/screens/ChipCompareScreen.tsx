@@ -134,7 +134,7 @@ export function ChipCompareScreen({ chipLab, gaugeImages }: ChipCompareScreenPro
     <div className="space-y-8 sm:space-y-10">
       <SectionTitle
         title="같은 사진을 6개 가상 칩에 넣으면 어떻게 될까"
-        description="같은 이미지 30장을 6개 가상 칩에 넣고 5회씩 읽은 결과입니다. 편차와 칩을 바꾸며 판정이 갈리는 이유를 봅니다."
+        description="같은 이미지 30장을 6개 가상 칩에 넣고 5회씩 읽은 결과입니다."
         right={
           <div className="flex flex-wrap gap-2">
             <Badge tone="slate">30장 × 6칩 × 5회</Badge>
@@ -191,8 +191,8 @@ export function ChipCompareScreen({ chipLab, gaugeImages }: ChipCompareScreenPro
                   </span>
                 ))}
               </div>
-              <p className="mt-2 text-xs leading-5 text-slate-500">
-                칩마다 다수결 판정이 <b className="text-ink-900">{distinctMajorities.length}가지</b>로 갈렸습니다. 정답을 낸 칩 {nChips - selectedWrongCount}개 · 오답 {selectedWrongCount}개.
+              <p className="mt-2 text-xs text-slate-500">
+                정답 {nChips - selectedWrongCount}칩 · 오답 {selectedWrongCount}칩
               </p>
             </>
           )}
@@ -236,9 +236,7 @@ export function ChipCompareScreen({ chipLab, gaugeImages }: ChipCompareScreenPro
           <div>
             <h3 className="font-display text-[18px] font-bold leading-[1.4] tracking-[-0.015em] text-ink-900">검증 이미지 30장 중 하나 선택</h3>
           </div>
-          <p className="text-xs text-slate-500">
-                            기준 모델의 clean 판정 여유로 나눈 검증 이미지입니다. 최종 평가 데이터는 쓰지 않았습니다.
-          </p>
+          <p className="text-xs text-slate-500">기준 모델의 clean 판정 여유 순 · 난이도별 10장</p>
         </div>
         <div className="mt-4 space-y-3">
           {difficultyOrder.map((difficulty) => (
@@ -283,7 +281,7 @@ export function ChipCompareScreen({ chipLab, gaugeImages }: ChipCompareScreenPro
       <div>
         <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
           <div>
-            <h3 className="font-display text-[18px] font-bold leading-[1.4] tracking-[-0.015em] text-ink-900">칩 카드 — 클릭하면 자세히 볼 수 있습니다</h3>
+            <h3 className="font-display text-[18px] font-bold leading-[1.4] tracking-[-0.015em] text-ink-900">칩 카드</h3>
           </div>
           <p className="text-xs text-slate-500">
             선택한 칩: <b className="text-ink-900">{selectedChip.label}</b>
@@ -373,7 +371,7 @@ export function ChipCompareScreen({ chipLab, gaugeImages }: ChipCompareScreenPro
             <div>
               <h3 className="font-display text-[18px] font-bold leading-[1.4] tracking-[-0.015em] text-ink-900">칩별 평균 판정 여유</h3>
               <p className="mt-1 text-xs leading-5 text-slate-500">
-                5회 평균 판정 여유(1등 − 2등 확률). 0에 가까울수록 불안정합니다.
+                5회 평균 판정 여유(1등 − 2등 확률)
               </p>
             </div>
             <Badge tone="slate">이미지 #{image.image_id}</Badge>
@@ -485,9 +483,9 @@ export function ChipCompareScreen({ chipLab, gaugeImages }: ChipCompareScreenPro
 
       <Fold label="자료 출처와 범위">
         <p>
-          이 화면의 수치는 Python 연구 엔진이 검증 이미지 30장에 대해 생성한 <span className="font-mono">chip_lab.json</span>입니다. 여기의 6개 칩 일치율은
-          비교 화면용 별도 칩 세트이며, 화면 4의 Gauge R&amp;R 분석은 10개 칩 × 5회 반복으로 계산한 다른 결과입니다. 모든 값은 가상 멤리스터 모델의
-          시뮬레이션이며 실제 칩 측정이 아닙니다.
+          이 화면의 수치는 Python 연구 엔진이 검증 이미지 30장에 대해 생성한 <span className="font-mono">chip_lab.json</span>입니다. 난이도는 기준 모델의 clean 판정 여유 순으로
+          나눴고 최종 평가 데이터는 쓰지 않았습니다. 여기의 6개 칩 일치율은 비교 화면용 별도 칩 세트이며, 화면 4의 Gauge R&amp;R 분석은 10개 칩 × 5회 반복으로 계산한
+          다른 결과입니다. 모든 값은 가상 멤리스터 모델의 시뮬레이션이며 실제 칩 측정이 아닙니다.
         </p>
       </Fold>
     </div>
