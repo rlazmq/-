@@ -1,0 +1,1829 @@
+{
+  "tuning_seed": 20261215,
+  "split_used": "validation",
+  "validation_image_limit": 2000,
+  "reads_per_image": 5,
+  "accuracy_slack": 0.002,
+  "selection_rule": "검증 정확도가 후보 중 최고 정확도에서 accuracy_slack 이내인 후보만 남기고, 그중 평균 읽기 횟수가 가장 적은 임계값을 고른다. 동률이면 더 낮은 임계값을 고른다.",
+  "test_data_used": false,
+  "conditions": {
+    "read_0": {
+      "mode": "read",
+      "level_pct": 0,
+      "selected_threshold": 0.0,
+      "validation_accuracy": 0.972,
+      "validation_mean_reads": 1.0,
+      "best_candidate_accuracy": 0.972,
+      "validation_image_count": 2000,
+      "candidates": [
+        {
+          "threshold": 0.0,
+          "validation_accuracy": 0.972,
+          "mean_reads": 1.0,
+          "overread_rate": 0.0
+        },
+        {
+          "threshold": 0.02,
+          "validation_accuracy": 0.972,
+          "mean_reads": 1.012,
+          "overread_rate": 0.003
+        },
+        {
+          "threshold": 0.05,
+          "validation_accuracy": 0.972,
+          "mean_reads": 1.02,
+          "overread_rate": 0.005
+        },
+        {
+          "threshold": 0.1,
+          "validation_accuracy": 0.972,
+          "mean_reads": 1.044,
+          "overread_rate": 0.011
+        },
+        {
+          "threshold": 0.15,
+          "validation_accuracy": 0.972,
+          "mean_reads": 1.074,
+          "overread_rate": 0.0185
+        },
+        {
+          "threshold": 0.2,
+          "validation_accuracy": 0.972,
+          "mean_reads": 1.092,
+          "overread_rate": 0.023
+        },
+        {
+          "threshold": 0.3,
+          "validation_accuracy": 0.972,
+          "mean_reads": 1.116,
+          "overread_rate": 0.029
+        },
+        {
+          "threshold": 0.4,
+          "validation_accuracy": 0.972,
+          "mean_reads": 1.148,
+          "overread_rate": 0.037
+        },
+        {
+          "threshold": 0.5,
+          "validation_accuracy": 0.972,
+          "mean_reads": 1.182,
+          "overread_rate": 0.0455
+        },
+        {
+          "threshold": 0.6,
+          "validation_accuracy": 0.972,
+          "mean_reads": 1.214,
+          "overread_rate": 0.0535
+        },
+        {
+          "threshold": 0.7,
+          "validation_accuracy": 0.972,
+          "mean_reads": 1.278,
+          "overread_rate": 0.0695
+        },
+        {
+          "threshold": 0.8,
+          "validation_accuracy": 0.972,
+          "mean_reads": 1.372,
+          "overread_rate": 0.093
+        },
+        {
+          "threshold": 0.9,
+          "validation_accuracy": 0.972,
+          "mean_reads": 1.534,
+          "overread_rate": 0.1335
+        },
+        {
+          "threshold": 0.95,
+          "validation_accuracy": 0.972,
+          "mean_reads": 1.73,
+          "overread_rate": 0.1825
+        },
+        {
+          "threshold": 0.98,
+          "validation_accuracy": 0.972,
+          "mean_reads": 2.106,
+          "overread_rate": 0.2765
+        }
+      ]
+    },
+    "read_1": {
+      "mode": "read",
+      "level_pct": 1,
+      "selected_threshold": 0.0,
+      "validation_accuracy": 0.9705,
+      "validation_mean_reads": 1.0,
+      "best_candidate_accuracy": 0.971,
+      "validation_image_count": 2000,
+      "candidates": [
+        {
+          "threshold": 0.0,
+          "validation_accuracy": 0.9705,
+          "mean_reads": 1.0,
+          "overread_rate": 0.0
+        },
+        {
+          "threshold": 0.02,
+          "validation_accuracy": 0.9705,
+          "mean_reads": 1.0015,
+          "overread_rate": 0.001
+        },
+        {
+          "threshold": 0.05,
+          "validation_accuracy": 0.9705,
+          "mean_reads": 1.0085,
+          "overread_rate": 0.0035
+        },
+        {
+          "threshold": 0.1,
+          "validation_accuracy": 0.971,
+          "mean_reads": 1.029,
+          "overread_rate": 0.009
+        },
+        {
+          "threshold": 0.15,
+          "validation_accuracy": 0.9705,
+          "mean_reads": 1.048,
+          "overread_rate": 0.014
+        },
+        {
+          "threshold": 0.2,
+          "validation_accuracy": 0.971,
+          "mean_reads": 1.0645,
+          "overread_rate": 0.019
+        },
+        {
+          "threshold": 0.3,
+          "validation_accuracy": 0.971,
+          "mean_reads": 1.097,
+          "overread_rate": 0.0265
+        },
+        {
+          "threshold": 0.4,
+          "validation_accuracy": 0.971,
+          "mean_reads": 1.131,
+          "overread_rate": 0.035
+        },
+        {
+          "threshold": 0.5,
+          "validation_accuracy": 0.971,
+          "mean_reads": 1.165,
+          "overread_rate": 0.043
+        },
+        {
+          "threshold": 0.6,
+          "validation_accuracy": 0.971,
+          "mean_reads": 1.205,
+          "overread_rate": 0.056
+        },
+        {
+          "threshold": 0.7,
+          "validation_accuracy": 0.971,
+          "mean_reads": 1.263,
+          "overread_rate": 0.07
+        },
+        {
+          "threshold": 0.8,
+          "validation_accuracy": 0.971,
+          "mean_reads": 1.3755,
+          "overread_rate": 0.096
+        },
+        {
+          "threshold": 0.9,
+          "validation_accuracy": 0.971,
+          "mean_reads": 1.5055,
+          "overread_rate": 0.1325
+        },
+        {
+          "threshold": 0.95,
+          "validation_accuracy": 0.971,
+          "mean_reads": 1.724,
+          "overread_rate": 0.186
+        },
+        {
+          "threshold": 0.98,
+          "validation_accuracy": 0.971,
+          "mean_reads": 2.0785,
+          "overread_rate": 0.2795
+        }
+      ]
+    },
+    "read_2": {
+      "mode": "read",
+      "level_pct": 2,
+      "selected_threshold": 0.15,
+      "validation_accuracy": 0.97,
+      "validation_mean_reads": 1.043,
+      "best_candidate_accuracy": 0.9715,
+      "validation_image_count": 2000,
+      "candidates": [
+        {
+          "threshold": 0.0,
+          "validation_accuracy": 0.9665,
+          "mean_reads": 1.0,
+          "overread_rate": 0.0
+        },
+        {
+          "threshold": 0.02,
+          "validation_accuracy": 0.966,
+          "mean_reads": 1.0035,
+          "overread_rate": 0.003
+        },
+        {
+          "threshold": 0.05,
+          "validation_accuracy": 0.9665,
+          "mean_reads": 1.007,
+          "overread_rate": 0.0055
+        },
+        {
+          "threshold": 0.1,
+          "validation_accuracy": 0.969,
+          "mean_reads": 1.0225,
+          "overread_rate": 0.012
+        },
+        {
+          "threshold": 0.15,
+          "validation_accuracy": 0.97,
+          "mean_reads": 1.043,
+          "overread_rate": 0.0165
+        },
+        {
+          "threshold": 0.2,
+          "validation_accuracy": 0.97,
+          "mean_reads": 1.058,
+          "overread_rate": 0.022
+        },
+        {
+          "threshold": 0.3,
+          "validation_accuracy": 0.971,
+          "mean_reads": 1.095,
+          "overread_rate": 0.0295
+        },
+        {
+          "threshold": 0.4,
+          "validation_accuracy": 0.9715,
+          "mean_reads": 1.1365,
+          "overread_rate": 0.041
+        },
+        {
+          "threshold": 0.5,
+          "validation_accuracy": 0.9715,
+          "mean_reads": 1.1725,
+          "overread_rate": 0.0505
+        },
+        {
+          "threshold": 0.6,
+          "validation_accuracy": 0.971,
+          "mean_reads": 1.219,
+          "overread_rate": 0.063
+        },
+        {
+          "threshold": 0.7,
+          "validation_accuracy": 0.9705,
+          "mean_reads": 1.2915,
+          "overread_rate": 0.08
+        },
+        {
+          "threshold": 0.8,
+          "validation_accuracy": 0.9705,
+          "mean_reads": 1.359,
+          "overread_rate": 0.097
+        },
+        {
+          "threshold": 0.9,
+          "validation_accuracy": 0.9705,
+          "mean_reads": 1.5355,
+          "overread_rate": 0.1445
+        },
+        {
+          "threshold": 0.95,
+          "validation_accuracy": 0.9705,
+          "mean_reads": 1.7365,
+          "overread_rate": 0.197
+        },
+        {
+          "threshold": 0.98,
+          "validation_accuracy": 0.9705,
+          "mean_reads": 2.0855,
+          "overread_rate": 0.287
+        }
+      ]
+    },
+    "read_5": {
+      "mode": "read",
+      "level_pct": 5,
+      "selected_threshold": 0.6,
+      "validation_accuracy": 0.9655,
+      "validation_mean_reads": 1.2695,
+      "best_candidate_accuracy": 0.9675,
+      "validation_image_count": 2000,
+      "candidates": [
+        {
+          "threshold": 0.0,
+          "validation_accuracy": 0.948,
+          "mean_reads": 1.0,
+          "overread_rate": 0.0
+        },
+        {
+          "threshold": 0.02,
+          "validation_accuracy": 0.949,
+          "mean_reads": 1.0025,
+          "overread_rate": 0.0025
+        },
+        {
+          "threshold": 0.05,
+          "validation_accuracy": 0.949,
+          "mean_reads": 1.005,
+          "overread_rate": 0.005
+        },
+        {
+          "threshold": 0.1,
+          "validation_accuracy": 0.951,
+          "mean_reads": 1.0155,
+          "overread_rate": 0.014
+        },
+        {
+          "threshold": 0.15,
+          "validation_accuracy": 0.952,
+          "mean_reads": 1.0265,
+          "overread_rate": 0.02
+        },
+        {
+          "threshold": 0.2,
+          "validation_accuracy": 0.9555,
+          "mean_reads": 1.0445,
+          "overread_rate": 0.0275
+        },
+        {
+          "threshold": 0.3,
+          "validation_accuracy": 0.958,
+          "mean_reads": 1.0835,
+          "overread_rate": 0.0395
+        },
+        {
+          "threshold": 0.4,
+          "validation_accuracy": 0.959,
+          "mean_reads": 1.125,
+          "overread_rate": 0.0525
+        },
+        {
+          "threshold": 0.5,
+          "validation_accuracy": 0.962,
+          "mean_reads": 1.1985,
+          "overread_rate": 0.07
+        },
+        {
+          "threshold": 0.6,
+          "validation_accuracy": 0.9655,
+          "mean_reads": 1.2695,
+          "overread_rate": 0.089
+        },
+        {
+          "threshold": 0.7,
+          "validation_accuracy": 0.966,
+          "mean_reads": 1.3425,
+          "overread_rate": 0.107
+        },
+        {
+          "threshold": 0.8,
+          "validation_accuracy": 0.967,
+          "mean_reads": 1.457,
+          "overread_rate": 0.1375
+        },
+        {
+          "threshold": 0.9,
+          "validation_accuracy": 0.9675,
+          "mean_reads": 1.686,
+          "overread_rate": 0.196
+        },
+        {
+          "threshold": 0.95,
+          "validation_accuracy": 0.967,
+          "mean_reads": 1.947,
+          "overread_rate": 0.2705
+        },
+        {
+          "threshold": 0.98,
+          "validation_accuracy": 0.9675,
+          "mean_reads": 2.3705,
+          "overread_rate": 0.376
+        }
+      ]
+    },
+    "read_10": {
+      "mode": "read",
+      "level_pct": 10,
+      "selected_threshold": 0.98,
+      "validation_accuracy": 0.9375,
+      "validation_mean_reads": 3.186,
+      "best_candidate_accuracy": 0.9375,
+      "validation_image_count": 2000,
+      "candidates": [
+        {
+          "threshold": 0.0,
+          "validation_accuracy": 0.8285,
+          "mean_reads": 1.0,
+          "overread_rate": 0.0
+        },
+        {
+          "threshold": 0.02,
+          "validation_accuracy": 0.8305,
+          "mean_reads": 1.0045,
+          "overread_rate": 0.0045
+        },
+        {
+          "threshold": 0.05,
+          "validation_accuracy": 0.8335,
+          "mean_reads": 1.013,
+          "overread_rate": 0.012
+        },
+        {
+          "threshold": 0.1,
+          "validation_accuracy": 0.8405,
+          "mean_reads": 1.037,
+          "overread_rate": 0.0285
+        },
+        {
+          "threshold": 0.15,
+          "validation_accuracy": 0.8455,
+          "mean_reads": 1.062,
+          "overread_rate": 0.0465
+        },
+        {
+          "threshold": 0.2,
+          "validation_accuracy": 0.851,
+          "mean_reads": 1.091,
+          "overread_rate": 0.0605
+        },
+        {
+          "threshold": 0.3,
+          "validation_accuracy": 0.8595,
+          "mean_reads": 1.1695,
+          "overread_rate": 0.0925
+        },
+        {
+          "threshold": 0.4,
+          "validation_accuracy": 0.8775,
+          "mean_reads": 1.295,
+          "overread_rate": 0.129
+        },
+        {
+          "threshold": 0.5,
+          "validation_accuracy": 0.888,
+          "mean_reads": 1.4175,
+          "overread_rate": 0.16
+        },
+        {
+          "threshold": 0.6,
+          "validation_accuracy": 0.897,
+          "mean_reads": 1.5915,
+          "overread_rate": 0.2035
+        },
+        {
+          "threshold": 0.7,
+          "validation_accuracy": 0.905,
+          "mean_reads": 1.783,
+          "overread_rate": 0.245
+        },
+        {
+          "threshold": 0.8,
+          "validation_accuracy": 0.918,
+          "mean_reads": 2.0625,
+          "overread_rate": 0.3085
+        },
+        {
+          "threshold": 0.9,
+          "validation_accuracy": 0.926,
+          "mean_reads": 2.4285,
+          "overread_rate": 0.3935
+        },
+        {
+          "threshold": 0.95,
+          "validation_accuracy": 0.933,
+          "mean_reads": 2.784,
+          "overread_rate": 0.47
+        },
+        {
+          "threshold": 0.98,
+          "validation_accuracy": 0.9375,
+          "mean_reads": 3.186,
+          "overread_rate": 0.5725
+        }
+      ]
+    },
+    "read_20": {
+      "mode": "read",
+      "level_pct": 20,
+      "selected_threshold": 0.98,
+      "validation_accuracy": 0.5705,
+      "validation_mean_reads": 3.54,
+      "best_candidate_accuracy": 0.5705,
+      "validation_image_count": 2000,
+      "candidates": [
+        {
+          "threshold": 0.0,
+          "validation_accuracy": 0.404,
+          "mean_reads": 1.0,
+          "overread_rate": 0.0
+        },
+        {
+          "threshold": 0.02,
+          "validation_accuracy": 0.406,
+          "mean_reads": 1.013,
+          "overread_rate": 0.013
+        },
+        {
+          "threshold": 0.05,
+          "validation_accuracy": 0.409,
+          "mean_reads": 1.0325,
+          "overread_rate": 0.029
+        },
+        {
+          "threshold": 0.1,
+          "validation_accuracy": 0.4155,
+          "mean_reads": 1.0655,
+          "overread_rate": 0.053
+        },
+        {
+          "threshold": 0.15,
+          "validation_accuracy": 0.421,
+          "mean_reads": 1.114,
+          "overread_rate": 0.0795
+        },
+        {
+          "threshold": 0.2,
+          "validation_accuracy": 0.4235,
+          "mean_reads": 1.1515,
+          "overread_rate": 0.097
+        },
+        {
+          "threshold": 0.3,
+          "validation_accuracy": 0.443,
+          "mean_reads": 1.359,
+          "overread_rate": 0.14
+        },
+        {
+          "threshold": 0.4,
+          "validation_accuracy": 0.451,
+          "mean_reads": 1.545,
+          "overread_rate": 0.1835
+        },
+        {
+          "threshold": 0.5,
+          "validation_accuracy": 0.4675,
+          "mean_reads": 1.7945,
+          "overread_rate": 0.2335
+        },
+        {
+          "threshold": 0.6,
+          "validation_accuracy": 0.482,
+          "mean_reads": 2.0285,
+          "overread_rate": 0.283
+        },
+        {
+          "threshold": 0.7,
+          "validation_accuracy": 0.4915,
+          "mean_reads": 2.2525,
+          "overread_rate": 0.3345
+        },
+        {
+          "threshold": 0.8,
+          "validation_accuracy": 0.5045,
+          "mean_reads": 2.542,
+          "overread_rate": 0.396
+        },
+        {
+          "threshold": 0.9,
+          "validation_accuracy": 0.5275,
+          "mean_reads": 2.9095,
+          "overread_rate": 0.486
+        },
+        {
+          "threshold": 0.95,
+          "validation_accuracy": 0.5455,
+          "mean_reads": 3.191,
+          "overread_rate": 0.555
+        },
+        {
+          "threshold": 0.98,
+          "validation_accuracy": 0.5705,
+          "mean_reads": 3.54,
+          "overread_rate": 0.641
+        }
+      ]
+    },
+    "device_0": {
+      "mode": "device",
+      "level_pct": 0,
+      "selected_threshold": 0.0,
+      "validation_accuracy": 0.972,
+      "validation_mean_reads": 1.0,
+      "best_candidate_accuracy": 0.972,
+      "validation_image_count": 2000,
+      "candidates": [
+        {
+          "threshold": 0.0,
+          "validation_accuracy": 0.972,
+          "mean_reads": 1.0,
+          "overread_rate": 0.0
+        },
+        {
+          "threshold": 0.02,
+          "validation_accuracy": 0.972,
+          "mean_reads": 1.012,
+          "overread_rate": 0.003
+        },
+        {
+          "threshold": 0.05,
+          "validation_accuracy": 0.972,
+          "mean_reads": 1.02,
+          "overread_rate": 0.005
+        },
+        {
+          "threshold": 0.1,
+          "validation_accuracy": 0.972,
+          "mean_reads": 1.044,
+          "overread_rate": 0.011
+        },
+        {
+          "threshold": 0.15,
+          "validation_accuracy": 0.972,
+          "mean_reads": 1.074,
+          "overread_rate": 0.0185
+        },
+        {
+          "threshold": 0.2,
+          "validation_accuracy": 0.972,
+          "mean_reads": 1.092,
+          "overread_rate": 0.023
+        },
+        {
+          "threshold": 0.3,
+          "validation_accuracy": 0.972,
+          "mean_reads": 1.116,
+          "overread_rate": 0.029
+        },
+        {
+          "threshold": 0.4,
+          "validation_accuracy": 0.972,
+          "mean_reads": 1.148,
+          "overread_rate": 0.037
+        },
+        {
+          "threshold": 0.5,
+          "validation_accuracy": 0.972,
+          "mean_reads": 1.182,
+          "overread_rate": 0.0455
+        },
+        {
+          "threshold": 0.6,
+          "validation_accuracy": 0.972,
+          "mean_reads": 1.214,
+          "overread_rate": 0.0535
+        },
+        {
+          "threshold": 0.7,
+          "validation_accuracy": 0.972,
+          "mean_reads": 1.278,
+          "overread_rate": 0.0695
+        },
+        {
+          "threshold": 0.8,
+          "validation_accuracy": 0.972,
+          "mean_reads": 1.372,
+          "overread_rate": 0.093
+        },
+        {
+          "threshold": 0.9,
+          "validation_accuracy": 0.972,
+          "mean_reads": 1.534,
+          "overread_rate": 0.1335
+        },
+        {
+          "threshold": 0.95,
+          "validation_accuracy": 0.972,
+          "mean_reads": 1.73,
+          "overread_rate": 0.1825
+        },
+        {
+          "threshold": 0.98,
+          "validation_accuracy": 0.972,
+          "mean_reads": 2.106,
+          "overread_rate": 0.2765
+        }
+      ]
+    },
+    "device_1": {
+      "mode": "device",
+      "level_pct": 1,
+      "selected_threshold": 0.0,
+      "validation_accuracy": 0.9695,
+      "validation_mean_reads": 1.0,
+      "best_candidate_accuracy": 0.9695,
+      "validation_image_count": 2000,
+      "candidates": [
+        {
+          "threshold": 0.0,
+          "validation_accuracy": 0.9695,
+          "mean_reads": 1.0,
+          "overread_rate": 0.0
+        },
+        {
+          "threshold": 0.02,
+          "validation_accuracy": 0.9695,
+          "mean_reads": 1.01,
+          "overread_rate": 0.0025
+        },
+        {
+          "threshold": 0.05,
+          "validation_accuracy": 0.9695,
+          "mean_reads": 1.026,
+          "overread_rate": 0.0065
+        },
+        {
+          "threshold": 0.1,
+          "validation_accuracy": 0.9695,
+          "mean_reads": 1.058,
+          "overread_rate": 0.0145
+        },
+        {
+          "threshold": 0.15,
+          "validation_accuracy": 0.9695,
+          "mean_reads": 1.07,
+          "overread_rate": 0.0175
+        },
+        {
+          "threshold": 0.2,
+          "validation_accuracy": 0.9695,
+          "mean_reads": 1.088,
+          "overread_rate": 0.022
+        },
+        {
+          "threshold": 0.3,
+          "validation_accuracy": 0.9695,
+          "mean_reads": 1.118,
+          "overread_rate": 0.0295
+        },
+        {
+          "threshold": 0.4,
+          "validation_accuracy": 0.9695,
+          "mean_reads": 1.144,
+          "overread_rate": 0.036
+        },
+        {
+          "threshold": 0.5,
+          "validation_accuracy": 0.9695,
+          "mean_reads": 1.18,
+          "overread_rate": 0.045
+        },
+        {
+          "threshold": 0.6,
+          "validation_accuracy": 0.9695,
+          "mean_reads": 1.232,
+          "overread_rate": 0.058
+        },
+        {
+          "threshold": 0.7,
+          "validation_accuracy": 0.9695,
+          "mean_reads": 1.28,
+          "overread_rate": 0.07
+        },
+        {
+          "threshold": 0.8,
+          "validation_accuracy": 0.9695,
+          "mean_reads": 1.378,
+          "overread_rate": 0.0945
+        },
+        {
+          "threshold": 0.9,
+          "validation_accuracy": 0.9695,
+          "mean_reads": 1.518,
+          "overread_rate": 0.1295
+        },
+        {
+          "threshold": 0.95,
+          "validation_accuracy": 0.9695,
+          "mean_reads": 1.76,
+          "overread_rate": 0.19
+        },
+        {
+          "threshold": 0.98,
+          "validation_accuracy": 0.9695,
+          "mean_reads": 2.114,
+          "overread_rate": 0.2785
+        }
+      ]
+    },
+    "device_2": {
+      "mode": "device",
+      "level_pct": 2,
+      "selected_threshold": 0.0,
+      "validation_accuracy": 0.9695,
+      "validation_mean_reads": 1.0,
+      "best_candidate_accuracy": 0.9695,
+      "validation_image_count": 2000,
+      "candidates": [
+        {
+          "threshold": 0.0,
+          "validation_accuracy": 0.9695,
+          "mean_reads": 1.0,
+          "overread_rate": 0.0
+        },
+        {
+          "threshold": 0.02,
+          "validation_accuracy": 0.9695,
+          "mean_reads": 1.01,
+          "overread_rate": 0.0025
+        },
+        {
+          "threshold": 0.05,
+          "validation_accuracy": 0.9695,
+          "mean_reads": 1.024,
+          "overread_rate": 0.006
+        },
+        {
+          "threshold": 0.1,
+          "validation_accuracy": 0.9695,
+          "mean_reads": 1.038,
+          "overread_rate": 0.0095
+        },
+        {
+          "threshold": 0.15,
+          "validation_accuracy": 0.9695,
+          "mean_reads": 1.058,
+          "overread_rate": 0.0145
+        },
+        {
+          "threshold": 0.2,
+          "validation_accuracy": 0.9695,
+          "mean_reads": 1.07,
+          "overread_rate": 0.0175
+        },
+        {
+          "threshold": 0.3,
+          "validation_accuracy": 0.9695,
+          "mean_reads": 1.098,
+          "overread_rate": 0.0245
+        },
+        {
+          "threshold": 0.4,
+          "validation_accuracy": 0.9695,
+          "mean_reads": 1.16,
+          "overread_rate": 0.04
+        },
+        {
+          "threshold": 0.5,
+          "validation_accuracy": 0.9695,
+          "mean_reads": 1.2,
+          "overread_rate": 0.05
+        },
+        {
+          "threshold": 0.6,
+          "validation_accuracy": 0.9695,
+          "mean_reads": 1.252,
+          "overread_rate": 0.063
+        },
+        {
+          "threshold": 0.7,
+          "validation_accuracy": 0.9695,
+          "mean_reads": 1.298,
+          "overread_rate": 0.0745
+        },
+        {
+          "threshold": 0.8,
+          "validation_accuracy": 0.9695,
+          "mean_reads": 1.39,
+          "overread_rate": 0.0975
+        },
+        {
+          "threshold": 0.9,
+          "validation_accuracy": 0.9695,
+          "mean_reads": 1.562,
+          "overread_rate": 0.1405
+        },
+        {
+          "threshold": 0.95,
+          "validation_accuracy": 0.9695,
+          "mean_reads": 1.802,
+          "overread_rate": 0.2005
+        },
+        {
+          "threshold": 0.98,
+          "validation_accuracy": 0.9695,
+          "mean_reads": 2.23,
+          "overread_rate": 0.3075
+        }
+      ]
+    },
+    "device_5": {
+      "mode": "device",
+      "level_pct": 5,
+      "selected_threshold": 0.0,
+      "validation_accuracy": 0.9475,
+      "validation_mean_reads": 1.0,
+      "best_candidate_accuracy": 0.9475,
+      "validation_image_count": 2000,
+      "candidates": [
+        {
+          "threshold": 0.0,
+          "validation_accuracy": 0.9475,
+          "mean_reads": 1.0,
+          "overread_rate": 0.0
+        },
+        {
+          "threshold": 0.02,
+          "validation_accuracy": 0.9475,
+          "mean_reads": 1.01,
+          "overread_rate": 0.0025
+        },
+        {
+          "threshold": 0.05,
+          "validation_accuracy": 0.9475,
+          "mean_reads": 1.026,
+          "overread_rate": 0.0065
+        },
+        {
+          "threshold": 0.1,
+          "validation_accuracy": 0.9475,
+          "mean_reads": 1.05,
+          "overread_rate": 0.0125
+        },
+        {
+          "threshold": 0.15,
+          "validation_accuracy": 0.9475,
+          "mean_reads": 1.076,
+          "overread_rate": 0.019
+        },
+        {
+          "threshold": 0.2,
+          "validation_accuracy": 0.9475,
+          "mean_reads": 1.102,
+          "overread_rate": 0.0255
+        },
+        {
+          "threshold": 0.3,
+          "validation_accuracy": 0.9475,
+          "mean_reads": 1.152,
+          "overread_rate": 0.038
+        },
+        {
+          "threshold": 0.4,
+          "validation_accuracy": 0.9475,
+          "mean_reads": 1.19,
+          "overread_rate": 0.0475
+        },
+        {
+          "threshold": 0.5,
+          "validation_accuracy": 0.9475,
+          "mean_reads": 1.256,
+          "overread_rate": 0.064
+        },
+        {
+          "threshold": 0.6,
+          "validation_accuracy": 0.9475,
+          "mean_reads": 1.308,
+          "overread_rate": 0.077
+        },
+        {
+          "threshold": 0.7,
+          "validation_accuracy": 0.9475,
+          "mean_reads": 1.394,
+          "overread_rate": 0.0985
+        },
+        {
+          "threshold": 0.8,
+          "validation_accuracy": 0.9475,
+          "mean_reads": 1.508,
+          "overread_rate": 0.127
+        },
+        {
+          "threshold": 0.9,
+          "validation_accuracy": 0.9475,
+          "mean_reads": 1.71,
+          "overread_rate": 0.1775
+        },
+        {
+          "threshold": 0.95,
+          "validation_accuracy": 0.9475,
+          "mean_reads": 1.97,
+          "overread_rate": 0.2425
+        },
+        {
+          "threshold": 0.98,
+          "validation_accuracy": 0.9475,
+          "mean_reads": 2.372,
+          "overread_rate": 0.343
+        }
+      ]
+    },
+    "device_10": {
+      "mode": "device",
+      "level_pct": 10,
+      "selected_threshold": 0.0,
+      "validation_accuracy": 0.8375,
+      "validation_mean_reads": 1.0,
+      "best_candidate_accuracy": 0.8375,
+      "validation_image_count": 2000,
+      "candidates": [
+        {
+          "threshold": 0.0,
+          "validation_accuracy": 0.8375,
+          "mean_reads": 1.0,
+          "overread_rate": 0.0
+        },
+        {
+          "threshold": 0.02,
+          "validation_accuracy": 0.8375,
+          "mean_reads": 1.028,
+          "overread_rate": 0.007
+        },
+        {
+          "threshold": 0.05,
+          "validation_accuracy": 0.8375,
+          "mean_reads": 1.082,
+          "overread_rate": 0.0205
+        },
+        {
+          "threshold": 0.1,
+          "validation_accuracy": 0.8375,
+          "mean_reads": 1.136,
+          "overread_rate": 0.034
+        },
+        {
+          "threshold": 0.15,
+          "validation_accuracy": 0.8375,
+          "mean_reads": 1.198,
+          "overread_rate": 0.0495
+        },
+        {
+          "threshold": 0.2,
+          "validation_accuracy": 0.8375,
+          "mean_reads": 1.254,
+          "overread_rate": 0.0635
+        },
+        {
+          "threshold": 0.3,
+          "validation_accuracy": 0.8375,
+          "mean_reads": 1.35,
+          "overread_rate": 0.0875
+        },
+        {
+          "threshold": 0.4,
+          "validation_accuracy": 0.8375,
+          "mean_reads": 1.492,
+          "overread_rate": 0.123
+        },
+        {
+          "threshold": 0.5,
+          "validation_accuracy": 0.8375,
+          "mean_reads": 1.616,
+          "overread_rate": 0.154
+        },
+        {
+          "threshold": 0.6,
+          "validation_accuracy": 0.8375,
+          "mean_reads": 1.75,
+          "overread_rate": 0.1875
+        },
+        {
+          "threshold": 0.7,
+          "validation_accuracy": 0.8375,
+          "mean_reads": 1.928,
+          "overread_rate": 0.232
+        },
+        {
+          "threshold": 0.8,
+          "validation_accuracy": 0.8375,
+          "mean_reads": 2.14,
+          "overread_rate": 0.285
+        },
+        {
+          "threshold": 0.9,
+          "validation_accuracy": 0.8375,
+          "mean_reads": 2.392,
+          "overread_rate": 0.348
+        },
+        {
+          "threshold": 0.95,
+          "validation_accuracy": 0.8375,
+          "mean_reads": 2.62,
+          "overread_rate": 0.405
+        },
+        {
+          "threshold": 0.98,
+          "validation_accuracy": 0.8375,
+          "mean_reads": 2.95,
+          "overread_rate": 0.4875
+        }
+      ]
+    },
+    "device_20": {
+      "mode": "device",
+      "level_pct": 20,
+      "selected_threshold": 0.0,
+      "validation_accuracy": 0.389,
+      "validation_mean_reads": 1.0,
+      "best_candidate_accuracy": 0.389,
+      "validation_image_count": 2000,
+      "candidates": [
+        {
+          "threshold": 0.0,
+          "validation_accuracy": 0.389,
+          "mean_reads": 1.0,
+          "overread_rate": 0.0
+        },
+        {
+          "threshold": 0.02,
+          "validation_accuracy": 0.389,
+          "mean_reads": 1.022,
+          "overread_rate": 0.0055
+        },
+        {
+          "threshold": 0.05,
+          "validation_accuracy": 0.389,
+          "mean_reads": 1.066,
+          "overread_rate": 0.0165
+        },
+        {
+          "threshold": 0.1,
+          "validation_accuracy": 0.389,
+          "mean_reads": 1.16,
+          "overread_rate": 0.04
+        },
+        {
+          "threshold": 0.15,
+          "validation_accuracy": 0.389,
+          "mean_reads": 1.254,
+          "overread_rate": 0.0635
+        },
+        {
+          "threshold": 0.2,
+          "validation_accuracy": 0.389,
+          "mean_reads": 1.364,
+          "overread_rate": 0.091
+        },
+        {
+          "threshold": 0.3,
+          "validation_accuracy": 0.389,
+          "mean_reads": 1.516,
+          "overread_rate": 0.129
+        },
+        {
+          "threshold": 0.4,
+          "validation_accuracy": 0.389,
+          "mean_reads": 1.678,
+          "overread_rate": 0.1695
+        },
+        {
+          "threshold": 0.5,
+          "validation_accuracy": 0.389,
+          "mean_reads": 1.846,
+          "overread_rate": 0.2115
+        },
+        {
+          "threshold": 0.6,
+          "validation_accuracy": 0.389,
+          "mean_reads": 2.074,
+          "overread_rate": 0.2685
+        },
+        {
+          "threshold": 0.7,
+          "validation_accuracy": 0.389,
+          "mean_reads": 2.298,
+          "overread_rate": 0.3245
+        },
+        {
+          "threshold": 0.8,
+          "validation_accuracy": 0.389,
+          "mean_reads": 2.562,
+          "overread_rate": 0.3905
+        },
+        {
+          "threshold": 0.9,
+          "validation_accuracy": 0.389,
+          "mean_reads": 2.98,
+          "overread_rate": 0.495
+        },
+        {
+          "threshold": 0.95,
+          "validation_accuracy": 0.389,
+          "mean_reads": 3.308,
+          "overread_rate": 0.577
+        },
+        {
+          "threshold": 0.98,
+          "validation_accuracy": 0.389,
+          "mean_reads": 3.692,
+          "overread_rate": 0.673
+        }
+      ]
+    },
+    "both_0": {
+      "mode": "both",
+      "level_pct": 0,
+      "selected_threshold": 0.0,
+      "validation_accuracy": 0.972,
+      "validation_mean_reads": 1.0,
+      "best_candidate_accuracy": 0.972,
+      "validation_image_count": 2000,
+      "candidates": [
+        {
+          "threshold": 0.0,
+          "validation_accuracy": 0.972,
+          "mean_reads": 1.0,
+          "overread_rate": 0.0
+        },
+        {
+          "threshold": 0.02,
+          "validation_accuracy": 0.972,
+          "mean_reads": 1.012,
+          "overread_rate": 0.003
+        },
+        {
+          "threshold": 0.05,
+          "validation_accuracy": 0.972,
+          "mean_reads": 1.02,
+          "overread_rate": 0.005
+        },
+        {
+          "threshold": 0.1,
+          "validation_accuracy": 0.972,
+          "mean_reads": 1.044,
+          "overread_rate": 0.011
+        },
+        {
+          "threshold": 0.15,
+          "validation_accuracy": 0.972,
+          "mean_reads": 1.074,
+          "overread_rate": 0.0185
+        },
+        {
+          "threshold": 0.2,
+          "validation_accuracy": 0.972,
+          "mean_reads": 1.092,
+          "overread_rate": 0.023
+        },
+        {
+          "threshold": 0.3,
+          "validation_accuracy": 0.972,
+          "mean_reads": 1.116,
+          "overread_rate": 0.029
+        },
+        {
+          "threshold": 0.4,
+          "validation_accuracy": 0.972,
+          "mean_reads": 1.148,
+          "overread_rate": 0.037
+        },
+        {
+          "threshold": 0.5,
+          "validation_accuracy": 0.972,
+          "mean_reads": 1.182,
+          "overread_rate": 0.0455
+        },
+        {
+          "threshold": 0.6,
+          "validation_accuracy": 0.972,
+          "mean_reads": 1.214,
+          "overread_rate": 0.0535
+        },
+        {
+          "threshold": 0.7,
+          "validation_accuracy": 0.972,
+          "mean_reads": 1.278,
+          "overread_rate": 0.0695
+        },
+        {
+          "threshold": 0.8,
+          "validation_accuracy": 0.972,
+          "mean_reads": 1.372,
+          "overread_rate": 0.093
+        },
+        {
+          "threshold": 0.9,
+          "validation_accuracy": 0.972,
+          "mean_reads": 1.534,
+          "overread_rate": 0.1335
+        },
+        {
+          "threshold": 0.95,
+          "validation_accuracy": 0.972,
+          "mean_reads": 1.73,
+          "overread_rate": 0.1825
+        },
+        {
+          "threshold": 0.98,
+          "validation_accuracy": 0.972,
+          "mean_reads": 2.106,
+          "overread_rate": 0.2765
+        }
+      ]
+    },
+    "both_1": {
+      "mode": "both",
+      "level_pct": 1,
+      "selected_threshold": 0.0,
+      "validation_accuracy": 0.97,
+      "validation_mean_reads": 1.0,
+      "best_candidate_accuracy": 0.972,
+      "validation_image_count": 2000,
+      "candidates": [
+        {
+          "threshold": 0.0,
+          "validation_accuracy": 0.97,
+          "mean_reads": 1.0,
+          "overread_rate": 0.0
+        },
+        {
+          "threshold": 0.02,
+          "validation_accuracy": 0.97,
+          "mean_reads": 1.0015,
+          "overread_rate": 0.001
+        },
+        {
+          "threshold": 0.05,
+          "validation_accuracy": 0.9695,
+          "mean_reads": 1.0045,
+          "overread_rate": 0.003
+        },
+        {
+          "threshold": 0.1,
+          "validation_accuracy": 0.97,
+          "mean_reads": 1.0135,
+          "overread_rate": 0.007
+        },
+        {
+          "threshold": 0.15,
+          "validation_accuracy": 0.9705,
+          "mean_reads": 1.037,
+          "overread_rate": 0.014
+        },
+        {
+          "threshold": 0.2,
+          "validation_accuracy": 0.9715,
+          "mean_reads": 1.05,
+          "overread_rate": 0.0165
+        },
+        {
+          "threshold": 0.3,
+          "validation_accuracy": 0.972,
+          "mean_reads": 1.0935,
+          "overread_rate": 0.027
+        },
+        {
+          "threshold": 0.4,
+          "validation_accuracy": 0.972,
+          "mean_reads": 1.1375,
+          "overread_rate": 0.038
+        },
+        {
+          "threshold": 0.5,
+          "validation_accuracy": 0.972,
+          "mean_reads": 1.1765,
+          "overread_rate": 0.0475
+        },
+        {
+          "threshold": 0.6,
+          "validation_accuracy": 0.972,
+          "mean_reads": 1.207,
+          "overread_rate": 0.055
+        },
+        {
+          "threshold": 0.7,
+          "validation_accuracy": 0.972,
+          "mean_reads": 1.261,
+          "overread_rate": 0.069
+        },
+        {
+          "threshold": 0.8,
+          "validation_accuracy": 0.972,
+          "mean_reads": 1.351,
+          "overread_rate": 0.0925
+        },
+        {
+          "threshold": 0.9,
+          "validation_accuracy": 0.972,
+          "mean_reads": 1.5115,
+          "overread_rate": 0.1355
+        },
+        {
+          "threshold": 0.95,
+          "validation_accuracy": 0.972,
+          "mean_reads": 1.7325,
+          "overread_rate": 0.191
+        },
+        {
+          "threshold": 0.98,
+          "validation_accuracy": 0.972,
+          "mean_reads": 2.087,
+          "overread_rate": 0.283
+        }
+      ]
+    },
+    "both_2": {
+      "mode": "both",
+      "level_pct": 2,
+      "selected_threshold": 0.3,
+      "validation_accuracy": 0.968,
+      "validation_mean_reads": 1.0925,
+      "best_candidate_accuracy": 0.9685,
+      "validation_image_count": 2000,
+      "candidates": [
+        {
+          "threshold": 0.0,
+          "validation_accuracy": 0.9635,
+          "mean_reads": 1.0,
+          "overread_rate": 0.0
+        },
+        {
+          "threshold": 0.02,
+          "validation_accuracy": 0.9625,
+          "mean_reads": 1.0025,
+          "overread_rate": 0.0025
+        },
+        {
+          "threshold": 0.05,
+          "validation_accuracy": 0.961,
+          "mean_reads": 1.008,
+          "overread_rate": 0.0075
+        },
+        {
+          "threshold": 0.1,
+          "validation_accuracy": 0.961,
+          "mean_reads": 1.0165,
+          "overread_rate": 0.011
+        },
+        {
+          "threshold": 0.15,
+          "validation_accuracy": 0.9635,
+          "mean_reads": 1.0345,
+          "overread_rate": 0.0155
+        },
+        {
+          "threshold": 0.2,
+          "validation_accuracy": 0.9645,
+          "mean_reads": 1.0525,
+          "overread_rate": 0.02
+        },
+        {
+          "threshold": 0.3,
+          "validation_accuracy": 0.968,
+          "mean_reads": 1.0925,
+          "overread_rate": 0.0295
+        },
+        {
+          "threshold": 0.4,
+          "validation_accuracy": 0.9685,
+          "mean_reads": 1.1325,
+          "overread_rate": 0.0415
+        },
+        {
+          "threshold": 0.5,
+          "validation_accuracy": 0.968,
+          "mean_reads": 1.17,
+          "overread_rate": 0.0525
+        },
+        {
+          "threshold": 0.6,
+          "validation_accuracy": 0.9675,
+          "mean_reads": 1.2295,
+          "overread_rate": 0.0635
+        },
+        {
+          "threshold": 0.7,
+          "validation_accuracy": 0.9675,
+          "mean_reads": 1.2785,
+          "overread_rate": 0.076
+        },
+        {
+          "threshold": 0.8,
+          "validation_accuracy": 0.9675,
+          "mean_reads": 1.365,
+          "overread_rate": 0.102
+        },
+        {
+          "threshold": 0.9,
+          "validation_accuracy": 0.9675,
+          "mean_reads": 1.515,
+          "overread_rate": 0.1415
+        },
+        {
+          "threshold": 0.95,
+          "validation_accuracy": 0.9675,
+          "mean_reads": 1.7195,
+          "overread_rate": 0.1925
+        },
+        {
+          "threshold": 0.98,
+          "validation_accuracy": 0.9675,
+          "mean_reads": 2.0555,
+          "overread_rate": 0.2775
+        }
+      ]
+    },
+    "both_5": {
+      "mode": "both",
+      "level_pct": 5,
+      "selected_threshold": 0.9,
+      "validation_accuracy": 0.923,
+      "validation_mean_reads": 2.118,
+      "best_candidate_accuracy": 0.923,
+      "validation_image_count": 2000,
+      "candidates": [
+        {
+          "threshold": 0.0,
+          "validation_accuracy": 0.8995,
+          "mean_reads": 1.0,
+          "overread_rate": 0.0
+        },
+        {
+          "threshold": 0.02,
+          "validation_accuracy": 0.9005,
+          "mean_reads": 1.0045,
+          "overread_rate": 0.0045
+        },
+        {
+          "threshold": 0.05,
+          "validation_accuracy": 0.9015,
+          "mean_reads": 1.0125,
+          "overread_rate": 0.012
+        },
+        {
+          "threshold": 0.1,
+          "validation_accuracy": 0.9045,
+          "mean_reads": 1.0325,
+          "overread_rate": 0.0275
+        },
+        {
+          "threshold": 0.15,
+          "validation_accuracy": 0.9065,
+          "mean_reads": 1.0535,
+          "overread_rate": 0.0385
+        },
+        {
+          "threshold": 0.2,
+          "validation_accuracy": 0.9085,
+          "mean_reads": 1.0825,
+          "overread_rate": 0.0505
+        },
+        {
+          "threshold": 0.3,
+          "validation_accuracy": 0.91,
+          "mean_reads": 1.153,
+          "overread_rate": 0.072
+        },
+        {
+          "threshold": 0.4,
+          "validation_accuracy": 0.9125,
+          "mean_reads": 1.255,
+          "overread_rate": 0.102
+        },
+        {
+          "threshold": 0.5,
+          "validation_accuracy": 0.9155,
+          "mean_reads": 1.36,
+          "overread_rate": 0.1315
+        },
+        {
+          "threshold": 0.6,
+          "validation_accuracy": 0.917,
+          "mean_reads": 1.4945,
+          "overread_rate": 0.1585
+        },
+        {
+          "threshold": 0.7,
+          "validation_accuracy": 0.917,
+          "mean_reads": 1.65,
+          "overread_rate": 0.194
+        },
+        {
+          "threshold": 0.8,
+          "validation_accuracy": 0.92,
+          "mean_reads": 1.83,
+          "overread_rate": 0.233
+        },
+        {
+          "threshold": 0.9,
+          "validation_accuracy": 0.923,
+          "mean_reads": 2.118,
+          "overread_rate": 0.304
+        },
+        {
+          "threshold": 0.95,
+          "validation_accuracy": 0.923,
+          "mean_reads": 2.353,
+          "overread_rate": 0.3615
+        },
+        {
+          "threshold": 0.98,
+          "validation_accuracy": 0.923,
+          "mean_reads": 2.752,
+          "overread_rate": 0.469
+        }
+      ]
+    },
+    "both_10": {
+      "mode": "both",
+      "level_pct": 10,
+      "selected_threshold": 0.98,
+      "validation_accuracy": 0.7225,
+      "validation_mean_reads": 3.5345,
+      "best_candidate_accuracy": 0.7225,
+      "validation_image_count": 2000,
+      "candidates": [
+        {
+          "threshold": 0.0,
+          "validation_accuracy": 0.628,
+          "mean_reads": 1.0,
+          "overread_rate": 0.0
+        },
+        {
+          "threshold": 0.02,
+          "validation_accuracy": 0.6285,
+          "mean_reads": 1.0075,
+          "overread_rate": 0.0075
+        },
+        {
+          "threshold": 0.05,
+          "validation_accuracy": 0.632,
+          "mean_reads": 1.023,
+          "overread_rate": 0.0215
+        },
+        {
+          "threshold": 0.1,
+          "validation_accuracy": 0.6395,
+          "mean_reads": 1.0445,
+          "overread_rate": 0.0405
+        },
+        {
+          "threshold": 0.15,
+          "validation_accuracy": 0.6425,
+          "mean_reads": 1.086,
+          "overread_rate": 0.067
+        },
+        {
+          "threshold": 0.2,
+          "validation_accuracy": 0.648,
+          "mean_reads": 1.128,
+          "overread_rate": 0.084
+        },
+        {
+          "threshold": 0.3,
+          "validation_accuracy": 0.6585,
+          "mean_reads": 1.2605,
+          "overread_rate": 0.131
+        },
+        {
+          "threshold": 0.4,
+          "validation_accuracy": 0.666,
+          "mean_reads": 1.4435,
+          "overread_rate": 0.1735
+        },
+        {
+          "threshold": 0.5,
+          "validation_accuracy": 0.6785,
+          "mean_reads": 1.6535,
+          "overread_rate": 0.2185
+        },
+        {
+          "threshold": 0.6,
+          "validation_accuracy": 0.6905,
+          "mean_reads": 1.878,
+          "overread_rate": 0.2675
+        },
+        {
+          "threshold": 0.7,
+          "validation_accuracy": 0.699,
+          "mean_reads": 2.1175,
+          "overread_rate": 0.321
+        },
+        {
+          "threshold": 0.8,
+          "validation_accuracy": 0.7085,
+          "mean_reads": 2.4285,
+          "overread_rate": 0.3935
+        },
+        {
+          "threshold": 0.9,
+          "validation_accuracy": 0.7105,
+          "mean_reads": 2.8305,
+          "overread_rate": 0.4805
+        },
+        {
+          "threshold": 0.95,
+          "validation_accuracy": 0.7155,
+          "mean_reads": 3.168,
+          "overread_rate": 0.565
+        },
+        {
+          "threshold": 0.98,
+          "validation_accuracy": 0.7225,
+          "mean_reads": 3.5345,
+          "overread_rate": 0.6505
+        }
+      ]
+    },
+    "both_20": {
+      "mode": "both",
+      "level_pct": 20,
+      "selected_threshold": 0.98,
+      "validation_accuracy": 0.29,
+      "validation_mean_reads": 3.507,
+      "best_candidate_accuracy": 0.29,
+      "validation_image_count": 2000,
+      "candidates": [
+        {
+          "threshold": 0.0,
+          "validation_accuracy": 0.2345,
+          "mean_reads": 1.0,
+          "overread_rate": 0.0
+        },
+        {
+          "threshold": 0.02,
+          "validation_accuracy": 0.2345,
+          "mean_reads": 1.011,
+          "overread_rate": 0.011
+        },
+        {
+          "threshold": 0.05,
+          "validation_accuracy": 0.2345,
+          "mean_reads": 1.0225,
+          "overread_rate": 0.0215
+        },
+        {
+          "threshold": 0.1,
+          "validation_accuracy": 0.235,
+          "mean_reads": 1.0435,
+          "overread_rate": 0.038
+        },
+        {
+          "threshold": 0.15,
+          "validation_accuracy": 0.236,
+          "mean_reads": 1.0845,
+          "overread_rate": 0.065
+        },
+        {
+          "threshold": 0.2,
+          "validation_accuracy": 0.24,
+          "mean_reads": 1.1445,
+          "overread_rate": 0.091
+        },
+        {
+          "threshold": 0.3,
+          "validation_accuracy": 0.248,
+          "mean_reads": 1.339,
+          "overread_rate": 0.132
+        },
+        {
+          "threshold": 0.4,
+          "validation_accuracy": 0.2555,
+          "mean_reads": 1.555,
+          "overread_rate": 0.1775
+        },
+        {
+          "threshold": 0.5,
+          "validation_accuracy": 0.261,
+          "mean_reads": 1.7975,
+          "overread_rate": 0.2295
+        },
+        {
+          "threshold": 0.6,
+          "validation_accuracy": 0.265,
+          "mean_reads": 2.0245,
+          "overread_rate": 0.277
+        },
+        {
+          "threshold": 0.7,
+          "validation_accuracy": 0.271,
+          "mean_reads": 2.2445,
+          "overread_rate": 0.3295
+        },
+        {
+          "threshold": 0.8,
+          "validation_accuracy": 0.272,
+          "mean_reads": 2.5225,
+          "overread_rate": 0.3945
+        },
+        {
+          "threshold": 0.9,
+          "validation_accuracy": 0.2805,
+          "mean_reads": 2.8575,
+          "overread_rate": 0.4705
+        },
+        {
+          "threshold": 0.95,
+          "validation_accuracy": 0.2865,
+          "mean_reads": 3.1705,
+          "overread_rate": 0.5495
+        },
+        {
+          "threshold": 0.98,
+          "validation_accuracy": 0.29,
+          "mean_reads": 3.507,
+          "overread_rate": 0.6305
+        }
+      ]
+    }
+  }
+}

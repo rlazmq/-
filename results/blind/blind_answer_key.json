@@ -1,0 +1,47 @@
+{
+  "experiment": "blind_answer_key",
+  "warning": "이 파일은 정답이다. 진단 참가자에게 미리 보여주지 않는다.",
+  "selection_seed": 20261225,
+  "cases": [
+    {
+      "case_id": 1,
+      "mode": "both",
+      "level_pct": 10.0,
+      "condition_id": "both_10",
+      "read_sd_pct": 10.0,
+      "device_sd_pct": 10.0
+    },
+    {
+      "case_id": 2,
+      "mode": "read",
+      "level_pct": 10.0,
+      "condition_id": "read_10",
+      "read_sd_pct": 10.0,
+      "device_sd_pct": 0.0
+    },
+    {
+      "case_id": 3,
+      "mode": "device",
+      "level_pct": 20.0,
+      "condition_id": "device_20",
+      "read_sd_pct": 0.0,
+      "device_sd_pct": 20.0
+    },
+    {
+      "case_id": 4,
+      "mode": "device",
+      "level_pct": 10.0,
+      "condition_id": "device_10",
+      "read_sd_pct": 0.0,
+      "device_sd_pct": 10.0
+    },
+    {
+      "case_id": 5,
+      "mode": "both",
+      "level_pct": 1.0,
+      "condition_id": "both_1",
+      "read_sd_pct": 1.0,
+      "device_sd_pct": 1.0
+    }
+  ]
+}

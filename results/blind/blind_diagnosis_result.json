@@ -1,0 +1,128 @@
+{
+  "experiment": "blind_diagnosis_result",
+  "automated_classifier": {
+    "method": "exp3 진단표의 log(반복성 SD+eps), log(칩 관련 SD+eps), %GRR 특징에 대한 최근접 이웃",
+    "reference": "experiment 3 diagnostic grid (same 30 images and model assumptions)",
+    "feature_names": [
+      "log(sigma_repeat + 1e-6)",
+      "log(sigma_chip_related + 1e-6)",
+      "study_variation_gauge / 100"
+    ],
+    "scaler_mean": [
+      -7.206099878690462,
+      -5.990531289254853,
+      0.46382119994792703
+    ],
+    "scaler_scale": [
+      5.9290321919649065,
+      4.9455827022475995,
+      0.3671184370737598
+    ]
+  },
+  "n_cases": 5,
+  "accuracy_mode": 1.0,
+  "accuracy_level_exact": 1.0,
+  "accuracy_relative_size": 1.0,
+  "accuracy_condition_exact": 1.0,
+  "relative_size_bins": {
+    "low": "1% or 2%",
+    "medium": "5% or 10%",
+    "high": "20%"
+  },
+  "cases": [
+    {
+      "case_id": 1,
+      "mode": "both",
+      "level_pct": 10.0,
+      "condition_id": "both_10",
+      "read_sd_pct": 10.0,
+      "device_sd_pct": 10.0,
+      "predicted_mode": "both",
+      "predicted_level_pct": 10.0,
+      "predicted_relative_size": "medium",
+      "nearest_reference_condition": "both_10",
+      "feature_distance": 0.0782876806164913,
+      "mode_correct": true,
+      "level_correct": true,
+      "relative_size_correct": true,
+      "condition_correct": true
+    },
+    {
+      "case_id": 2,
+      "mode": "read",
+      "level_pct": 10.0,
+      "condition_id": "read_10",
+      "read_sd_pct": 10.0,
+      "device_sd_pct": 0.0,
+      "predicted_mode": "read",
+      "predicted_level_pct": 10.0,
+      "predicted_relative_size": "medium",
+      "nearest_reference_condition": "read_10",
+      "feature_distance": 0.17806530531662212,
+      "mode_correct": true,
+      "level_correct": true,
+      "relative_size_correct": true,
+      "condition_correct": true
+    },
+    {
+      "case_id": 3,
+      "mode": "device",
+      "level_pct": 20.0,
+      "condition_id": "device_20",
+      "read_sd_pct": 0.0,
+      "device_sd_pct": 20.0,
+      "predicted_mode": "device",
+      "predicted_level_pct": 20.0,
+      "predicted_relative_size": "high",
+      "nearest_reference_condition": "device_20",
+      "feature_distance": 0.03436359415782545,
+      "mode_correct": true,
+      "level_correct": true,
+      "relative_size_correct": true,
+      "condition_correct": true
+    },
+    {
+      "case_id": 4,
+      "mode": "device",
+      "level_pct": 10.0,
+      "condition_id": "device_10",
+      "read_sd_pct": 0.0,
+      "device_sd_pct": 10.0,
+      "predicted_mode": "device",
+      "predicted_level_pct": 10.0,
+      "predicted_relative_size": "medium",
+      "nearest_reference_condition": "device_10",
+      "feature_distance": 0.005081051433818572,
+      "mode_correct": true,
+      "level_correct": true,
+      "relative_size_correct": true,
+      "condition_correct": true
+    },
+    {
+      "case_id": 5,
+      "mode": "both",
+      "level_pct": 1.0,
+      "condition_id": "both_1",
+      "read_sd_pct": 1.0,
+      "device_sd_pct": 1.0,
+      "predicted_mode": "both",
+      "predicted_level_pct": 1.0,
+      "predicted_relative_size": "low",
+      "nearest_reference_condition": "both_1",
+      "feature_distance": 0.02073144917702667,
+      "mode_correct": true,
+      "level_correct": true,
+      "relative_size_correct": true,
+      "condition_correct": true
+    }
+  ],
+  "human_blind_test": {
+    "performed": false,
+    "note": "자동 분류기 검증만 수행했다. 팀원이 blind_analysis_only.json만 보고 진단한 뒤 blind_answer_key.json과 비교하는 실제 블라인드 테스트가 필요하다."
+  },
+  "limitations": [
+    "참조 격자와 블라인드 세트가 같은 30장 이미지, 같은 기준 모델, 같은 편차 모델을 사용하므로 독립적인 외부 검증이 아니다.",
+    "자동 분류기는 진단 파이프라인이 편차 종류와 크기를 구별할 수 있는지 확인하는 최소 점검이다. 사람의 블라인드 진단 정확도를 대신하지 않는다.",
+    "편차 수준이 1%, 2%처럼 작으면 진단 특징이 겹쳐 수준 추정이 틀릴 수 있다."
+  ]
+}

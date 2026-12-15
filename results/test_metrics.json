@@ -1,0 +1,9 @@
+{
+  "split": "official MNIST test 10,000 (never used for training, early stopping, tuning, or difficulty selection)",
+  "plain_float_accuracy": 0.9739,
+  "baseline_memristor_clean_accuracy": 0.974,
+  "variation_aware_memristor_clean_accuracy": 0.969,
+  "quantization_accuracy_gap_pp": 0.009999999999998899,
+  "variation_aware_vs_baseline_clean_gap_pp": -0.5000000000000004,
+  "note": "0% deviation, 64-level quantized differential conductance (bias digital). Quantization gap is reported separately from noise effects."
+}

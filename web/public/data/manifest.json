@@ -1,0 +1,749 @@
+{
+  "generated_at": "2026-12-15T06:03:33Z",
+  "project": {
+    "name": "Memristor AI Gauge Lab",
+    "disclaimer": "모든 결과는 MNIST 데이터와 가상 멤리스터 모델로 만든 시뮬레이션이다. 실제 반도체 칩을 측정한 값이 아니다.",
+    "provisional_notice": "전도도 범위, 64단계, 편차 수준, 학습 조건은 연구 계획서 기반의 잠정 설정값이다. 담당 교수님의 실제 측정 조건을 확인하기 전까지 확정된 소자 특성이 아니다."
+  },
+  "version": "1.0.0",
+  "fingerprint": "b9d83d7328dbacf3",
+  "engine": "Python research engine (NumPy/PyTorch/SciPy/statsmodels/scikit-learn) → JSON → React display",
+  "disclaimer": "모든 결과는 MNIST 데이터와 가상 멤리스터 모델로 만든 시뮬레이션이다. 실제 반도체 칩을 측정한 값이 아니다.",
+  "config": {
+    "schema_version": "1.0.0",
+    "project": {
+      "name": "Memristor AI Gauge Lab",
+      "disclaimer": "모든 결과는 MNIST 데이터와 가상 멤리스터 모델로 만든 시뮬레이션이다. 실제 반도체 칩을 측정한 값이 아니다.",
+      "provisional_notice": "전도도 범위, 64단계, 편차 수준, 학습 조건은 연구 계획서 기반의 잠정 설정값이다. 담당 교수님의 실제 측정 조건을 확인하기 전까지 확정된 소자 특성이 아니다."
+    },
+    "seed": 20261215,
+    "paths": {
+      "data_dir": "data/mnist",
+      "processed_dir": "data/processed",
+      "artifacts_dir": "artifacts",
+      "results_dir": "results",
+      "web_data_dir": "web/public/data"
+    },
+    "data": {
+      "train_size": 50000,
+      "validation_size": 10000,
+      "test_size": 10000,
+      "split_seed": 20261215,
+      "pixel_scale": "pixel_uint8 / 255.0",
+      "test_policy": "공식 MNIST test 10,000장은 학습, 조기 종료, 임계값 조정, 난이도 선정에 사용하지 않는다."
+    },
+    "model": {
+      "input_dim": 784,
+      "hidden_dim": 128,
+      "output_dim": 10,
+      "hidden_activation": "relu",
+      "output_activation": "softmax_after_logits",
+      "bias_handling": "digital_fp32_bias_added_after_crossbar_readout"
+    },
+    "training": {
+      "device": "cpu",
+      "torch_threads": 2,
+      "epochs": 18,
+      "batch_size": 256,
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "lr_scheduler": "step_lr",
+      "lr_step_size": 6,
+      "lr_gamma": 0.5,
+      "early_stopping_patience": 4,
+      "plain_seed": 20261215,
+      "variation_aware_seed": 20261216,
+      "variation_aware_read_std_pct": 5.0,
+      "variation_aware_device_std_pct": 5.0,
+      "variation_aware_device_noise_persistence": "one_fixed_chip_realization_per_epoch",
+      "variation_aware_read_noise_persistence": "fresh_per_minibatch",
+      "variation_aware_quantization": "straight_through_estimator_over_differential_64_level_conductances",
+      "checkpoint_selection": "best_clean_memristor_validation_accuracy_within_epochs"
+    },
+    "memristor": {
+      "g_min_ms": 1.4,
+      "g_max_ms": 3.5,
+      "quantization_levels": 64,
+      "quantization_rule": "round_half_up_to_nearest_of_64_levels_including_both_endpoints",
+      "weight_representation": "difference_of_two_memristors_G_plus_minus_G_minus",
+      "weight_reference": "per_layer_max_abs_weight",
+      "weight_mapping": "r=clip(w/W_ref,-1,1); G_plus_target=G_min+(1+r)/2*(G_max-G_min); G_minus_target=G_min+(1-r)/2*(G_max-G_min)",
+      "read_voltage_v": 0.1,
+      "read_voltage_note": "0.1 V는 웹 계산 원리 화면의 기본 예시 전압이다. 행렬 추론은 정규화 전도도 차이로 계산하므로 특정 전압에 종속되지 않는다.",
+      "deviation_levels_pct": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        20
+      ],
+      "deviation_definition": "상대 표준편차(%). epsilon~Normal(0, (level_pct/100)^2)를 전도도에 곱한다. 전도도 범위(1.4~3.5 mS)에 대한 %가 아니다.",
+      "device_noise": {
+        "model": "G_chip=clip(G_prog*(1+eps_device),G_min,G_max), eps_device~Normal(0,sigma_device^2)",
+        "fixed_per_chip": true,
+        "drawn_per_device_cell": true
+      },
+      "read_noise": {
+        "model": "G_read=clip(G_chip*(1+eps_read),G_min,G_max), eps_read~Normal(0,sigma_read^2)",
+        "fresh_each_read": true,
+        "drawn_per_device_cell": true,
+        "default_evaluation_algorithm": "moment_matched_preeactivation_gaussian",
+        "evaluation_note": "대규모 실험은 각 셀의 절단 정규분포 1·2차 모멘트를 계산해 층별 사전활성화 잡음을 가우시안으로 샘플링한다. 단일 셀 샘플링(exact)은 테스트와 소규모 검증에 사용한다.",
+        "clipping_enabled": true,
+        "clipping_bounds": "[g_min_ms, g_max_ms]",
+        "clipping_policy": "programming, device variation, read variation의 각 단계에서 경계를 벗어난 값을 경계로 자른다. 칩 생성 시 실제 클리핑 셀 수와 읽기 시 기대 클리핑 셀 수를 기록한다."
+      }
+    },
+    "threshold_tuning": {
+      "validation_image_limit": 2000,
+      "reads_per_image": 5,
+      "candidate_margin_thresholds": [
+        0.0,
+        0.02,
+        0.05,
+        0.1,
+        0.15,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9,
+        0.95,
+        0.98
+      ],
+      "accuracy_slack": 0.002,
+      "selection_rule": "검증 정확도가 후보 중 최고 정확도에서 accuracy_slack 이내인 후보만 남기고, 그중 평균 읽기 횟수가 가장 적은 임계값을 고른다. 동률이면 더 낮은 임계값을 고른다.",
+      "tuning_policy": "검증 데이터만 사용한다. 최종 평가 데이터는 임계값 선택에 사용하지 않는다."
+    },
+    "exp1": {
+      "name": "편차와 판정 재현성",
+      "model": "baseline_memristor",
+      "modes": [
+        "read",
+        "device",
+        "both"
+      ],
+      "levels_pct": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        20
+      ],
+      "primary_chip_repeats": 10,
+      "compare_chips": 10,
+      "chip_reads_each": 1,
+      "seed_label": "exp1"
+    },
+    "exp2": {
+      "name": "해결 방법 비교",
+      "modes": [
+        "read",
+        "device",
+        "both"
+      ],
+      "levels_pct": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        20
+      ],
+      "chips": 5,
+      "decision_trials": 10,
+      "max_reads": 5,
+      "methods": [
+        "fixed_1",
+        "fixed_3",
+        "fixed_5",
+        "adaptive",
+        "variation_aware",
+        "variation_aware_fixed_3"
+      ],
+      "variation_aware_fixed_3_reads": 3,
+      "seed_label": "exp2"
+    },
+    "exp3": {
+      "name": "Gauge R&R 측정시스템분석",
+      "source_split": "validation",
+      "images_per_difficulty": 10,
+      "difficulties": [
+        "easy",
+        "normal",
+        "hard"
+      ],
+      "difficulty_rule": "검증 10,000장을 기준 멤리스터 모델(편차 0%)의 판정 여유로 오름차순 정렬한다. 아래 10장=hard, 가운데 10장(중앙값 부근)=normal, 위 10장=easy로 고른다. 동률은 검증 인덱스 오름차순으로 깬다.",
+      "chips": 10,
+      "repeats": 5,
+      "modes": [
+        "read",
+        "device",
+        "both"
+      ],
+      "levels_pct": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        20
+      ],
+      "default_mode": "both",
+      "default_level_pct": 5,
+      "seed_label": "exp3",
+      "variance_estimation": "balanced_two_way_random_effects_anova",
+      "negative_variance_policy": "max(0, estimate); 원래 추정값도 함께 기록",
+      "kappa": {
+        "within_chip": "Fleiss' kappa, each chip: 30 items x 5 repeated reads",
+        "between_chip": "Fleiss' kappa, each image: chip majority labels from 10 chips; plus mean pairwise Cohen's kappa",
+        "against_truth": "mean of per-chip Cohen's kappa (chip majority vs true digit) and pooled accuracy",
+        "undefined_rule": "expected agreement >= 1-1e-12 or fewer than 2 raters/categories: return null and record reason"
+      }
+    },
+    "exp4": {
+      "name": "3σ 재판정 규칙",
+      "source_split": "test",
+      "modes": [
+        "read",
+        "device",
+        "both"
+      ],
+      "levels_pct": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        20
+      ],
+      "sigma_multiplier": 3.0,
+      "max_reads": 5,
+      "decision_trials": 10,
+      "seed_label": "exp4",
+      "methods": [
+        "fixed_1",
+        "fixed_3",
+        "fixed_5",
+        "adaptive_tuned",
+        "three_sigma"
+      ],
+      "sigma_source": "exp3 repeatability standard deviation for the same mode and deviation level",
+      "stop_rule": "첫 읽기와 추가 읽기의 평균 소프트맥스 확률에서 1등-2등 여유를 계산한다. 여유가 임계값보다 크면 중단하고, 임계값 이하이면 최대 max_reads까지 한 번에 하나씩 더 읽는다. 최종 판정은 사용한 모든 읽기의 다수결이며 동률은 누적 확률합이 큰 숫자, 그래도 동률이면 작은 숫자로 정한다.",
+      "accuracy_per_read_definition": "accuracy / mean_reads (정확도 비율을 평균 읽기 횟수로 나눈 비율형 지표. 단독 품질 점수가 아니다.)"
+    },
+    "recommendation": {
+      "gauge_pct_significance_threshold": 10.0,
+      "dominant_component_share_threshold": 0.6,
+      "mixed_component_share_threshold": 0.25,
+      "basis": "gauge_var=chip_var+interaction_var+repeat_var. gauge% of total variance < 10%이고 관측된 반복 판정 뒤집힘과 칩 간 불일치가 모두 0일 때만 안정으로 진단한다. 그렇지 않으면 repeat_share>=0.6이면 읽기 편차 우세, (chip+interaction)_share>=0.6이면 칩 간 편차 우세, 두 share가 모두 >=0.25(그리고 어느 쪽도 0.6 이상이 아님)이면 혼합으로 진단한다. 임계값은 AIAG 참고 기준을 응용한 발견적 기준이며 인증 기준이 아니다.",
+      "evidence_rule": "권고는 진단된 우세 성분에 대응하는 해결책을 고르고, 같은 편차 조건의 실험 2 결과에서 관측한 정확도·뒤집힘·읽기 횟수 변화를 함께 제시한다. 실험 근거가 기대만큼 개선되지 않으면 그 사실을 함께 표시한다."
+    },
+    "blind": {
+      "cases": 5,
+      "chips": 10,
+      "repeats": 5,
+      "images_per_difficulty": 10,
+      "selection_seed": 20261225,
+      "classifier": "exp3 진단표의 log(반복성 SD+eps), log(칩 관련 SD+eps), %GRR 특징에 대한 최근접 이웃",
+      "human_protocol_note": "자동 진단 검증만 수행한다. 팀원이 참여하는 실제 블라인드 테스트는 별도 절차로 수행해야 한다."
+    },
+    "exp5": {
+      "status": "deferred_pending_verified_device_model",
+      "provisional_nonlinearity_values": [
+        0.84,
+        0.19
+      ],
+      "note": "검증된 비선형성 방정식과 펄스 폭 모델이 없으므로 임의의 수식을 만들지 않는다. 물리 모델이 확인되면 구현한다."
+    }
+  },
+  "data": {
+    "sizes": {
+      "train": 50000,
+      "validation": 10000,
+      "test": 10000
+    },
+    "label_counts": {
+      "train": [
+        4918,
+        5594,
+        4952,
+        5078,
+        4920,
+        4540,
+        4908,
+        5225,
+        4866,
+        4999
+      ],
+      "validation": [
+        1005,
+        1148,
+        1006,
+        1053,
+        922,
+        881,
+        1010,
+        1040,
+        985,
+        950
+      ],
+      "test": [
+        980,
+        1135,
+        1032,
+        1010,
+        982,
+        892,
+        958,
+        1028,
+        974,
+        1009
+      ]
+    },
+    "split_seed": 20261215,
+    "policy": "공식 MNIST test 10,000장은 학습, 조기 종료, 임계값 조정, 난이도 선정에 사용하지 않는다.",
+    "train_validation_index_overlap": 0,
+    "hashes": {
+      "train_x": "ebcebd08851688c278c00188202b6a7ebbce6e5e2469ce667b4973a402f4efef",
+      "train_y": "5b85138484fa3c5bbe0015db881b81b19c41f8421f6bf18f2805d9fbb64e3fc7",
+      "validation_x": "8a5c4ce48c848552fd930084ce016b8fa818cdffd1064b818e6c3b13d6b64e7f",
+      "validation_y": "0b6f221665e9bc81a231293f097216188df23a192d2dc16e1020ef3b87994e1a",
+      "test_x": "6d87418db22cc8025d05968bec9bd5c3932904b23485740db143a061a2c9d161",
+      "test_y": "2fd8de6bdb8d11780b4b96dc57847bcfe6953f7c32aa48bfcd8237c3b7847243"
+    }
+  },
+  "training": {
+    "plain": {
+      "variant": "plain",
+      "seed": 20261215,
+      "best_epoch": 17,
+      "best_clean_memristor_val_accuracy": 0.9723,
+      "epochs_run": 18,
+      "elapsed_seconds": 22.1,
+      "robust_training": {
+        "enabled": false,
+        "read_std_pct": 0.0,
+        "device_std_pct": 0.0,
+        "device_noise_persistence": "none",
+        "read_noise_persistence": "none"
+      }
+    },
+    "variation_aware": {
+      "variant": "variation_aware",
+      "seed": 20261216,
+      "best_epoch": 14,
+      "best_clean_memristor_val_accuracy": 0.9709,
+      "epochs_run": 18,
+      "elapsed_seconds": 41.97,
+      "robust_training": {
+        "enabled": true,
+        "read_std_pct": 5.0,
+        "device_std_pct": 5.0,
+        "device_noise_persistence": "one_fixed_chip_realization_per_epoch",
+        "read_noise_persistence": "fresh_per_minibatch"
+      }
+    },
+    "histories": {
+      "plain": [
+        {
+          "epoch": 1,
+          "train_loss": 0.569491,
+          "float_val_accuracy": 0.9164,
+          "clean_memristor_val_accuracy": 0.9156,
+          "selection_accuracy": 0.9156,
+          "learning_rate": 0.001,
+          "is_best": true
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.253573,
+          "float_val_accuracy": 0.9339,
+          "clean_memristor_val_accuracy": 0.9341,
+          "selection_accuracy": 0.9341,
+          "learning_rate": 0.001,
+          "is_best": true
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.19883,
+          "float_val_accuracy": 0.9457,
+          "clean_memristor_val_accuracy": 0.9454,
+          "selection_accuracy": 0.9454,
+          "learning_rate": 0.001,
+          "is_best": true
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.163177,
+          "float_val_accuracy": 0.9543,
+          "clean_memristor_val_accuracy": 0.9539,
+          "selection_accuracy": 0.9539,
+          "learning_rate": 0.001,
+          "is_best": true
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.136529,
+          "float_val_accuracy": 0.9592,
+          "clean_memristor_val_accuracy": 0.9586,
+          "selection_accuracy": 0.9586,
+          "learning_rate": 0.001,
+          "is_best": true
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.116606,
+          "float_val_accuracy": 0.962,
+          "clean_memristor_val_accuracy": 0.9627,
+          "selection_accuracy": 0.9627,
+          "learning_rate": 0.0005,
+          "is_best": true
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.099867,
+          "float_val_accuracy": 0.9641,
+          "clean_memristor_val_accuracy": 0.9648,
+          "selection_accuracy": 0.9648,
+          "learning_rate": 0.0005,
+          "is_best": true
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.093109,
+          "float_val_accuracy": 0.9646,
+          "clean_memristor_val_accuracy": 0.9643,
+          "selection_accuracy": 0.9643,
+          "learning_rate": 0.0005,
+          "is_best": false
+        },
+        {
+          "epoch": 9,
+          "train_loss": 0.087447,
+          "float_val_accuracy": 0.966,
+          "clean_memristor_val_accuracy": 0.9655,
+          "selection_accuracy": 0.9655,
+          "learning_rate": 0.0005,
+          "is_best": true
+        },
+        {
+          "epoch": 10,
+          "train_loss": 0.081985,
+          "float_val_accuracy": 0.9678,
+          "clean_memristor_val_accuracy": 0.9675,
+          "selection_accuracy": 0.9675,
+          "learning_rate": 0.0005,
+          "is_best": true
+        },
+        {
+          "epoch": 11,
+          "train_loss": 0.077377,
+          "float_val_accuracy": 0.9697,
+          "clean_memristor_val_accuracy": 0.97,
+          "selection_accuracy": 0.97,
+          "learning_rate": 0.0005,
+          "is_best": true
+        },
+        {
+          "epoch": 12,
+          "train_loss": 0.072741,
+          "float_val_accuracy": 0.9701,
+          "clean_memristor_val_accuracy": 0.9708,
+          "selection_accuracy": 0.9708,
+          "learning_rate": 0.00025,
+          "is_best": true
+        },
+        {
+          "epoch": 13,
+          "train_loss": 0.066953,
+          "float_val_accuracy": 0.9715,
+          "clean_memristor_val_accuracy": 0.9717,
+          "selection_accuracy": 0.9717,
+          "learning_rate": 0.00025,
+          "is_best": true
+        },
+        {
+          "epoch": 14,
+          "train_loss": 0.064637,
+          "float_val_accuracy": 0.9718,
+          "clean_memristor_val_accuracy": 0.9713,
+          "selection_accuracy": 0.9713,
+          "learning_rate": 0.00025,
+          "is_best": false
+        },
+        {
+          "epoch": 15,
+          "train_loss": 0.062856,
+          "float_val_accuracy": 0.9709,
+          "clean_memristor_val_accuracy": 0.9709,
+          "selection_accuracy": 0.9709,
+          "learning_rate": 0.00025,
+          "is_best": false
+        },
+        {
+          "epoch": 16,
+          "train_loss": 0.061264,
+          "float_val_accuracy": 0.9714,
+          "clean_memristor_val_accuracy": 0.9712,
+          "selection_accuracy": 0.9712,
+          "learning_rate": 0.00025,
+          "is_best": false
+        },
+        {
+          "epoch": 17,
+          "train_loss": 0.059305,
+          "float_val_accuracy": 0.9724,
+          "clean_memristor_val_accuracy": 0.9723,
+          "selection_accuracy": 0.9723,
+          "learning_rate": 0.00025,
+          "is_best": true
+        },
+        {
+          "epoch": 18,
+          "train_loss": 0.057621,
+          "float_val_accuracy": 0.973,
+          "clean_memristor_val_accuracy": 0.9721,
+          "selection_accuracy": 0.9721,
+          "learning_rate": 0.000125,
+          "is_best": false
+        }
+      ],
+      "variation_aware": [
+        {
+          "epoch": 1,
+          "train_loss": 0.577635,
+          "float_val_accuracy": 0.9112,
+          "clean_memristor_val_accuracy": 0.9116,
+          "selection_accuracy": 0.9116,
+          "learning_rate": 0.001,
+          "is_best": true
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.270111,
+          "float_val_accuracy": 0.9305,
+          "clean_memristor_val_accuracy": 0.9304,
+          "selection_accuracy": 0.9304,
+          "learning_rate": 0.001,
+          "is_best": true
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.217794,
+          "float_val_accuracy": 0.9354,
+          "clean_memristor_val_accuracy": 0.9356,
+          "selection_accuracy": 0.9356,
+          "learning_rate": 0.001,
+          "is_best": true
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.186722,
+          "float_val_accuracy": 0.9466,
+          "clean_memristor_val_accuracy": 0.9464,
+          "selection_accuracy": 0.9464,
+          "learning_rate": 0.001,
+          "is_best": true
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.159586,
+          "float_val_accuracy": 0.9527,
+          "clean_memristor_val_accuracy": 0.9524,
+          "selection_accuracy": 0.9524,
+          "learning_rate": 0.001,
+          "is_best": true
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.147157,
+          "float_val_accuracy": 0.9581,
+          "clean_memristor_val_accuracy": 0.959,
+          "selection_accuracy": 0.959,
+          "learning_rate": 0.0005,
+          "is_best": true
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.135429,
+          "float_val_accuracy": 0.9626,
+          "clean_memristor_val_accuracy": 0.9622,
+          "selection_accuracy": 0.9622,
+          "learning_rate": 0.0005,
+          "is_best": true
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.127489,
+          "float_val_accuracy": 0.9592,
+          "clean_memristor_val_accuracy": 0.959,
+          "selection_accuracy": 0.959,
+          "learning_rate": 0.0005,
+          "is_best": false
+        },
+        {
+          "epoch": 9,
+          "train_loss": 0.121607,
+          "float_val_accuracy": 0.9649,
+          "clean_memristor_val_accuracy": 0.9654,
+          "selection_accuracy": 0.9654,
+          "learning_rate": 0.0005,
+          "is_best": true
+        },
+        {
+          "epoch": 10,
+          "train_loss": 0.116534,
+          "float_val_accuracy": 0.9645,
+          "clean_memristor_val_accuracy": 0.964,
+          "selection_accuracy": 0.964,
+          "learning_rate": 0.0005,
+          "is_best": false
+        },
+        {
+          "epoch": 11,
+          "train_loss": 0.111594,
+          "float_val_accuracy": 0.9636,
+          "clean_memristor_val_accuracy": 0.9629,
+          "selection_accuracy": 0.9629,
+          "learning_rate": 0.0005,
+          "is_best": false
+        },
+        {
+          "epoch": 12,
+          "train_loss": 0.113275,
+          "float_val_accuracy": 0.9671,
+          "clean_memristor_val_accuracy": 0.9667,
+          "selection_accuracy": 0.9667,
+          "learning_rate": 0.00025,
+          "is_best": true
+        },
+        {
+          "epoch": 13,
+          "train_loss": 0.106134,
+          "float_val_accuracy": 0.9666,
+          "clean_memristor_val_accuracy": 0.9662,
+          "selection_accuracy": 0.9662,
+          "learning_rate": 0.00025,
+          "is_best": false
+        },
+        {
+          "epoch": 14,
+          "train_loss": 0.10187,
+          "float_val_accuracy": 0.9712,
+          "clean_memristor_val_accuracy": 0.9709,
+          "selection_accuracy": 0.9709,
+          "learning_rate": 0.00025,
+          "is_best": true
+        },
+        {
+          "epoch": 15,
+          "train_loss": 0.100432,
+          "float_val_accuracy": 0.9702,
+          "clean_memristor_val_accuracy": 0.9706,
+          "selection_accuracy": 0.9706,
+          "learning_rate": 0.00025,
+          "is_best": false
+        },
+        {
+          "epoch": 16,
+          "train_loss": 0.101591,
+          "float_val_accuracy": 0.9686,
+          "clean_memristor_val_accuracy": 0.9681,
+          "selection_accuracy": 0.9681,
+          "learning_rate": 0.00025,
+          "is_best": false
+        },
+        {
+          "epoch": 17,
+          "train_loss": 0.101642,
+          "float_val_accuracy": 0.9662,
+          "clean_memristor_val_accuracy": 0.9661,
+          "selection_accuracy": 0.9661,
+          "learning_rate": 0.00025,
+          "is_best": false
+        },
+        {
+          "epoch": 18,
+          "train_loss": 0.098985,
+          "float_val_accuracy": 0.9675,
+          "clean_memristor_val_accuracy": 0.9671,
+          "selection_accuracy": 0.9671,
+          "learning_rate": 0.000125,
+          "is_best": false
+        }
+      ]
+    },
+    "data": {
+      "train": 50000,
+      "validation": 10000
+    },
+    "config": {
+      "epochs": 18,
+      "batch_size": 256,
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "checkpoint_selection": "best_clean_memristor_validation_accuracy_within_epochs"
+    },
+    "note": "Checkpoint selection used validation clean-memristor accuracy only. The official test split was not used."
+  },
+  "test_metrics": {
+    "split": "official MNIST test 10,000 (never used for training, early stopping, tuning, or difficulty selection)",
+    "plain_float_accuracy": 0.9739,
+    "baseline_memristor_clean_accuracy": 0.974,
+    "variation_aware_memristor_clean_accuracy": 0.969,
+    "quantization_accuracy_gap_pp": 0.009999999999998899,
+    "variation_aware_vs_baseline_clean_gap_pp": -0.5000000000000004,
+    "note": "0% deviation, 64-level quantized differential conductance (bias digital). Quantization gap is reported separately from noise effects."
+  },
+  "web_parity": {
+    "fixture_cases": 6,
+    "reads_per_case": 3,
+    "tolerance": {
+      "probability_abs": 0.0001,
+      "logit_abs": 0.001,
+      "margin_abs": 0.0002
+    },
+    "note": "The web simulation imports the same rounded model weights. Parity tests compare probabilities, logits and margins against Python fixtures."
+  },
+  "files": {
+    "models": "data/models.json",
+    "gauge_images": "data/gauge_images.json",
+    "experiments": "data/experiments.json",
+    "chip_lab": "data/chip_lab.json",
+    "parity_fixtures": "data/parity_fixtures.json"
+  },
+  "figures": [
+    "figures/exp1_accuracy_vs_deviation.png",
+    "figures/exp1_flip_chip_disagreement_vs_deviation.png",
+    "figures/exp2_both_accuracy.png",
+    "figures/exp2_device_accuracy.png",
+    "figures/exp2_read_accuracy.png",
+    "figures/exp3_flip_kappa_vs_deviation.png",
+    "figures/exp3_variance_components.png",
+    "figures/exp4_accuracy_vs_reads_both.png",
+    "figures/exp4_accuracy_vs_reads_read.png",
+    "figures/exp4_methods_by_condition.png"
+  ],
+  "results_artifacts": {
+    "exp1_metrics": "results/exp1/exp1_metrics.csv",
+    "exp1_inference": "results/exp1/exp1_inference.csv.gz",
+    "exp2_metrics": "results/exp2/exp2_metrics.csv",
+    "exp2_inference": "results/exp2/exp2_inference.csv.gz",
+    "exp3_metrics": "results/exp3/exp3_metrics.csv",
+    "exp3_inference": "results/exp3/exp3_inference.csv",
+    "exp4_metrics": "results/exp4/exp4_metrics.csv",
+    "exp4_inference": "results/exp4/exp4_inference.csv.gz",
+    "blind_analysis_only": "results/blind/blind_analysis_only.json",
+    "blind_answer_key": "results/blind/blind_answer_key.json",
+    "blind_diagnosis_result": "results/blind/blind_diagnosis_result.json",
+    "recommendations": "results/recommendations.json",
+    "test_metrics": "results/test_metrics.json",
+    "summary_report": "results/SUMMARY_REPORT.md"
+  }
+}

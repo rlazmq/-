@@ -1,0 +1,69 @@
+{
+  "dataset": "MNIST",
+  "source_url": "https://ossci-datasets.s3.amazonaws.com/mnist",
+  "policy": "공식 MNIST test 10,000장은 학습, 조기 종료, 임계값 조정, 난이도 선정에 사용하지 않는다.",
+  "split_seed": 20261215,
+  "sizes": {
+    "train": 50000,
+    "validation": 10000,
+    "test": 10000
+  },
+  "label_counts": {
+    "train": [
+      4918,
+      5594,
+      4952,
+      5078,
+      4920,
+      4540,
+      4908,
+      5225,
+      4866,
+      4999
+    ],
+    "validation": [
+      1005,
+      1148,
+      1006,
+      1053,
+      922,
+      881,
+      1010,
+      1040,
+      985,
+      950
+    ],
+    "test": [
+      980,
+      1135,
+      1032,
+      1010,
+      982,
+      892,
+      958,
+      1028,
+      974,
+      1009
+    ]
+  },
+  "index_domains": {
+    "train_and_validation": "source MNIST train 0..59999",
+    "test": "official MNIST test 0..9999"
+  },
+  "train_validation_index_overlap": 0,
+  "validation_index_sum_sha256": "459e02484a911859e2f16fc5c6ad605c266a8a561a4fc14379b9989e120f762d",
+  "train_index_sum_sha256": "4111eda31a0a95b52690334fcc8e92f60887031d44ceafd20b131335bfd811fa",
+  "hashes": {
+    "train_x": "ebcebd08851688c278c00188202b6a7ebbce6e5e2469ce667b4973a402f4efef",
+    "train_y": "5b85138484fa3c5bbe0015db881b81b19c41f8421f6bf18f2805d9fbb64e3fc7",
+    "validation_x": "8a5c4ce48c848552fd930084ce016b8fa818cdffd1064b818e6c3b13d6b64e7f",
+    "validation_y": "0b6f221665e9bc81a231293f097216188df23a192d2dc16e1020ef3b87994e1a",
+    "test_x": "6d87418db22cc8025d05968bec9bd5c3932904b23485740db143a061a2c9d161",
+    "test_y": "2fd8de6bdb8d11780b4b96dc57847bcfe6953f7c32aa48bfcd8237c3b7847243"
+  },
+  "intended_use": {
+    "train": "model fitting only",
+    "validation": "early stopping, threshold tuning, difficulty selection, health-check study images",
+    "test": "final evaluation only"
+  }
+}

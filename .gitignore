@@ -14,7 +14,7 @@ dist/
 downloads/
 eggs/
 .eggs/
-lib/
+/lib/
 lib64/
 parts/
 sdist/
@@ -221,3 +221,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Memristor AI Gauge Lab
+/data/
+artifacts/
+web/node_modules/
+web/dist/
+web/.vite/
+.pytest_cache/
+__pycache__/
+*.pyc
+results/**/__pycache__/

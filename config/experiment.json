@@ -1,0 +1,166 @@
+{
+  "schema_version": "1.0.0",
+  "project": {
+    "name": "Memristor AI Gauge Lab",
+    "disclaimer": "모든 결과는 MNIST 데이터와 가상 멤리스터 모델로 만든 시뮬레이션이다. 실제 반도체 칩을 측정한 값이 아니다.",
+    "provisional_notice": "전도도 범위, 64단계, 편차 수준, 학습 조건은 연구 계획서 기반의 잠정 설정값이다. 담당 교수님의 실제 측정 조건을 확인하기 전까지 확정된 소자 특성이 아니다."
+  },
+  "seed": 20261215,
+  "paths": {
+    "data_dir": "data/mnist",
+    "processed_dir": "data/processed",
+    "artifacts_dir": "artifacts",
+    "results_dir": "results",
+    "web_data_dir": "web/public/data"
+  },
+  "data": {
+    "train_size": 50000,
+    "validation_size": 10000,
+    "test_size": 10000,
+    "split_seed": 20261215,
+    "pixel_scale": "pixel_uint8 / 255.0",
+    "test_policy": "공식 MNIST test 10,000장은 학습, 조기 종료, 임계값 조정, 난이도 선정에 사용하지 않는다."
+  },
+  "model": {
+    "input_dim": 784,
+    "hidden_dim": 128,
+    "output_dim": 10,
+    "hidden_activation": "relu",
+    "output_activation": "softmax_after_logits",
+    "bias_handling": "digital_fp32_bias_added_after_crossbar_readout"
+  },
+  "training": {
+    "device": "cpu",
+    "torch_threads": 2,
+    "epochs": 18,
+    "batch_size": 256,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "lr_scheduler": "step_lr",
+    "lr_step_size": 6,
+    "lr_gamma": 0.5,
+    "early_stopping_patience": 4,
+    "plain_seed": 20261215,
+    "variation_aware_seed": 20261216,
+    "variation_aware_read_std_pct": 5.0,
+    "variation_aware_device_std_pct": 5.0,
+    "variation_aware_device_noise_persistence": "one_fixed_chip_realization_per_epoch",
+    "variation_aware_read_noise_persistence": "fresh_per_minibatch",
+    "variation_aware_quantization": "straight_through_estimator_over_differential_64_level_conductances",
+    "checkpoint_selection": "best_clean_memristor_validation_accuracy_within_epochs"
+  },
+  "memristor": {
+    "g_min_ms": 1.4,
+    "g_max_ms": 3.5,
+    "quantization_levels": 64,
+    "quantization_rule": "round_half_up_to_nearest_of_64_levels_including_both_endpoints",
+    "weight_representation": "difference_of_two_memristors_G_plus_minus_G_minus",
+    "weight_reference": "per_layer_max_abs_weight",
+    "weight_mapping": "r=clip(w/W_ref,-1,1); G_plus_target=G_min+(1+r)/2*(G_max-G_min); G_minus_target=G_min+(1-r)/2*(G_max-G_min)",
+    "read_voltage_v": 0.1,
+    "read_voltage_note": "0.1 V는 웹 계산 원리 화면의 기본 예시 전압이다. 행렬 추론은 정규화 전도도 차이로 계산하므로 특정 전압에 종속되지 않는다.",
+    "deviation_levels_pct": [0, 1, 2, 5, 10, 20],
+    "deviation_definition": "상대 표준편차(%). epsilon~Normal(0, (level_pct/100)^2)를 전도도에 곱한다. 전도도 범위(1.4~3.5 mS)에 대한 %가 아니다.",
+    "device_noise": {
+      "model": "G_chip=clip(G_prog*(1+eps_device),G_min,G_max), eps_device~Normal(0,sigma_device^2)",
+      "fixed_per_chip": true,
+      "drawn_per_device_cell": true
+    },
+    "read_noise": {
+      "model": "G_read=clip(G_chip*(1+eps_read),G_min,G_max), eps_read~Normal(0,sigma_read^2)",
+      "fresh_each_read": true,
+      "drawn_per_device_cell": true,
+      "default_evaluation_algorithm": "moment_matched_preeactivation_gaussian",
+      "evaluation_note": "대규모 실험은 각 셀의 절단 정규분포 1·2차 모멘트를 계산해 층별 사전활성화 잡음을 가우시안으로 샘플링한다. 단일 셀 샘플링(exact)은 테스트와 소규모 검증에 사용한다.",
+      "clipping_enabled": true,
+      "clipping_bounds": "[g_min_ms, g_max_ms]",
+      "clipping_policy": "programming, device variation, read variation의 각 단계에서 경계를 벗어난 값을 경계로 자른다. 칩 생성 시 실제 클리핑 셀 수와 읽기 시 기대 클리핑 셀 수를 기록한다."
+    }
+  },
+  "threshold_tuning": {
+    "validation_image_limit": 2000,
+    "reads_per_image": 5,
+    "candidate_margin_thresholds": [0.0, 0.02, 0.05, 0.1, 0.15, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 0.98],
+    "accuracy_slack": 0.002,
+    "selection_rule": "검증 정확도가 후보 중 최고 정확도에서 accuracy_slack 이내인 후보만 남기고, 그중 평균 읽기 횟수가 가장 적은 임계값을 고른다. 동률이면 더 낮은 임계값을 고른다.",
+    "tuning_policy": "검증 데이터만 사용한다. 최종 평가 데이터는 임계값 선택에 사용하지 않는다."
+  },
+  "exp1": {
+    "name": "편차와 판정 재현성",
+    "model": "baseline_memristor",
+    "modes": ["read", "device", "both"],
+    "levels_pct": [0, 1, 2, 5, 10, 20],
+    "primary_chip_repeats": 10,
+    "compare_chips": 10,
+    "chip_reads_each": 1,
+    "seed_label": "exp1"
+  },
+  "exp2": {
+    "name": "해결 방법 비교",
+    "modes": ["read", "device", "both"],
+    "levels_pct": [0, 1, 2, 5, 10, 20],
+    "chips": 5,
+    "decision_trials": 10,
+    "max_reads": 5,
+    "methods": ["fixed_1", "fixed_3", "fixed_5", "adaptive", "variation_aware", "variation_aware_fixed_3"],
+    "variation_aware_fixed_3_reads": 3,
+    "seed_label": "exp2"
+  },
+  "exp3": {
+    "name": "Gauge R&R 측정시스템분석",
+    "source_split": "validation",
+    "images_per_difficulty": 10,
+    "difficulties": ["easy", "normal", "hard"],
+    "difficulty_rule": "검증 10,000장을 기준 멤리스터 모델(편차 0%)의 판정 여유로 오름차순 정렬한다. 아래 10장=hard, 가운데 10장(중앙값 부근)=normal, 위 10장=easy로 고른다. 동률은 검증 인덱스 오름차순으로 깬다.",
+    "chips": 10,
+    "repeats": 5,
+    "modes": ["read", "device", "both"],
+    "levels_pct": [0, 1, 2, 5, 10, 20],
+    "default_mode": "both",
+    "default_level_pct": 5,
+    "seed_label": "exp3",
+    "variance_estimation": "balanced_two_way_random_effects_anova",
+    "negative_variance_policy": "max(0, estimate); 원래 추정값도 함께 기록",
+    "kappa": {
+      "within_chip": "Fleiss' kappa, each chip: 30 items x 5 repeated reads",
+      "between_chip": "Fleiss' kappa, each image: chip majority labels from 10 chips; plus mean pairwise Cohen's kappa",
+      "against_truth": "mean of per-chip Cohen's kappa (chip majority vs true digit) and pooled accuracy",
+      "undefined_rule": "expected agreement >= 1-1e-12 or fewer than 2 raters/categories: return null and record reason"
+    }
+  },
+  "exp4": {
+    "name": "3σ 재판정 규칙",
+    "source_split": "test",
+    "modes": ["read", "device", "both"],
+    "levels_pct": [0, 1, 2, 5, 10, 20],
+    "sigma_multiplier": 3.0,
+    "max_reads": 5,
+    "decision_trials": 10,
+    "seed_label": "exp4",
+    "methods": ["fixed_1", "fixed_3", "fixed_5", "adaptive_tuned", "three_sigma"],
+    "sigma_source": "exp3 repeatability standard deviation for the same mode and deviation level",
+    "stop_rule": "첫 읽기와 추가 읽기의 평균 소프트맥스 확률에서 1등-2등 여유를 계산한다. 여유가 임계값보다 크면 중단하고, 임계값 이하이면 최대 max_reads까지 한 번에 하나씩 더 읽는다. 최종 판정은 사용한 모든 읽기의 다수결이며 동률은 누적 확률합이 큰 숫자, 그래도 동률이면 작은 숫자로 정한다.",
+    "accuracy_per_read_definition": "accuracy / mean_reads (정확도 비율을 평균 읽기 횟수로 나눈 비율형 지표. 단독 품질 점수가 아니다.)"
+  },
+  "recommendation": {
+    "gauge_pct_significance_threshold": 10.0,
+    "dominant_component_share_threshold": 0.6,
+    "mixed_component_share_threshold": 0.25,
+    "basis": "gauge_var=chip_var+interaction_var+repeat_var. gauge% of total variance < 10%이고 관측된 반복 판정 뒤집힘과 칩 간 불일치가 모두 0일 때만 안정으로 진단한다. 그렇지 않으면 repeat_share>=0.6이면 읽기 편차 우세, (chip+interaction)_share>=0.6이면 칩 간 편차 우세, 두 share가 모두 >=0.25(그리고 어느 쪽도 0.6 이상이 아님)이면 혼합으로 진단한다. 임계값은 AIAG 참고 기준을 응용한 발견적 기준이며 인증 기준이 아니다.",
+    "evidence_rule": "권고는 진단된 우세 성분에 대응하는 해결책을 고르고, 같은 편차 조건의 실험 2 결과에서 관측한 정확도·뒤집힘·읽기 횟수 변화를 함께 제시한다. 실험 근거가 기대만큼 개선되지 않으면 그 사실을 함께 표시한다."
+  },
+  "blind": {
+    "cases": 5,
+    "chips": 10,
+    "repeats": 5,
+    "images_per_difficulty": 10,
+    "selection_seed": 20261225,
+    "classifier": "exp3 진단표의 log(반복성 SD+eps), log(칩 관련 SD+eps), %GRR 특징에 대한 최근접 이웃",
+    "human_protocol_note": "자동 진단 검증만 수행한다. 팀원이 참여하는 실제 블라인드 테스트는 별도 절차로 수행해야 한다."
+  },
+  "exp5": {
+    "status": "deferred_pending_verified_device_model",
+    "provisional_nonlinearity_values": [0.84, 0.19],
+    "note": "검증된 비선형성 방정식과 펄스 폭 모델이 없으므로 임의의 수식을 만들지 않는다. 물리 모델이 확인되면 구현한다."
+  }
+}

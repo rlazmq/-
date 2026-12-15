@@ -1,0 +1,1171 @@
+{
+  "conditions": {
+    "read_0": {
+      "mode": "read",
+      "level_pct": 0,
+      "condition_id": "read_0",
+      "diagnosis": "stable",
+      "diagnosis_ko": "안정",
+      "diagnosis_summary_ko": "측정 시스템 변동이 상대적으로 작습니다.",
+      "gauge_pct_of_total": 0.0,
+      "shares_of_gauge": {
+        "repeat": 0.0,
+        "chip": 0.0,
+        "interaction": 0.0,
+        "chip_related": 0.0
+      },
+      "thresholds_used": {
+        "gauge_pct_significance": 10.0,
+        "dominant_share": 0.6,
+        "mixed_share": 0.25
+      },
+      "recommended_primary": "none",
+      "candidate_methods": [],
+      "rationale_ko": "Gauge 분산 추정값이 0입니다. 관측된 반복 판정 뒤집힘과 칩 간 불일치도 없습니다.",
+      "evidence_condition": "read_0",
+      "evidence": [],
+      "evidence_note_ko": "추가 해결책이 필요하지 않다고 진단되었습니다.",
+      "evidence_supports_primary": null,
+      "adoption_rule_ko": "권고는 성분 비율 기반 진단과 같은 조건 실험 2의 실제 비교를 함께 제시한다. 실험 근거가 약하면 무조건 채택하지 말고 후보를 더 비교한다.",
+      "disclaimer_ko": "임계값(우세 60%, 혼합 25%, 무시 10%)은 AIAG 참고 기준을 응용한 발견적 기준이며 인증 기준이 아니다. 가상 모델의 시뮬레이션 결과다."
+    },
+    "read_1": {
+      "mode": "read",
+      "level_pct": 1,
+      "condition_id": "read_1",
+      "diagnosis": "read_dominant",
+      "diagnosis_ko": "읽기 편차 우세",
+      "diagnosis_summary_ko": "반복 읽기에서 판정 여유 변동이 지배적입니다.",
+      "gauge_pct_of_total": 1.357223643309127,
+      "shares_of_gauge": {
+        "repeat": 1.0,
+        "chip": 0.0,
+        "interaction": 0.0,
+        "chip_related": 0.0
+      },
+      "thresholds_used": {
+        "gauge_pct_significance": 10.0,
+        "dominant_share": 0.6,
+        "mixed_share": 0.25
+      },
+      "recommended_primary": "adaptive",
+      "candidate_methods": [
+        "adaptive",
+        "fixed_3",
+        "fixed_5"
+      ],
+      "rationale_ko": "Gauge 변동 중 반복 읽기 성분이 100.0%입니다. 매 읽기 새로 생기는 잡음은 같은 칩에서 여러 번 읽어 평균·다수결로 줄일 수 있습니다. 다만 Gauge 분산 비율(1.36%)은 전체 사진 간 분산이 커서 낮게 보일 수 있습니다. 실제 반복 뒤집힘 32.3%, 칩 간 불일치 33.3%가 관측되어 판정 불안정을 무시하지 않고 성분 비율로 원인을 진단했습니다.",
+      "evidence_condition": "read_1",
+      "evidence": [
+        {
+          "method": "adaptive",
+          "baseline": "fixed_1",
+          "accuracy": 0.97323,
+          "baseline_accuracy": 0.97323,
+          "accuracy_gain_pp": 0.0,
+          "flip_rate": 0.0182,
+          "baseline_flip_rate": 0.0182,
+          "flip_reduction_pp": 0.0,
+          "mean_reads": 1.0,
+          "baseline_mean_reads": 1.0,
+          "chip_disagreement_rate": 0.0049,
+          "baseline_chip_disagreement_rate": 0.0049,
+          "evidence_supports_primary": true
+        },
+        {
+          "method": "fixed_3",
+          "baseline": "fixed_1",
+          "accuracy": 0.97355,
+          "baseline_accuracy": 0.97323,
+          "accuracy_gain_pp": 0.031999999999998696,
+          "flip_rate": 0.01192,
+          "baseline_flip_rate": 0.0182,
+          "flip_reduction_pp": 0.6280000000000001,
+          "mean_reads": 3.0,
+          "baseline_mean_reads": 1.0,
+          "chip_disagreement_rate": 0.0037,
+          "baseline_chip_disagreement_rate": 0.0049
+        },
+        {
+          "method": "fixed_5",
+          "baseline": "fixed_1",
+          "accuracy": 0.973636,
+          "baseline_accuracy": 0.97323,
+          "accuracy_gain_pp": 0.040599999999990644,
+          "flip_rate": 0.00946,
+          "baseline_flip_rate": 0.0182,
+          "flip_reduction_pp": 0.8740000000000001,
+          "mean_reads": 5.0,
+          "baseline_mean_reads": 1.0,
+          "chip_disagreement_rate": 0.0024,
+          "baseline_chip_disagreement_rate": 0.0049
+        }
+      ],
+      "evidence_note_ko": "실험 2의 같은 조건(read, 1%)에서 adaptive는 fixed_1 대비 정확도 +0.00%p, 판정 뒤집힘 +0.00%p(양수=감소), 평균 읽기 1.00회를 기록했습니다.",
+      "evidence_supports_primary": true,
+      "adoption_rule_ko": "권고는 성분 비율 기반 진단과 같은 조건 실험 2의 실제 비교를 함께 제시한다. 실험 근거가 약하면 무조건 채택하지 말고 후보를 더 비교한다.",
+      "disclaimer_ko": "임계값(우세 60%, 혼합 25%, 무시 10%)은 AIAG 참고 기준을 응용한 발견적 기준이며 인증 기준이 아니다. 가상 모델의 시뮬레이션 결과다."
+    },
+    "read_2": {
+      "mode": "read",
+      "level_pct": 2,
+      "condition_id": "read_2",
+      "diagnosis": "read_dominant",
+      "diagnosis_ko": "읽기 편차 우세",
+      "diagnosis_summary_ko": "반복 읽기에서 판정 여유 변동이 지배적입니다.",
+      "gauge_pct_of_total": 5.350514322550118,
+      "shares_of_gauge": {
+        "repeat": 0.9976800833683513,
+        "chip": 0.0005297048120421807,
+        "interaction": 0.001790211819606567,
+        "chip_related": 0.002319916631648748
+      },
+      "thresholds_used": {
+        "gauge_pct_significance": 10.0,
+        "dominant_share": 0.6,
+        "mixed_share": 0.25
+      },
+      "recommended_primary": "adaptive",
+      "candidate_methods": [
+        "adaptive",
+        "fixed_3",
+        "fixed_5"
+      ],
+      "rationale_ko": "Gauge 변동 중 반복 읽기 성분이 99.8%입니다. 매 읽기 새로 생기는 잡음은 같은 칩에서 여러 번 읽어 평균·다수결로 줄일 수 있습니다. 다만 Gauge 분산 비율(5.35%)은 전체 사진 간 분산이 커서 낮게 보일 수 있습니다. 실제 반복 뒤집힘 31.3%, 칩 간 불일치 33.3%가 관측되어 판정 불안정을 무시하지 않고 성분 비율로 원인을 진단했습니다.",
+      "evidence_condition": "read_2",
+      "evidence": [
+        {
+          "method": "adaptive",
+          "baseline": "fixed_1",
+          "accuracy": 0.972232,
+          "baseline_accuracy": 0.971096,
+          "accuracy_gain_pp": 0.11360000000000259,
+          "flip_rate": 0.02908,
+          "baseline_flip_rate": 0.03964,
+          "flip_reduction_pp": 1.056,
+          "mean_reads": 1.025708,
+          "baseline_mean_reads": 1.0,
+          "chip_disagreement_rate": 0.008,
+          "baseline_chip_disagreement_rate": 0.0117,
+          "evidence_supports_primary": true
+        },
+        {
+          "method": "fixed_3",
+          "baseline": "fixed_1",
+          "accuracy": 0.972498,
+          "baseline_accuracy": 0.971096,
+          "accuracy_gain_pp": 0.14020000000000143,
+          "flip_rate": 0.02532,
+          "baseline_flip_rate": 0.03964,
+          "flip_reduction_pp": 1.4320000000000004,
+          "mean_reads": 3.0,
+          "baseline_mean_reads": 1.0,
+          "chip_disagreement_rate": 0.0068,
+          "baseline_chip_disagreement_rate": 0.0117
+        },
+        {
+          "method": "fixed_5",
+          "baseline": "fixed_1",
+          "accuracy": 0.972974,
+          "baseline_accuracy": 0.971096,
+          "accuracy_gain_pp": 0.18780000000000463,
+          "flip_rate": 0.01966,
+          "baseline_flip_rate": 0.03964,
+          "flip_reduction_pp": 1.9980000000000002,
+          "mean_reads": 5.0,
+          "baseline_mean_reads": 1.0,
+          "chip_disagreement_rate": 0.0054,
+          "baseline_chip_disagreement_rate": 0.0117
+        }
+      ],
+      "evidence_note_ko": "실험 2의 같은 조건(read, 2%)에서 adaptive는 fixed_1 대비 정확도 +0.11%p, 판정 뒤집힘 +1.06%p(양수=감소), 평균 읽기 1.03회를 기록했습니다.",
+      "evidence_supports_primary": true,
+      "adoption_rule_ko": "권고는 성분 비율 기반 진단과 같은 조건 실험 2의 실제 비교를 함께 제시한다. 실험 근거가 약하면 무조건 채택하지 말고 후보를 더 비교한다.",
+      "disclaimer_ko": "임계값(우세 60%, 혼합 25%, 무시 10%)은 AIAG 참고 기준을 응용한 발견적 기준이며 인증 기준이 아니다. 가상 모델의 시뮬레이션 결과다."
+    },
+    "read_5": {
+      "mode": "read",
+      "level_pct": 5,
+      "condition_id": "read_5",
+      "diagnosis": "read_dominant",
+      "diagnosis_ko": "읽기 편차 우세",
+      "diagnosis_summary_ko": "반복 읽기에서 판정 여유 변동이 지배적입니다.",
+      "gauge_pct_of_total": 25.77683977742638,
+      "shares_of_gauge": {
+        "repeat": 0.9919641344568189,
+        "chip": 0.0006749976022063177,
+        "interaction": 0.007360867940974793,
+        "chip_related": 0.008035865543181111
+      },
+      "thresholds_used": {
+        "gauge_pct_significance": 10.0,
+        "dominant_share": 0.6,
+        "mixed_share": 0.25
+      },
+      "recommended_primary": "adaptive",
+      "candidate_methods": [
+        "adaptive",
+        "fixed_3",
+        "fixed_5"
+      ],
+      "rationale_ko": "Gauge 변동 중 반복 읽기 성분이 99.2%입니다. 매 읽기 새로 생기는 잡음은 같은 칩에서 여러 번 읽어 평균·다수결로 줄일 수 있습니다.",
+      "evidence_condition": "read_5",
+      "evidence": [
+        {
+          "method": "adaptive",
+          "baseline": "fixed_1",
+          "accuracy": 0.96474,
+          "baseline_accuracy": 0.950632,
+          "accuracy_gain_pp": 1.410800000000001,
+          "flip_rate": 0.08112,
+          "baseline_flip_rate": 0.1562,
+          "flip_reduction_pp": 7.508000000000001,
+          "mean_reads": 1.244936,
+          "baseline_mean_reads": 1.0,
+          "chip_disagreement_rate": 0.0162,
+          "baseline_chip_disagreement_rate": 0.0297,
+          "evidence_supports_primary": true
+        },
+        {
+          "method": "fixed_3",
+          "baseline": "fixed_1",
+          "accuracy": 0.96446,
+          "baseline_accuracy": 0.950632,
+          "accuracy_gain_pp": 1.3827999999999951,
+          "flip_rate": 0.07782,
+          "baseline_flip_rate": 0.1562,
+          "flip_reduction_pp": 7.838000000000001,
+          "mean_reads": 3.0,
+          "baseline_mean_reads": 1.0,
+          "chip_disagreement_rate": 0.0195,
+          "baseline_chip_disagreement_rate": 0.0297
+        },
+        {
+          "method": "fixed_5",
+          "baseline": "fixed_1",
+          "accuracy": 0.967862,
+          "baseline_accuracy": 0.950632,
+          "accuracy_gain_pp": 1.7229999999999968,
+          "flip_rate": 0.05826,
+          "baseline_flip_rate": 0.1562,
+          "flip_reduction_pp": 9.794,
+          "mean_reads": 5.0,
+          "baseline_mean_reads": 1.0,
+          "chip_disagreement_rate": 0.0153,
+          "baseline_chip_disagreement_rate": 0.0297
+        }
+      ],
+      "evidence_note_ko": "실험 2의 같은 조건(read, 5%)에서 adaptive는 fixed_1 대비 정확도 +1.41%p, 판정 뒤집힘 +7.51%p(양수=감소), 평균 읽기 1.24회를 기록했습니다.",
+      "evidence_supports_primary": true,
+      "adoption_rule_ko": "권고는 성분 비율 기반 진단과 같은 조건 실험 2의 실제 비교를 함께 제시한다. 실험 근거가 약하면 무조건 채택하지 말고 후보를 더 비교한다.",
+      "disclaimer_ko": "임계값(우세 60%, 혼합 25%, 무시 10%)은 AIAG 참고 기준을 응용한 발견적 기준이며 인증 기준이 아니다. 가상 모델의 시뮬레이션 결과다."
+    },
+    "read_10": {
+      "mode": "read",
+      "level_pct": 10,
+      "condition_id": "read_10",
+      "diagnosis": "read_dominant",
+      "diagnosis_ko": "읽기 편차 우세",
+      "diagnosis_summary_ko": "반복 읽기에서 판정 여유 변동이 지배적입니다.",
+      "gauge_pct_of_total": 62.471712784354494,
+      "shares_of_gauge": {
+        "repeat": 0.9934037179483314,
+        "chip": 0.0,
+        "interaction": 0.006596282051668594,
+        "chip_related": 0.006596282051668594
+      },
+      "thresholds_used": {
+        "gauge_pct_significance": 10.0,
+        "dominant_share": 0.6,
+        "mixed_share": 0.25
+      },
+      "recommended_primary": "adaptive",
+      "candidate_methods": [
+        "adaptive",
+        "fixed_3",
+        "fixed_5"
+      ],
+      "rationale_ko": "Gauge 변동 중 반복 읽기 성분이 99.3%입니다. 매 읽기 새로 생기는 잡음은 같은 칩에서 여러 번 읽어 평균·다수결로 줄일 수 있습니다.",
+      "evidence_condition": "read_10",
+      "evidence": [
+        {
+          "method": "adaptive",
+          "baseline": "fixed_1",
+          "accuracy": 0.93121,
+          "baseline_accuracy": 0.811936,
+          "accuracy_gain_pp": 11.927399999999999,
+          "flip_rate": 0.25884,
+          "baseline_flip_rate": 0.7143,
+          "flip_reduction_pp": 45.54600000000001,
+          "mean_reads": 3.188652,
+          "baseline_mean_reads": 1.0,
+          "chip_disagreement_rate": 0.0427,
+          "baseline_chip_disagreement_rate": 0.1,
+          "evidence_supports_primary": true
+        },
+        {
+          "method": "fixed_3",
+          "baseline": "fixed_1",
+          "accuracy": 0.911402,
+          "baseline_accuracy": 0.811936,
+          "accuracy_gain_pp": 9.946600000000005,
+          "flip_rate": 0.34852,
+          "baseline_flip_rate": 0.7143,
+          "flip_reduction_pp": 36.578,
+          "mean_reads": 3.0,
+          "baseline_mean_reads": 1.0,
+          "chip_disagreement_rate": 0.0544,
+          "baseline_chip_disagreement_rate": 0.1
+        },
+        {
+          "method": "fixed_5",
+          "baseline": "fixed_1",
+          "accuracy": 0.936522,
+          "baseline_accuracy": 0.811936,
+          "accuracy_gain_pp": 12.458599999999997,
+          "flip_rate": 0.22218,
+          "baseline_flip_rate": 0.7143,
+          "flip_reduction_pp": 49.212,
+          "mean_reads": 5.0,
+          "baseline_mean_reads": 1.0,
+          "chip_disagreement_rate": 0.041,
+          "baseline_chip_disagreement_rate": 0.1
+        }
+      ],
+      "evidence_note_ko": "실험 2의 같은 조건(read, 10%)에서 adaptive는 fixed_1 대비 정확도 +11.93%p, 판정 뒤집힘 +45.55%p(양수=감소), 평균 읽기 3.19회를 기록했습니다.",
+      "evidence_supports_primary": true,
+      "adoption_rule_ko": "권고는 성분 비율 기반 진단과 같은 조건 실험 2의 실제 비교를 함께 제시한다. 실험 근거가 약하면 무조건 채택하지 말고 후보를 더 비교한다.",
+      "disclaimer_ko": "임계값(우세 60%, 혼합 25%, 무시 10%)은 AIAG 참고 기준을 응용한 발견적 기준이며 인증 기준이 아니다. 가상 모델의 시뮬레이션 결과다."
+    },
+    "read_20": {
+      "mode": "read",
+      "level_pct": 20,
+      "condition_id": "read_20",
+      "diagnosis": "read_dominant",
+      "diagnosis_ko": "읽기 편차 우세",
+      "diagnosis_summary_ko": "반복 읽기에서 판정 여유 변동이 지배적입니다.",
+      "gauge_pct_of_total": 95.00953971025953,
+      "shares_of_gauge": {
+        "repeat": 1.0,
+        "chip": 0.0,
+        "interaction": 0.0,
+        "chip_related": 0.0
+      },
+      "thresholds_used": {
+        "gauge_pct_significance": 10.0,
+        "dominant_share": 0.6,
+        "mixed_share": 0.25
+      },
+      "recommended_primary": "adaptive",
+      "candidate_methods": [
+        "adaptive",
+        "fixed_3",
+        "fixed_5"
+      ],
+      "rationale_ko": "Gauge 변동 중 반복 읽기 성분이 100.0%입니다. 매 읽기 새로 생기는 잡음은 같은 칩에서 여러 번 읽어 평균·다수결로 줄일 수 있습니다.",
+      "evidence_condition": "read_20",
+      "evidence": [
+        {
+          "method": "adaptive",
+          "baseline": "fixed_1",
+          "accuracy": 0.580352,
+          "baseline_accuracy": 0.406462,
+          "accuracy_gain_pp": 17.389,
+          "flip_rate": 0.97602,
+          "baseline_flip_rate": 0.99902,
+          "flip_reduction_pp": 2.300000000000002,
+          "mean_reads": 3.516944,
+          "baseline_mean_reads": 1.0,
+          "chip_disagreement_rate": 0.3424,
+          "baseline_chip_disagreement_rate": 0.6637,
+          "evidence_supports_primary": true
+        },
+        {
+          "method": "fixed_3",
+          "baseline": "fixed_1",
+          "accuracy": 0.551172,
+          "baseline_accuracy": 0.406462,
+          "accuracy_gain_pp": 14.471,
+          "flip_rate": 0.9833,
+          "baseline_flip_rate": 0.99902,
+          "flip_reduction_pp": 1.5720000000000067,
+          "mean_reads": 3.0,
+          "baseline_mean_reads": 1.0,
+          "chip_disagreement_rate": 0.3866,
+          "baseline_chip_disagreement_rate": 0.6637
+        },
+        {
+          "method": "fixed_5",
+          "baseline": "fixed_1",
+          "accuracy": 0.631108,
+          "baseline_accuracy": 0.406462,
+          "accuracy_gain_pp": 22.4646,
+          "flip_rate": 0.9457,
+          "baseline_flip_rate": 0.99902,
+          "flip_reduction_pp": 5.332000000000003,
+          "mean_reads": 5.0,
+          "baseline_mean_reads": 1.0,
+          "chip_disagreement_rate": 0.2866,
+          "baseline_chip_disagreement_rate": 0.6637
+        }
+      ],
+      "evidence_note_ko": "실험 2의 같은 조건(read, 20%)에서 adaptive는 fixed_1 대비 정확도 +17.39%p, 판정 뒤집힘 +2.30%p(양수=감소), 평균 읽기 3.52회를 기록했습니다.",
+      "evidence_supports_primary": true,
+      "adoption_rule_ko": "권고는 성분 비율 기반 진단과 같은 조건 실험 2의 실제 비교를 함께 제시한다. 실험 근거가 약하면 무조건 채택하지 말고 후보를 더 비교한다.",
+      "disclaimer_ko": "임계값(우세 60%, 혼합 25%, 무시 10%)은 AIAG 참고 기준을 응용한 발견적 기준이며 인증 기준이 아니다. 가상 모델의 시뮬레이션 결과다."
+    },
+    "device_0": {
+      "mode": "device",
+      "level_pct": 0,
+      "condition_id": "device_0",
+      "diagnosis": "stable",
+      "diagnosis_ko": "안정",
+      "diagnosis_summary_ko": "측정 시스템 변동이 상대적으로 작습니다.",
+      "gauge_pct_of_total": 0.0,
+      "shares_of_gauge": {
+        "repeat": 0.0,
+        "chip": 0.0,
+        "interaction": 0.0,
+        "chip_related": 0.0
+      },
+      "thresholds_used": {
+        "gauge_pct_significance": 10.0,
+        "dominant_share": 0.6,
+        "mixed_share": 0.25
+      },
+      "recommended_primary": "none",
+      "candidate_methods": [],
+      "rationale_ko": "Gauge 분산 추정값이 0입니다. 관측된 반복 판정 뒤집힘과 칩 간 불일치도 없습니다.",
+      "evidence_condition": "device_0",
+      "evidence": [],
+      "evidence_note_ko": "추가 해결책이 필요하지 않다고 진단되었습니다.",
+      "evidence_supports_primary": null,
+      "adoption_rule_ko": "권고는 성분 비율 기반 진단과 같은 조건 실험 2의 실제 비교를 함께 제시한다. 실험 근거가 약하면 무조건 채택하지 말고 후보를 더 비교한다.",
+      "disclaimer_ko": "임계값(우세 60%, 혼합 25%, 무시 10%)은 AIAG 참고 기준을 응용한 발견적 기준이며 인증 기준이 아니다. 가상 모델의 시뮬레이션 결과다."
+    },
+    "device_1": {
+      "mode": "device",
+      "level_pct": 1,
+      "condition_id": "device_1",
+      "diagnosis": "chip_dominant",
+      "diagnosis_ko": "칩 간 편차 우세",
+      "diagnosis_summary_ko": "칩에 고정된 전도도 오차와 칩×사진 상호작용이 지배적입니다.",
+      "gauge_pct_of_total": 1.0519937945755669,
+      "shares_of_gauge": {
+        "repeat": 0.0,
+        "chip": 0.0040710235237462495,
+        "interaction": 0.9959289764762537,
+        "chip_related": 1.0
+      },
+      "thresholds_used": {
+        "gauge_pct_significance": 10.0,
+        "dominant_share": 0.6,
+        "mixed_share": 0.25
+      },
+      "recommended_primary": "variation_aware",
+      "candidate_methods": [
+        "variation_aware",
+        "variation_aware_fixed_3"
+      ],
+      "rationale_ko": "Gauge 변동 중 칩 간 성분 0.4%와 상호작용 99.6%를 합하면 100.0%입니다. 같은 칩을 반복 읽어도 고정된 칩 오차는 그대로이므로, 학습 때 편차를 경험한 모델이나 반복 읽기를 조합한 전략을 검증합니다. 다만 Gauge 분산 비율(1.05%)은 전체 사진 간 분산이 커서 낮게 보일 수 있습니다. 실제 반복 뒤집힘 0.0%, 칩 간 불일치 33.3%가 관측되어 판정 불안정을 무시하지 않고 성분 비율로 원인을 진단했습니다.",
+      "evidence_condition": "device_1",
+      "evidence": [
+        {
+          "method": "variation_aware",
+          "baseline": "fixed_1",
+          "accuracy": 0.96924,
+          "baseline_accuracy": 0.97312,
+          "accuracy_gain_pp": -0.38799999999999946,
+          "flip_rate": 0.0,
+          "baseline_flip_rate": 0.0,
+          "flip_reduction_pp": 0.0,
+          "mean_reads": 1.0,
+          "baseline_mean_reads": 1.0,
+          "chip_disagreement_rate": 0.0098,
+          "baseline_chip_disagreement_rate": 0.0132,
+          "evidence_supports_primary": false
+        },
+        {
+          "method": "variation_aware_fixed_3",
+          "baseline": "fixed_1",
+          "accuracy": 0.96924,
+          "baseline_accuracy": 0.97312,
+          "accuracy_gain_pp": -0.38799999999999946,
+          "flip_rate": 0.0,
+          "baseline_flip_rate": 0.0,
+          "flip_reduction_pp": 0.0,
+          "mean_reads": 3.0,
+          "baseline_mean_reads": 1.0,
+          "chip_disagreement_rate": 0.0098,
+          "baseline_chip_disagreement_rate": 0.0132
+        }
+      ],
+      "evidence_note_ko": "실험 2의 같은 조건(device, 1%)에서 variation_aware의 개선이 기대만큼 크지 않았습니다 (정확도 -0.39%p, 뒤집힘 +0.00%p, 평균 읽기 1.00회). 이 조건에서는 다른 후보를 함께 비교해야 합니다.",
+      "evidence_supports_primary": false,
+      "adoption_rule_ko": "권고는 성분 비율 기반 진단과 같은 조건 실험 2의 실제 비교를 함께 제시한다. 실험 근거가 약하면 무조건 채택하지 말고 후보를 더 비교한다.",
+      "disclaimer_ko": "임계값(우세 60%, 혼합 25%, 무시 10%)은 AIAG 참고 기준을 응용한 발견적 기준이며 인증 기준이 아니다. 가상 모델의 시뮬레이션 결과다."
+    },
+    "device_2": {
+      "mode": "device",
+      "level_pct": 2,
+      "condition_id": "device_2",
+      "diagnosis": "chip_dominant",
+      "diagnosis_ko": "칩 간 편차 우세",
+      "diagnosis_summary_ko": "칩에 고정된 전도도 오차와 칩×사진 상호작용이 지배적입니다.",
+      "gauge_pct_of_total": 4.585220054483211,
+      "shares_of_gauge": {
+        "repeat": 0.0,
+        "chip": 0.008664072803925326,
+        "interaction": 0.9913359271960747,
+        "chip_related": 1.0
+      },
+      "thresholds_used": {
+        "gauge_pct_significance": 10.0,
+        "dominant_share": 0.6,
+        "mixed_share": 0.25
+      },
+      "recommended_primary": "variation_aware",
+      "candidate_methods": [
+        "variation_aware",
+        "variation_aware_fixed_3"
+      ],
+      "rationale_ko": "Gauge 변동 중 칩 간 성분 0.9%와 상호작용 99.1%를 합하면 100.0%입니다. 같은 칩을 반복 읽어도 고정된 칩 오차는 그대로이므로, 학습 때 편차를 경험한 모델이나 반복 읽기를 조합한 전략을 검증합니다. 다만 Gauge 분산 비율(4.59%)은 전체 사진 간 분산이 커서 낮게 보일 수 있습니다. 실제 반복 뒤집힘 0.0%, 칩 간 불일치 33.3%가 관측되어 판정 불안정을 무시하지 않고 성분 비율로 원인을 진단했습니다.",
+      "evidence_condition": "device_2",
+      "evidence": [
+        {
+          "method": "variation_aware",
+          "baseline": "fixed_1",
+          "accuracy": 0.9681,
+          "baseline_accuracy": 0.96952,
+          "accuracy_gain_pp": -0.14200000000000879,
+          "flip_rate": 0.0,
+          "baseline_flip_rate": 0.0,
+          "flip_reduction_pp": 0.0,
+          "mean_reads": 1.0,
+          "baseline_mean_reads": 1.0,
+          "chip_disagreement_rate": 0.0206,
+          "baseline_chip_disagreement_rate": 0.0343,
+          "evidence_supports_primary": false
+        },
+        {
+          "method": "variation_aware_fixed_3",
+          "baseline": "fixed_1",
+          "accuracy": 0.9681,
+          "baseline_accuracy": 0.96952,
+          "accuracy_gain_pp": -0.14200000000000879,
+          "flip_rate": 0.0,
+          "baseline_flip_rate": 0.0,
+          "flip_reduction_pp": 0.0,
+          "mean_reads": 3.0,
+          "baseline_mean_reads": 1.0,
+          "chip_disagreement_rate": 0.0206,
+          "baseline_chip_disagreement_rate": 0.0343
+        }
+      ],
+      "evidence_note_ko": "실험 2의 같은 조건(device, 2%)에서 variation_aware의 개선이 기대만큼 크지 않았습니다 (정확도 -0.14%p, 뒤집힘 +0.00%p, 평균 읽기 1.00회). 이 조건에서는 다른 후보를 함께 비교해야 합니다.",
+      "evidence_supports_primary": false,
+      "adoption_rule_ko": "권고는 성분 비율 기반 진단과 같은 조건 실험 2의 실제 비교를 함께 제시한다. 실험 근거가 약하면 무조건 채택하지 말고 후보를 더 비교한다.",
+      "disclaimer_ko": "임계값(우세 60%, 혼합 25%, 무시 10%)은 AIAG 참고 기준을 응용한 발견적 기준이며 인증 기준이 아니다. 가상 모델의 시뮬레이션 결과다."
+    },
+    "device_5": {
+      "mode": "device",
+      "level_pct": 5,
+      "condition_id": "device_5",
+      "diagnosis": "chip_dominant",
+      "diagnosis_ko": "칩 간 편차 우세",
+      "diagnosis_summary_ko": "칩에 고정된 전도도 오차와 칩×사진 상호작용이 지배적입니다.",
+      "gauge_pct_of_total": 23.780985067514237,
+      "shares_of_gauge": {
+        "repeat": 0.0,
+        "chip": 0.007878643256073774,
+        "interaction": 0.9921213567439263,
+        "chip_related": 1.0
+      },
+      "thresholds_used": {
+        "gauge_pct_significance": 10.0,
+        "dominant_share": 0.6,
+        "mixed_share": 0.25
+      },
+      "recommended_primary": "variation_aware",
+      "candidate_methods": [
+        "variation_aware",
+        "variation_aware_fixed_3"
+      ],
+      "rationale_ko": "Gauge 변동 중 칩 간 성분 0.8%와 상호작용 99.2%를 합하면 100.0%입니다. 같은 칩을 반복 읽어도 고정된 칩 오차는 그대로이므로, 학습 때 편차를 경험한 모델이나 반복 읽기를 조합한 전략을 검증합니다.",
+      "evidence_condition": "device_5",
+      "evidence": [
+        {
+          "method": "variation_aware",
+          "baseline": "fixed_1",
+          "accuracy": 0.9627,
+          "baseline_accuracy": 0.95712,
+          "accuracy_gain_pp": 0.5580000000000029,
+          "flip_rate": 0.0,
+          "baseline_flip_rate": 0.0,
+          "flip_reduction_pp": 0.0,
+          "mean_reads": 1.0,
+          "baseline_mean_reads": 1.0,
+          "chip_disagreement_rate": 0.0541,
+          "baseline_chip_disagreement_rate": 0.0882,
+          "evidence_supports_primary": true
+        },
+        {
+          "method": "variation_aware_fixed_3",
+          "baseline": "fixed_1",
+          "accuracy": 0.9627,
+          "baseline_accuracy": 0.95712,
+          "accuracy_gain_pp": 0.5580000000000029,
+          "flip_rate": 0.0,
+          "baseline_flip_rate": 0.0,
+          "flip_reduction_pp": 0.0,
+          "mean_reads": 3.0,
+          "baseline_mean_reads": 1.0,
+          "chip_disagreement_rate": 0.0541,
+          "baseline_chip_disagreement_rate": 0.0882
+        }
+      ],
+      "evidence_note_ko": "실험 2의 같은 조건(device, 5%)에서 variation_aware는 fixed_1 대비 정확도 +0.56%p, 판정 뒤집힘 +0.00%p(양수=감소), 평균 읽기 1.00회를 기록했습니다.",
+      "evidence_supports_primary": true,
+      "adoption_rule_ko": "권고는 성분 비율 기반 진단과 같은 조건 실험 2의 실제 비교를 함께 제시한다. 실험 근거가 약하면 무조건 채택하지 말고 후보를 더 비교한다.",
+      "disclaimer_ko": "임계값(우세 60%, 혼합 25%, 무시 10%)은 AIAG 참고 기준을 응용한 발견적 기준이며 인증 기준이 아니다. 가상 모델의 시뮬레이션 결과다."
+    },
+    "device_10": {
+      "mode": "device",
+      "level_pct": 10,
+      "condition_id": "device_10",
+      "diagnosis": "chip_dominant",
+      "diagnosis_ko": "칩 간 편차 우세",
+      "diagnosis_summary_ko": "칩에 고정된 전도도 오차와 칩×사진 상호작용이 지배적입니다.",
+      "gauge_pct_of_total": 69.21065506190136,
+      "shares_of_gauge": {
+        "repeat": 0.0,
+        "chip": 0.0019082373771793443,
+        "interaction": 0.9980917626228207,
+        "chip_related": 1.0
+      },
+      "thresholds_used": {
+        "gauge_pct_significance": 10.0,
+        "dominant_share": 0.6,
+        "mixed_share": 0.25
+      },
+      "recommended_primary": "variation_aware",
+      "candidate_methods": [
+        "variation_aware",
+        "variation_aware_fixed_3"
+      ],
+      "rationale_ko": "Gauge 변동 중 칩 간 성분 0.2%와 상호작용 99.8%를 합하면 100.0%입니다. 같은 칩을 반복 읽어도 고정된 칩 오차는 그대로이므로, 학습 때 편차를 경험한 모델이나 반복 읽기를 조합한 전략을 검증합니다.",
+      "evidence_condition": "device_10",
+      "evidence": [
+        {
+          "method": "variation_aware",
+          "baseline": "fixed_1",
+          "accuracy": 0.93052,
+          "baseline_accuracy": 0.84004,
+          "accuracy_gain_pp": 9.048,
+          "flip_rate": 0.0,
+          "baseline_flip_rate": 0.0,
+          "flip_reduction_pp": 0.0,
+          "mean_reads": 1.0,
+          "baseline_mean_reads": 1.0,
+          "chip_disagreement_rate": 0.169,
+          "baseline_chip_disagreement_rate": 0.4518,
+          "evidence_supports_primary": true
+        },
+        {
+          "method": "variation_aware_fixed_3",
+          "baseline": "fixed_1",
+          "accuracy": 0.93052,
+          "baseline_accuracy": 0.84004,
+          "accuracy_gain_pp": 9.048,
+          "flip_rate": 0.0,
+          "baseline_flip_rate": 0.0,
+          "flip_reduction_pp": 0.0,
+          "mean_reads": 3.0,
+          "baseline_mean_reads": 1.0,
+          "chip_disagreement_rate": 0.169,
+          "baseline_chip_disagreement_rate": 0.4518
+        }
+      ],
+      "evidence_note_ko": "실험 2의 같은 조건(device, 10%)에서 variation_aware는 fixed_1 대비 정확도 +9.05%p, 판정 뒤집힘 +0.00%p(양수=감소), 평균 읽기 1.00회를 기록했습니다.",
+      "evidence_supports_primary": true,
+      "adoption_rule_ko": "권고는 성분 비율 기반 진단과 같은 조건 실험 2의 실제 비교를 함께 제시한다. 실험 근거가 약하면 무조건 채택하지 말고 후보를 더 비교한다.",
+      "disclaimer_ko": "임계값(우세 60%, 혼합 25%, 무시 10%)은 AIAG 참고 기준을 응용한 발견적 기준이며 인증 기준이 아니다. 가상 모델의 시뮬레이션 결과다."
+    },
+    "device_20": {
+      "mode": "device",
+      "level_pct": 20,
+      "condition_id": "device_20",
+      "diagnosis": "chip_dominant",
+      "diagnosis_ko": "칩 간 편차 우세",
+      "diagnosis_summary_ko": "칩에 고정된 전도도 오차와 칩×사진 상호작용이 지배적입니다.",
+      "gauge_pct_of_total": 94.3522546617642,
+      "shares_of_gauge": {
+        "repeat": 0.0,
+        "chip": 0.0,
+        "interaction": 1.0,
+        "chip_related": 1.0
+      },
+      "thresholds_used": {
+        "gauge_pct_significance": 10.0,
+        "dominant_share": 0.6,
+        "mixed_share": 0.25
+      },
+      "recommended_primary": "variation_aware",
+      "candidate_methods": [
+        "variation_aware",
+        "variation_aware_fixed_3"
+      ],
+      "rationale_ko": "Gauge 변동 중 칩 간 성분 0.0%와 상호작용 100.0%를 합하면 100.0%입니다. 같은 칩을 반복 읽어도 고정된 칩 오차는 그대로이므로, 학습 때 편차를 경험한 모델이나 반복 읽기를 조합한 전략을 검증합니다.",
+      "evidence_condition": "device_20",
+      "evidence": [
+        {
+          "method": "variation_aware",
+          "baseline": "fixed_1",
+          "accuracy": 0.67468,
+          "baseline_accuracy": 0.4101,
+          "accuracy_gain_pp": 26.45799999999999,
+          "flip_rate": 0.0,
+          "baseline_flip_rate": 0.0,
+          "flip_reduction_pp": 0.0,
+          "mean_reads": 1.0,
+          "baseline_mean_reads": 1.0,
+          "chip_disagreement_rate": 0.7975,
+          "baseline_chip_disagreement_rate": 0.9957,
+          "evidence_supports_primary": true
+        },
+        {
+          "method": "variation_aware_fixed_3",
+          "baseline": "fixed_1",
+          "accuracy": 0.67468,
+          "baseline_accuracy": 0.4101,
+          "accuracy_gain_pp": 26.45799999999999,
+          "flip_rate": 0.0,
+          "baseline_flip_rate": 0.0,
+          "flip_reduction_pp": 0.0,
+          "mean_reads": 3.0,
+          "baseline_mean_reads": 1.0,
+          "chip_disagreement_rate": 0.7975,
+          "baseline_chip_disagreement_rate": 0.9957
+        }
+      ],
+      "evidence_note_ko": "실험 2의 같은 조건(device, 20%)에서 variation_aware는 fixed_1 대비 정확도 +26.46%p, 판정 뒤집힘 +0.00%p(양수=감소), 평균 읽기 1.00회를 기록했습니다.",
+      "evidence_supports_primary": true,
+      "adoption_rule_ko": "권고는 성분 비율 기반 진단과 같은 조건 실험 2의 실제 비교를 함께 제시한다. 실험 근거가 약하면 무조건 채택하지 말고 후보를 더 비교한다.",
+      "disclaimer_ko": "임계값(우세 60%, 혼합 25%, 무시 10%)은 AIAG 참고 기준을 응용한 발견적 기준이며 인증 기준이 아니다. 가상 모델의 시뮬레이션 결과다."
+    },
+    "both_0": {
+      "mode": "both",
+      "level_pct": 0,
+      "condition_id": "both_0",
+      "diagnosis": "stable",
+      "diagnosis_ko": "안정",
+      "diagnosis_summary_ko": "측정 시스템 변동이 상대적으로 작습니다.",
+      "gauge_pct_of_total": 0.0,
+      "shares_of_gauge": {
+        "repeat": 0.0,
+        "chip": 0.0,
+        "interaction": 0.0,
+        "chip_related": 0.0
+      },
+      "thresholds_used": {
+        "gauge_pct_significance": 10.0,
+        "dominant_share": 0.6,
+        "mixed_share": 0.25
+      },
+      "recommended_primary": "none",
+      "candidate_methods": [],
+      "rationale_ko": "Gauge 분산 추정값이 0입니다. 관측된 반복 판정 뒤집힘과 칩 간 불일치도 없습니다.",
+      "evidence_condition": "both_0",
+      "evidence": [],
+      "evidence_note_ko": "추가 해결책이 필요하지 않다고 진단되었습니다.",
+      "evidence_supports_primary": null,
+      "adoption_rule_ko": "권고는 성분 비율 기반 진단과 같은 조건 실험 2의 실제 비교를 함께 제시한다. 실험 근거가 약하면 무조건 채택하지 말고 후보를 더 비교한다.",
+      "disclaimer_ko": "임계값(우세 60%, 혼합 25%, 무시 10%)은 AIAG 참고 기준을 응용한 발견적 기준이며 인증 기준이 아니다. 가상 모델의 시뮬레이션 결과다."
+    },
+    "both_1": {
+      "mode": "both",
+      "level_pct": 1,
+      "condition_id": "both_1",
+      "diagnosis": "read_dominant",
+      "diagnosis_ko": "읽기 편차 우세",
+      "diagnosis_summary_ko": "반복 읽기에서 판정 여유 변동이 지배적입니다.",
+      "gauge_pct_of_total": 3.0695864163924367,
+      "shares_of_gauge": {
+        "repeat": 0.8641662416339911,
+        "chip": 0.001953855888775788,
+        "interaction": 0.13387990247723305,
+        "chip_related": 0.13583375836600883
+      },
+      "thresholds_used": {
+        "gauge_pct_significance": 10.0,
+        "dominant_share": 0.6,
+        "mixed_share": 0.25
+      },
+      "recommended_primary": "adaptive",
+      "candidate_methods": [
+        "adaptive",
+        "fixed_3",
+        "fixed_5"
+      ],
+      "rationale_ko": "Gauge 변동 중 반복 읽기 성분이 86.4%입니다. 매 읽기 새로 생기는 잡음은 같은 칩에서 여러 번 읽어 평균·다수결로 줄일 수 있습니다. 다만 Gauge 분산 비율(3.07%)은 전체 사진 간 분산이 커서 낮게 보일 수 있습니다. 실제 반복 뒤집힘 21.0%, 칩 간 불일치 33.3%가 관측되어 판정 불안정을 무시하지 않고 성분 비율로 원인을 진단했습니다.",
+      "evidence_condition": "both_1",
+      "evidence": [
+        {
+          "method": "adaptive",
+          "baseline": "fixed_1",
+          "accuracy": 0.972544,
+          "baseline_accuracy": 0.972544,
+          "accuracy_gain_pp": 0.0,
+          "flip_rate": 0.01982,
+          "baseline_flip_rate": 0.01982,
+          "flip_reduction_pp": 0.0,
+          "mean_reads": 1.0,
+          "baseline_mean_reads": 1.0,
+          "chip_disagreement_rate": 0.0168,
+          "baseline_chip_disagreement_rate": 0.0168,
+          "evidence_supports_primary": true
+        },
+        {
+          "method": "fixed_3",
+          "baseline": "fixed_1",
+          "accuracy": 0.973106,
+          "baseline_accuracy": 0.972544,
+          "accuracy_gain_pp": 0.056200000000006245,
+          "flip_rate": 0.01282,
+          "baseline_flip_rate": 0.01982,
+          "flip_reduction_pp": 0.7000000000000001,
+          "mean_reads": 3.0,
+          "baseline_mean_reads": 1.0,
+          "chip_disagreement_rate": 0.0157,
+          "baseline_chip_disagreement_rate": 0.0168
+        },
+        {
+          "method": "fixed_5",
+          "baseline": "fixed_1",
+          "accuracy": 0.973158,
+          "baseline_accuracy": 0.972544,
+          "accuracy_gain_pp": 0.06140000000000034,
+          "flip_rate": 0.01046,
+          "baseline_flip_rate": 0.01982,
+          "flip_reduction_pp": 0.936,
+          "mean_reads": 5.0,
+          "baseline_mean_reads": 1.0,
+          "chip_disagreement_rate": 0.0157,
+          "baseline_chip_disagreement_rate": 0.0168
+        }
+      ],
+      "evidence_note_ko": "실험 2의 같은 조건(both, 1%)에서 adaptive는 fixed_1 대비 정확도 +0.00%p, 판정 뒤집힘 +0.00%p(양수=감소), 평균 읽기 1.00회를 기록했습니다.",
+      "evidence_supports_primary": true,
+      "adoption_rule_ko": "권고는 성분 비율 기반 진단과 같은 조건 실험 2의 실제 비교를 함께 제시한다. 실험 근거가 약하면 무조건 채택하지 말고 후보를 더 비교한다.",
+      "disclaimer_ko": "임계값(우세 60%, 혼합 25%, 무시 10%)은 AIAG 참고 기준을 응용한 발견적 기준이며 인증 기준이 아니다. 가상 모델의 시뮬레이션 결과다."
+    },
+    "both_2": {
+      "mode": "both",
+      "level_pct": 2,
+      "condition_id": "both_2",
+      "diagnosis": "read_dominant",
+      "diagnosis_ko": "읽기 편차 우세",
+      "diagnosis_summary_ko": "반복 읽기에서 판정 여유 변동이 지배적입니다.",
+      "gauge_pct_of_total": 11.103857530551435,
+      "shares_of_gauge": {
+        "repeat": 0.7858064923486398,
+        "chip": 0.0,
+        "interaction": 0.2141935076513603,
+        "chip_related": 0.2141935076513603
+      },
+      "thresholds_used": {
+        "gauge_pct_significance": 10.0,
+        "dominant_share": 0.6,
+        "mixed_share": 0.25
+      },
+      "recommended_primary": "adaptive",
+      "candidate_methods": [
+        "adaptive",
+        "fixed_3",
+        "fixed_5"
+      ],
+      "rationale_ko": "Gauge 변동 중 반복 읽기 성분이 78.6%입니다. 매 읽기 새로 생기는 잡음은 같은 칩에서 여러 번 읽어 평균·다수결로 줄일 수 있습니다.",
+      "evidence_condition": "both_2",
+      "evidence": [
+        {
+          "method": "adaptive",
+          "baseline": "fixed_1",
+          "accuracy": 0.969408,
+          "baseline_accuracy": 0.967672,
+          "accuracy_gain_pp": 0.17360000000000708,
+          "flip_rate": 0.02634,
+          "baseline_flip_rate": 0.0444,
+          "flip_reduction_pp": 1.8060000000000003,
+          "mean_reads": 1.076636,
+          "baseline_mean_reads": 1.0,
+          "chip_disagreement_rate": 0.0303,
+          "baseline_chip_disagreement_rate": 0.0333,
+          "evidence_supports_primary": true
+        },
+        {
+          "method": "fixed_3",
+          "baseline": "fixed_1",
+          "accuracy": 0.969448,
+          "baseline_accuracy": 0.967672,
+          "accuracy_gain_pp": 0.17759999999999998,
+          "flip_rate": 0.02766,
+          "baseline_flip_rate": 0.0444,
+          "flip_reduction_pp": 1.6740000000000002,
+          "mean_reads": 3.0,
+          "baseline_mean_reads": 1.0,
+          "chip_disagreement_rate": 0.0319,
+          "baseline_chip_disagreement_rate": 0.0333
+        },
+        {
+          "method": "fixed_5",
+          "baseline": "fixed_1",
+          "accuracy": 0.969756,
+          "baseline_accuracy": 0.967672,
+          "accuracy_gain_pp": 0.20839999999999748,
+          "flip_rate": 0.02256,
+          "baseline_flip_rate": 0.0444,
+          "flip_reduction_pp": 2.184,
+          "mean_reads": 5.0,
+          "baseline_mean_reads": 1.0,
+          "chip_disagreement_rate": 0.0306,
+          "baseline_chip_disagreement_rate": 0.0333
+        }
+      ],
+      "evidence_note_ko": "실험 2의 같은 조건(both, 2%)에서 adaptive는 fixed_1 대비 정확도 +0.17%p, 판정 뒤집힘 +1.81%p(양수=감소), 평균 읽기 1.08회를 기록했습니다.",
+      "evidence_supports_primary": true,
+      "adoption_rule_ko": "권고는 성분 비율 기반 진단과 같은 조건 실험 2의 실제 비교를 함께 제시한다. 실험 근거가 약하면 무조건 채택하지 말고 후보를 더 비교한다.",
+      "disclaimer_ko": "임계값(우세 60%, 혼합 25%, 무시 10%)은 AIAG 참고 기준을 응용한 발견적 기준이며 인증 기준이 아니다. 가상 모델의 시뮬레이션 결과다."
+    },
+    "both_5": {
+      "mode": "both",
+      "level_pct": 5,
+      "condition_id": "both_5",
+      "diagnosis": "read_dominant",
+      "diagnosis_ko": "읽기 편차 우세",
+      "diagnosis_summary_ko": "반복 읽기에서 판정 여유 변동이 지배적입니다.",
+      "gauge_pct_of_total": 46.927882029036496,
+      "shares_of_gauge": {
+        "repeat": 0.8340507995768061,
+        "chip": 0.001512295295798906,
+        "interaction": 0.16443690512739512,
+        "chip_related": 0.16594920042319403
+      },
+      "thresholds_used": {
+        "gauge_pct_significance": 10.0,
+        "dominant_share": 0.6,
+        "mixed_share": 0.25
+      },
+      "recommended_primary": "adaptive",
+      "candidate_methods": [
+        "adaptive",
+        "fixed_3",
+        "fixed_5"
+      ],
+      "rationale_ko": "Gauge 변동 중 반복 읽기 성분이 83.4%입니다. 매 읽기 새로 생기는 잡음은 같은 칩에서 여러 번 읽어 평균·다수결로 줄일 수 있습니다.",
+      "evidence_condition": "both_5",
+      "evidence": [
+        {
+          "method": "adaptive",
+          "baseline": "fixed_1",
+          "accuracy": 0.937926,
+          "baseline_accuracy": 0.9099,
+          "accuracy_gain_pp": 2.8025999999999995,
+          "flip_rate": 0.11514,
+          "baseline_flip_rate": 0.2669,
+          "flip_reduction_pp": 15.176,
+          "mean_reads": 2.061014,
+          "baseline_mean_reads": 1.0,
+          "chip_disagreement_rate": 0.1222,
+          "baseline_chip_disagreement_rate": 0.1406,
+          "evidence_supports_primary": true
+        },
+        {
+          "method": "fixed_3",
+          "baseline": "fixed_1",
+          "accuracy": 0.932482,
+          "baseline_accuracy": 0.9099,
+          "accuracy_gain_pp": 2.258199999999999,
+          "flip_rate": 0.14876,
+          "baseline_flip_rate": 0.2669,
+          "flip_reduction_pp": 11.814000000000002,
+          "mean_reads": 3.0,
+          "baseline_mean_reads": 1.0,
+          "chip_disagreement_rate": 0.1244,
+          "baseline_chip_disagreement_rate": 0.1406
+        },
+        {
+          "method": "fixed_5",
+          "baseline": "fixed_1",
+          "accuracy": 0.938446,
+          "baseline_accuracy": 0.9099,
+          "accuracy_gain_pp": 2.854599999999996,
+          "flip_rate": 0.11112,
+          "baseline_flip_rate": 0.2669,
+          "flip_reduction_pp": 15.578000000000003,
+          "mean_reads": 5.0,
+          "baseline_mean_reads": 1.0,
+          "chip_disagreement_rate": 0.1224,
+          "baseline_chip_disagreement_rate": 0.1406
+        }
+      ],
+      "evidence_note_ko": "실험 2의 같은 조건(both, 5%)에서 adaptive는 fixed_1 대비 정확도 +2.80%p, 판정 뒤집힘 +15.18%p(양수=감소), 평균 읽기 2.06회를 기록했습니다.",
+      "evidence_supports_primary": true,
+      "adoption_rule_ko": "권고는 성분 비율 기반 진단과 같은 조건 실험 2의 실제 비교를 함께 제시한다. 실험 근거가 약하면 무조건 채택하지 말고 후보를 더 비교한다.",
+      "disclaimer_ko": "임계값(우세 60%, 혼합 25%, 무시 10%)은 AIAG 참고 기준을 응용한 발견적 기준이며 인증 기준이 아니다. 가상 모델의 시뮬레이션 결과다."
+    },
+    "both_10": {
+      "mode": "both",
+      "level_pct": 10,
+      "condition_id": "both_10",
+      "diagnosis": "read_dominant",
+      "diagnosis_ko": "읽기 편차 우세",
+      "diagnosis_summary_ko": "반복 읽기에서 판정 여유 변동이 지배적입니다.",
+      "gauge_pct_of_total": 88.40374375300667,
+      "shares_of_gauge": {
+        "repeat": 0.9001754809854002,
+        "chip": 0.0014204539334079292,
+        "interaction": 0.09840406508119193,
+        "chip_related": 0.09982451901459985
+      },
+      "thresholds_used": {
+        "gauge_pct_significance": 10.0,
+        "dominant_share": 0.6,
+        "mixed_share": 0.25
+      },
+      "recommended_primary": "adaptive",
+      "candidate_methods": [
+        "adaptive",
+        "fixed_3",
+        "fixed_5"
+      ],
+      "rationale_ko": "Gauge 변동 중 반복 읽기 성분이 90.0%입니다. 매 읽기 새로 생기는 잡음은 같은 칩에서 여러 번 읽어 평균·다수결로 줄일 수 있습니다.",
+      "evidence_condition": "both_10",
+      "evidence": [
+        {
+          "method": "adaptive",
+          "baseline": "fixed_1",
+          "accuracy": 0.747166,
+          "baseline_accuracy": 0.637096,
+          "accuracy_gain_pp": 11.007,
+          "flip_rate": 0.557,
+          "baseline_flip_rate": 0.84064,
+          "flip_reduction_pp": 28.364,
+          "mean_reads": 3.526982,
+          "baseline_mean_reads": 1.0,
+          "chip_disagreement_rate": 0.5463,
+          "baseline_chip_disagreement_rate": 0.609,
+          "evidence_supports_primary": true
+        },
+        {
+          "method": "fixed_3",
+          "baseline": "fixed_1",
+          "accuracy": 0.725394,
+          "baseline_accuracy": 0.637096,
+          "accuracy_gain_pp": 8.829799999999999,
+          "flip_rate": 0.62648,
+          "baseline_flip_rate": 0.84064,
+          "flip_reduction_pp": 21.416,
+          "mean_reads": 3.0,
+          "baseline_mean_reads": 1.0,
+          "chip_disagreement_rate": 0.5539,
+          "baseline_chip_disagreement_rate": 0.609
+        },
+        {
+          "method": "fixed_5",
+          "baseline": "fixed_1",
+          "accuracy": 0.754334,
+          "baseline_accuracy": 0.637096,
+          "accuracy_gain_pp": 11.723799999999995,
+          "flip_rate": 0.51912,
+          "baseline_flip_rate": 0.84064,
+          "flip_reduction_pp": 32.152,
+          "mean_reads": 5.0,
+          "baseline_mean_reads": 1.0,
+          "chip_disagreement_rate": 0.5437,
+          "baseline_chip_disagreement_rate": 0.609
+        }
+      ],
+      "evidence_note_ko": "실험 2의 같은 조건(both, 10%)에서 adaptive는 fixed_1 대비 정확도 +11.01%p, 판정 뒤집힘 +28.36%p(양수=감소), 평균 읽기 3.53회를 기록했습니다.",
+      "evidence_supports_primary": true,
+      "adoption_rule_ko": "권고는 성분 비율 기반 진단과 같은 조건 실험 2의 실제 비교를 함께 제시한다. 실험 근거가 약하면 무조건 채택하지 말고 후보를 더 비교한다.",
+      "disclaimer_ko": "임계값(우세 60%, 혼합 25%, 무시 10%)은 AIAG 참고 기준을 응용한 발견적 기준이며 인증 기준이 아니다. 가상 모델의 시뮬레이션 결과다."
+    },
+    "both_20": {
+      "mode": "both",
+      "level_pct": 20,
+      "condition_id": "both_20",
+      "diagnosis": "read_dominant",
+      "diagnosis_ko": "읽기 편차 우세",
+      "diagnosis_summary_ko": "반복 읽기에서 판정 여유 변동이 지배적입니다.",
+      "gauge_pct_of_total": 97.37888564198165,
+      "shares_of_gauge": {
+        "repeat": 0.986047496705218,
+        "chip": 0.0023926468202523127,
+        "interaction": 0.011559856474529633,
+        "chip_related": 0.013952503294781945
+      },
+      "thresholds_used": {
+        "gauge_pct_significance": 10.0,
+        "dominant_share": 0.6,
+        "mixed_share": 0.25
+      },
+      "recommended_primary": "adaptive",
+      "candidate_methods": [
+        "adaptive",
+        "fixed_3",
+        "fixed_5"
+      ],
+      "rationale_ko": "Gauge 변동 중 반복 읽기 성분이 98.6%입니다. 매 읽기 새로 생기는 잡음은 같은 칩에서 여러 번 읽어 평균·다수결로 줄일 수 있습니다.",
+      "evidence_condition": "both_20",
+      "evidence": [
+        {
+          "method": "adaptive",
+          "baseline": "fixed_1",
+          "accuracy": 0.280452,
+          "baseline_accuracy": 0.24099,
+          "accuracy_gain_pp": 3.946199999999997,
+          "flip_rate": 0.95686,
+          "baseline_flip_rate": 0.99416,
+          "flip_reduction_pp": 3.73,
+          "mean_reads": 3.339666,
+          "baseline_mean_reads": 1.0,
+          "chip_disagreement_rate": 0.9909,
+          "baseline_chip_disagreement_rate": 0.9921,
+          "evidence_supports_primary": true
+        },
+        {
+          "method": "fixed_3",
+          "baseline": "fixed_1",
+          "accuracy": 0.27589,
+          "baseline_accuracy": 0.24099,
+          "accuracy_gain_pp": 3.4900000000000015,
+          "flip_rate": 0.95906,
+          "baseline_flip_rate": 0.99416,
+          "flip_reduction_pp": 3.510000000000002,
+          "mean_reads": 3.0,
+          "baseline_mean_reads": 1.0,
+          "chip_disagreement_rate": 0.9906,
+          "baseline_chip_disagreement_rate": 0.9921
+        },
+        {
+          "method": "fixed_5",
+          "baseline": "fixed_1",
+          "accuracy": 0.291268,
+          "baseline_accuracy": 0.24099,
+          "accuracy_gain_pp": 5.027800000000002,
+          "flip_rate": 0.9182,
+          "baseline_flip_rate": 0.99416,
+          "flip_reduction_pp": 7.596000000000003,
+          "mean_reads": 5.0,
+          "baseline_mean_reads": 1.0,
+          "chip_disagreement_rate": 0.9911,
+          "baseline_chip_disagreement_rate": 0.9921
+        }
+      ],
+      "evidence_note_ko": "실험 2의 같은 조건(both, 20%)에서 adaptive는 fixed_1 대비 정확도 +3.95%p, 판정 뒤집힘 +3.73%p(양수=감소), 평균 읽기 3.34회를 기록했습니다.",
+      "evidence_supports_primary": true,
+      "adoption_rule_ko": "권고는 성분 비율 기반 진단과 같은 조건 실험 2의 실제 비교를 함께 제시한다. 실험 근거가 약하면 무조건 채택하지 말고 후보를 더 비교한다.",
+      "disclaimer_ko": "임계값(우세 60%, 혼합 25%, 무시 10%)은 AIAG 참고 기준을 응용한 발견적 기준이며 인증 기준이 아니다. 가상 모델의 시뮬레이션 결과다."
+    }
+  }
+}

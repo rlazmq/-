@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "memristor-ai-gauge-lab"
+version = "1.0.0"
+description = "Virtual memristor AI-chip judgment stability simulator (research engine)"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["memristor_ai*"]
