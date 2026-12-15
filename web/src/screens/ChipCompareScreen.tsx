@@ -133,7 +133,6 @@ export function ChipCompareScreen({ chipLab, gaugeImages }: ChipCompareScreenPro
   return (
     <div className="space-y-6">
       <SectionTitle
-        eyebrow="03 · Chip-to-chip comparison"
         title="같은 사진을 6개 가상 칩에 넣으면 어떻게 될까"
         description="Python 연구 엔진이 검증 이미지 30장을 6개 가상 칩에 넣고 칩마다 5회 읽은 결과입니다. 편차 종류와 크기를 바꾸고, 이미지와 칩을 선택해 판정이 갈리는 이유를 확인하세요."
         right={
@@ -153,32 +152,30 @@ export function ChipCompareScreen({ chipLab, gaugeImages }: ChipCompareScreenPro
       />
 
       {/* Summary row */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <Card className="p-4 sm:p-5">
-          <p className="eyebrow mb-2">테스트 이미지</p>
+      <div className="grid grid-cols-1 gap-x-6 gap-y-7 sm:grid-cols-2 xl:grid-cols-4">
+        <Card className="pt-4">
           <div className="flex items-center gap-3.5">
             <PixelImage pixels={image.pixels} size={68} label={`검증 이미지 ${image.image_id}`} />
             <div>
               <div className="flex items-baseline gap-2">
-                <span className="num text-4xl font-semibold leading-none text-ink-900">{image.true_label}</span>
-                <span className="text-xs text-slate-400">실제 정답</span>
+                <span className="num font-display text-[38px] font-bold leading-none text-ink-900">{image.true_label}</span>
+                <span className="text-xs text-slate-500">실제 정답</span>
               </div>
               <div className="mt-2 flex flex-wrap items-center gap-1.5">
                 <Badge tone={image.difficulty === 'hard' ? 'red' : image.difficulty === 'normal' ? 'amber' : 'green'}>
                   {DIFFICULTY_LABELS[image.difficulty]}
                 </Badge>
-                <span className="num text-[11px] text-slate-400">검증 #{image.image_id} · clean m {image.clean_margin.toFixed(3)}</span>
+                <span className="num text-[11px] text-slate-500">검증 #{image.image_id} · clean m {image.clean_margin.toFixed(3)}</span>
               </div>
             </div>
           </div>
         </Card>
 
-        <Card className="p-4 sm:p-5">
-          <p className="eyebrow mb-2">6개 칩의 다수결 판정</p>
+        <Card className="pt-4">
           {unanimous ? (
             <>
               <div className="flex items-baseline gap-2">
-                <span className="num text-4xl font-semibold leading-none text-accent-teal">{distinctMajorities[0]}</span>
+                <span className="num font-display text-[38px] font-bold leading-none text-accent-teal">{distinctMajorities[0]}</span>
                 <span className="text-xs font-semibold text-teal-700">만장일치</span>
               </div>
               <p className="mt-2 text-xs text-slate-500">
@@ -189,7 +186,7 @@ export function ChipCompareScreen({ chipLab, gaugeImages }: ChipCompareScreenPro
             <>
               <div className="flex flex-wrap items-baseline gap-2">
                 {distinctMajorities.map((d) => (
-                  <span key={d} className={cn('num text-4xl font-semibold leading-none', d === image.true_label ? 'text-accent-teal' : 'text-accent-red')}>
+                  <span key={d} className={cn('num font-display text-[38px] font-bold leading-none', d === image.true_label ? 'text-accent-teal' : 'text-accent-red')}>
                     {d}
                   </span>
                 ))}
@@ -201,23 +198,21 @@ export function ChipCompareScreen({ chipLab, gaugeImages }: ChipCompareScreenPro
           )}
         </Card>
 
-        <Card className="p-4 sm:p-5">
-          <p className="eyebrow mb-2">이 조건의 칩 일치율 (30장)</p>
+        <Card className="pt-4">
           <div className="flex items-baseline gap-2">
-            <span className="num text-4xl font-semibold leading-none text-ink-900">{pct(scenario.chip_unanimity_rate, 1)}</span>
-            <span className="text-xs text-slate-400">만장일치 이미지</span>
+            <span className="num font-display text-[38px] font-bold leading-none text-ink-900">{pct(scenario.chip_unanimity_rate, 1)}</span>
+            <span className="text-xs text-slate-500">만장일치 이미지</span>
           </div>
-          <div className="mt-3 h-2 overflow-hidden rounded-full bg-slate-100">
-            <div className="h-full rounded-full bg-accent-teal" style={{ width: `${scenario.chip_unanimity_rate * 100}%` }} />
+          <div className="mt-3 h-2 overflow-hidden rounded-[1px] bg-slate-100">
+            <div className="h-full rounded-[1px] bg-accent-teal" style={{ width: `${scenario.chip_unanimity_rate * 100}%` }} />
           </div>
           <p className="mt-2 text-xs text-slate-500">
             칩 간 불일치 <b className="num text-slate-700">{pct(scenario.chip_disagreement_rate, 1)}</b> · 6개 칩 다수결 기준
           </p>
         </Card>
 
-        <Card className="p-4 sm:p-5">
-          <p className="eyebrow mb-2">현재 편차 조건</p>
-          <p className="text-lg font-bold text-ink-900">{MODE_LABELS[mode]} · {smallLevel(level)}</p>
+        <Card className="pt-4">
+          <p className="font-display text-[19px] font-bold leading-[1.4] text-ink-900">{MODE_LABELS[mode]} · {smallLevel(level)}</p>
           <div className="mt-3 space-y-1.5 text-xs text-slate-500">
             <div className="flex justify-between gap-2">
               <span>읽기 편차 σ_read</span>
@@ -236,11 +231,10 @@ export function ChipCompareScreen({ chipLab, gaugeImages }: ChipCompareScreenPro
       </div>
 
       {/* Image chooser */}
-      <Card className="p-5 sm:p-6">
+      <Card className="pt-5 sm:pt-6">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="eyebrow mb-1">Image set</p>
-            <h3 className="text-[18px] font-semibold leading-[1.3] text-ink-900">검증 이미지 30장 중 하나 선택</h3>
+            <h3 className="font-display text-[19px] font-bold leading-[1.4] text-ink-900">검증 이미지 30장 중 하나 선택</h3>
           </div>
           <p className="text-xs text-slate-500">
             난이도는 기준 모델의 clean 판정 여유로 나눈 검증 데이터 그룹입니다. 최종 평가 데이터는 사용하지 않았습니다.
@@ -252,7 +246,7 @@ export function ChipCompareScreen({ chipLab, gaugeImages }: ChipCompareScreenPro
               <div className="flex w-24 shrink-0 items-center gap-2">
                 <span
                   className={cn(
-                    'h-2 w-2 rounded-full',
+                    'h-2 w-2 rounded-[1px]',
                     difficulty === 'easy' ? 'bg-emerald-500' : difficulty === 'normal' ? 'bg-amber-500' : 'bg-rose-500',
                   )}
                 />
@@ -270,10 +264,10 @@ export function ChipCompareScreen({ chipLab, gaugeImages }: ChipCompareScreenPro
                       aria-label={`이미지 ${img.image_id}, 정답 ${img.true_label}, ${DIFFICULTY_LABELS[difficulty]}`}
                       aria-pressed={img.image_id === image.image_id}
                       className={cn(
-                        'relative rounded-lg p-0.5 transition',
+                        'relative rounded-[2px] p-0.5 transition',
                         img.image_id === image.image_id
-                          ? 'bg-[#1f1f1f] ring-2 ring-accent-teal ring-offset-2 ring-offset-[#121212]'
-                          : 'bg-[#1f1f1f] hover:bg-[#2a2a2a]',
+                          ? 'bg-[#f7ece5] ring-2 ring-accent-teal ring-offset-2 ring-offset-[#f4f0e7]'
+                          : 'bg-transparent hover:bg-[#ebe4d8]',
                       )}
                     >
                       <PixelImage pixels={img.pixels} size={38} className="rounded-md border-0" label="" />
@@ -289,19 +283,14 @@ export function ChipCompareScreen({ chipLab, gaugeImages }: ChipCompareScreenPro
       <div>
         <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
           <div>
-            <p className="eyebrow mb-1">Virtual chips</p>
-            <h3 className="flex items-center gap-2 text-[18px] font-semibold leading-[1.3] text-ink-900">
-              <Layers className="h-4 w-4 text-accent-teal" aria-hidden />
-              칩 카드 — 클릭하면 자세히 볼 수 있습니다
-            </h3>
+            <h3 className="font-display text-[19px] font-bold leading-[1.4] text-ink-900">칩 카드 — 클릭하면 자세히 볼 수 있습니다</h3>
           </div>
-          <p className="flex items-center gap-1.5 text-xs text-slate-500">
-            <MousePointerClick className="h-3.5 w-3.5" aria-hidden />
+          <p className="text-xs text-slate-500">
             선택한 칩: <b className="text-ink-900">{selectedChip.label}</b>
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-x-4 gap-y-5 sm:grid-cols-2 xl:grid-cols-3">
           {chipViews.map((chip) => {
             const correct = chip.majority === image.true_label;
             const selected = chip.chipId === selectedChip.chipId;
@@ -313,43 +302,40 @@ export function ChipCompareScreen({ chipLab, gaugeImages }: ChipCompareScreenPro
                 onClick={() => setSelectedChipId(chip.chipId)}
                 aria-pressed={selected}
                 className={cn(
-                  'card group p-4 text-left transition sm:p-5',
-                  selected ? 'bg-[#1f1f1f] ring-2 ring-accent-teal ring-offset-2 ring-offset-[#121212]' : 'hover:-translate-y-0.5 hover:bg-[#1f1f1f] hover:shadow-lift',
+                  'card group p-3.5 pt-4 text-left transition sm:p-4 sm:pt-4',
+                  selected ? 'bg-[#f7ece5] ring-1 ring-inset ring-accent-teal' : 'hover:bg-[#f7f3ec]',
                 )}
               >
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#2a2a2a] font-mono text-xs font-bold text-white">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-[1px] bg-[#ebe4d8] num text-[13px] font-bold text-ink-900">
                       {chip.shortName}
                     </span>
                     <div>
                       <p className="text-sm font-bold text-ink-900">{chip.label}</p>
-                      <p className="text-[10px] text-slate-400">
+                      <p className="text-[10.5px] text-slate-500">
                         {chip.stats.device_std_pct > 0 ? `고정 오프셋 SD ${chip.stats.realized_offset_sd_pct.toFixed(2)}%` : '고정 전도도 오프셋 없음'}
                       </p>
                     </div>
                   </div>
-                  <Badge tone={correct ? 'green' : 'red'}>
-                    {correct ? <CheckCircle2 className="h-3 w-3" aria-hidden /> : <AlertTriangle className="h-3 w-3" aria-hidden />}
-                    {correct ? '정답' : '오답'}
-                  </Badge>
+                  <Badge tone={correct ? 'green' : 'red'}>{correct ? '정답' : '오답'}</Badge>
                 </div>
 
                 <div className="mt-4 flex items-end justify-between gap-3">
                   <div className="flex items-baseline gap-2">
-                    <span className={cn('num text-[44px] font-semibold leading-none', correct ? 'text-ink-900' : 'text-accent-red')}>
+                    <span className={cn('num font-display text-[44px] font-bold leading-none', correct ? 'text-ink-900' : 'text-accent-red')}>
                       {chip.majority}
                     </span>
-                    <span className="text-[11px] text-slate-400">5회 다수결</span>
+                    <span className="text-[11px] text-slate-500">5회 다수결</span>
                   </div>
                   <div className="text-right">
-                    <p className="text-[10px] text-slate-400">평균 판정 여유</p>
-                    <p className="num text-base font-semibold text-slate-800">{chip.meanMargin.toFixed(3)}</p>
+                    <p className="text-[10.5px] text-slate-500">평균 판정 여유</p>
+                    <p className="num text-[15px] font-semibold text-slate-800">{chip.meanMargin.toFixed(3)}</p>
                   </div>
                 </div>
 
                 <div className="mt-3.5">
-                  <div className="mb-1.5 flex items-center justify-between text-[10px] text-slate-400">
+                  <div className="mb-1.5 flex items-center justify-between text-[10.5px] text-slate-500">
                     <span>5회 읽기 결과</span>
                     <span className={cn('font-semibold', chip.stable ? 'text-teal-700' : 'text-amber-700')}>
                       {chip.stable ? '반복 안정' : `반복 중 ${flips}회 변화`}
@@ -362,13 +348,13 @@ export function ChipCompareScreen({ chipLab, gaugeImages }: ChipCompareScreenPro
                         <div
                           key={r.repeat}
                           className={cn(
-                            'rounded-lg border px-1 py-1.5 text-center',
-                            differs ? 'border-amber-300 bg-amber-50' : 'border-slate-200 bg-slate-50',
+                            'rounded-[2px] border px-1 py-1.5 text-center',
+                            differs ? 'border-[#d4ae74] bg-[#faf3e6]' : 'border-[#ddd4c6] bg-transparent',
                           )}
                           title={`읽기 ${r.repeat}: 예측 ${r.pred}, 윗확률 ${(r.top1Prob * 100).toFixed(1)}%, 여유 ${r.margin.toFixed(3)}`}
                         >
-                          <span className="block font-mono text-[8px] text-slate-400">#{r.repeat}</span>
-                          <span className={cn('num text-sm font-semibold', differs ? 'text-amber-800' : 'text-slate-800')}>{r.pred}</span>
+                          <span className="block num text-[10.5px] text-slate-500">#{r.repeat}</span>
+                          <span className={cn('num text-sm font-semibold', differs ? 'text-[#78501b]' : 'text-ink-900')}>{r.pred}</span>
                         </div>
                       );
                     })}
@@ -382,14 +368,10 @@ export function ChipCompareScreen({ chipLab, gaugeImages }: ChipCompareScreenPro
 
       {/* Chart + selected chip detail */}
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
-        <Card className="p-5 sm:p-6 xl:col-span-6">
+        <Card className="pt-5 sm:pt-6 xl:col-span-6">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <p className="eyebrow mb-1">Margin by chip</p>
-              <h3 className="flex items-center gap-2 text-[18px] font-semibold leading-[1.3] text-ink-900">
-                <Grid3X3 className="h-4 w-4 text-accent-teal" aria-hidden />
-                칩별 평균 판정 여유
-              </h3>
+              <h3 className="font-display text-[19px] font-bold leading-[1.4] text-ink-900">칩별 평균 판정 여유</h3>
               <p className="mt-1 text-xs leading-5 text-slate-500">
                 같은 이미지에 대한 5회 읽기의 평균 (1등 확률 − 2등 확률). 0에 가까울수록 1·2등이 붙어 판정이 불안정합니다.
               </p>
@@ -399,23 +381,23 @@ export function ChipCompareScreen({ chipLab, gaugeImages }: ChipCompareScreenPro
           <div className="mt-5 h-[260px] w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={chartData} margin={{ top: 8, right: 8, left: -18, bottom: 4 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#2a2a2a" vertical={false} />
-                <XAxis dataKey="chip" tick={{ fontSize: 11, fill: '#b3b3b3' }} axisLine={false} tickLine={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#d9d0c2" vertical={false} />
+                <XAxis dataKey="chip" tick={{ fontSize: 11, fill: '#6f6558' }} axisLine={false} tickLine={false} />
                 <YAxis
                   domain={[0, 1]}
                   ticks={[0, 0.25, 0.5, 0.75, 1]}
                   tickFormatter={(v: number) => v.toFixed(2)}
-                  tick={{ fontSize: 10, fill: '#8f8f8f' }}
+                  tick={{ fontSize: 10, fill: '#8a7e6f' }}
                   axisLine={false}
                   tickLine={false}
                 />
                 <Tooltip
-                  cursor={{ fill: 'rgba(255, 255, 255, 0.06)' }}
+                  cursor={{ fill: 'rgba(35, 31, 27, 0.05)' }}
                   content={<ChartTooltip formatter={(value: number) => Number(value).toFixed(4)} />}
                 />
-                <Bar dataKey="meanMargin" name="평균 판정 여유" radius={[8, 8, 8, 8]} maxBarSize={44}>
+                <Bar dataKey="meanMargin" name="평균 판정 여유" radius={[0, 0, 0, 0]} maxBarSize={44}>
                   {chartData.map((entry) => (
-                    <Cell key={entry.chip} fill={entry.selected ? '#1ed760' : '#4d4d4d'} />
+                    <Cell key={entry.chip} fill={entry.selected ? '#b8452c' : '#c2b6a5'} />
                   ))}
                 </Bar>
               </BarChart>
@@ -423,32 +405,28 @@ export function ChipCompareScreen({ chipLab, gaugeImages }: ChipCompareScreenPro
           </div>
           <div className="mt-2 flex flex-wrap gap-3 text-[11px] text-slate-500">
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-accent-teal" /> 선택한 칩
+              <span className="h-2 w-2 rounded-[1px] bg-accent-teal" /> 선택한 칩
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-[#4d4d4d]" /> 다른 칩
+              <span className="h-2 w-2 rounded-[1px] bg-[#c2b6a5]" /> 다른 칩
             </span>
-            <span className="ml-auto font-mono text-slate-400">시나리오 {scenario.condition_id}</span>
+            <span className="ml-auto font-mono text-slate-500">시나리오 {scenario.condition_id}</span>
           </div>
         </Card>
 
-        <Card className="p-5 sm:p-6 xl:col-span-6">
+        <Card className="pt-5 sm:pt-6 xl:col-span-6">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <p className="eyebrow mb-1">Selected chip</p>
-              <h3 className="flex items-center gap-2 text-[18px] font-semibold leading-[1.3] text-ink-900">
-                <Cpu className="h-4 w-4 text-accent-teal" aria-hidden />
-                {selectedChip.label} 자세히 보기
-              </h3>
+              <h3 className="font-display text-[19px] font-bold leading-[1.4] text-ink-900">{selectedChip.label} 자세히 보기</h3>
             </div>
             <Badge tone={selectedChip.majority === image.true_label ? 'green' : 'red'}>
               다수결 {selectedChip.majority} · {selectedChip.majority === image.true_label ? '정답' : `오답 (정답 ${image.true_label})`}
             </Badge>
           </div>
 
-          <div className="mt-4 overflow-hidden rounded-xl border border-slate-200">
+          <div className="mt-4 overflow-hidden rounded-[2px] border border-[#c9beae]">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 text-[10px] uppercase tracking-wider text-slate-400">
+              <thead className="bg-slate-50 text-[10.5px] text-slate-500">
                 <tr>
                   <th className="px-3 py-2 font-semibold">읽기</th>
                   <th className="px-3 py-2 font-semibold">예측</th>
@@ -462,7 +440,7 @@ export function ChipCompareScreen({ chipLab, gaugeImages }: ChipCompareScreenPro
                   const differs = r.pred !== selectedChip.reads[0].pred;
                   return (
                     <tr key={r.repeat} className={cn('border-t border-slate-100', differs && 'bg-amber-50/70')}>
-                      <td className="px-3 py-2 font-mono text-slate-500">#{r.repeat}</td>
+                      <td className="num px-3 py-2 text-slate-500">#{r.repeat}</td>
                       <td className={cn('num px-3 py-2 text-base font-semibold', differs ? 'text-amber-800' : 'text-ink-900')}>{r.pred}</td>
                       <td className="num px-3 py-2 text-right text-slate-600">{pct(r.top1Prob, 2)}</td>
                       <td className="num px-3 py-2 text-right text-slate-600">{r.margin.toFixed(4)}</td>
@@ -478,29 +456,29 @@ export function ChipCompareScreen({ chipLab, gaugeImages }: ChipCompareScreenPro
             </table>
           </div>
 
-          <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
-            <div className="rounded-xl bg-slate-50 px-3 py-2.5">
-              <p className="text-[10px] text-slate-400">고정 오프셋 SD</p>
-              <p className="num mt-1 text-sm font-semibold text-slate-800">{selectedChip.stats.realized_offset_sd_pct.toFixed(2)}%</p>
+          <div className="mt-5 grid grid-cols-2 gap-x-4 gap-y-4 sm:grid-cols-4">
+            <div className="border-t border-[#cfc4b4] pt-2.5">
+              <p className="text-[11px] text-slate-500">고정 오프셋 SD</p>
+              <p className="num mt-1 font-display text-[16px] font-bold text-ink-900">{selectedChip.stats.realized_offset_sd_pct.toFixed(2)}%</p>
             </div>
-            <div className="rounded-xl bg-slate-50 px-3 py-2.5">
-              <p className="text-[10px] text-slate-400">평균 |오프셋|</p>
-              <p className="num mt-1 text-sm font-semibold text-slate-800">{selectedChip.stats.realized_abs_offset_mean_pct.toFixed(2)}%</p>
+            <div className="border-t border-[#cfc4b4] pt-2.5">
+              <p className="text-[10.5px] text-slate-500">평균 |오프셋|</p>
+              <p className="num mt-1 font-display text-[16px] font-bold text-ink-900">{selectedChip.stats.realized_abs_offset_mean_pct.toFixed(2)}%</p>
             </div>
-            <div className="rounded-xl bg-slate-50 px-3 py-2.5">
-              <p className="text-[10px] text-slate-400">칩 생성 클리핑</p>
-              <p className="num mt-1 text-sm font-semibold text-slate-800">
-                {selectedChip.stats.device_clipped_cells.toLocaleString()} <span className="text-[10px] font-normal text-slate-400">셀</span>
+            <div className="border-t border-[#cfc4b4] pt-2.5">
+              <p className="text-[10.5px] text-slate-500">칩 생성 클리핑</p>
+              <p className="num mt-1 font-display text-[16px] font-bold text-ink-900">
+                {selectedChip.stats.device_clipped_cells.toLocaleString()} <span className="text-[10.5px] font-normal text-slate-500">셀</span>
               </p>
             </div>
-            <div className="rounded-xl bg-slate-50 px-3 py-2.5">
-              <p className="text-[10px] text-slate-400">읽기 1회 기대 클리핑</p>
-              <p className="num mt-1 text-sm font-semibold text-slate-800">{selectedChip.stats.expected_read_clipped_cells_per_read.toFixed(1)} 셀</p>
+            <div className="border-t border-[#cfc4b4] pt-2.5">
+              <p className="text-[10.5px] text-slate-500">읽기 1회 기대 클리핑</p>
+              <p className="num mt-1 font-display text-[16px] font-bold text-ink-900">{selectedChip.stats.expected_read_clipped_cells_per_read.toFixed(1)} 셀</p>
             </div>
           </div>
 
-          <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50/70 p-3.5">
-            <p className="text-xs font-bold text-slate-800">왜 칩마다 결과가 다른가</p>
+          <div className="mt-4 rounded-[2px] border border-[#d5cbbb] bg-[#f7f3ec] p-4">
+            <p className="text-xs font-semibold text-ink-900">왜 칩마다 결과가 다른가</p>
             <p className="mt-1.5 text-xs leading-6 text-slate-600">{explainDifference(mode, level)}</p>
           </div>
         </Card>
