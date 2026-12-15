@@ -14,7 +14,7 @@ import {
   Badge,
   Card,
   ChartTooltip,
-  InfoNote,
+  Fold,
   ModeLevelSelector,
   PixelImage,
   SectionTitle,
@@ -131,10 +131,10 @@ export function ChipCompareScreen({ chipLab, gaugeImages }: ChipCompareScreenPro
   const difficultyOrder: Difficulty[] = ['easy', 'normal', 'hard'];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8 sm:space-y-10">
       <SectionTitle
         title="같은 사진을 6개 가상 칩에 넣으면 어떻게 될까"
-        description="Python 연구 엔진이 검증 이미지 30장을 6개 가상 칩에 넣고 칩마다 5회 읽은 결과입니다. 편차 종류와 크기를 바꾸고, 이미지와 칩을 선택해 판정이 갈리는 이유를 확인하세요."
+        description="같은 이미지 30장을 6개 가상 칩에 넣고 5회씩 읽은 결과입니다. 편차와 칩을 바꾸며 판정이 갈리는 이유를 봅니다."
         right={
           <div className="flex flex-wrap gap-2">
             <Badge tone="slate">30장 × 6칩 × 5회</Badge>
@@ -237,7 +237,7 @@ export function ChipCompareScreen({ chipLab, gaugeImages }: ChipCompareScreenPro
             <h3 className="font-display text-[18px] font-bold leading-[1.4] tracking-[-0.015em] text-ink-900">검증 이미지 30장 중 하나 선택</h3>
           </div>
           <p className="text-xs text-slate-500">
-            난이도는 기준 모델의 clean 판정 여유로 나눈 검증 데이터 그룹입니다. 최종 평가 데이터는 사용하지 않았습니다.
+                            기준 모델의 clean 판정 여유로 나눈 검증 이미지입니다. 최종 평가 데이터는 쓰지 않았습니다.
           </p>
         </div>
         <div className="mt-4 space-y-3">
@@ -373,7 +373,7 @@ export function ChipCompareScreen({ chipLab, gaugeImages }: ChipCompareScreenPro
             <div>
               <h3 className="font-display text-[18px] font-bold leading-[1.4] tracking-[-0.015em] text-ink-900">칩별 평균 판정 여유</h3>
               <p className="mt-1 text-xs leading-5 text-slate-500">
-                같은 이미지에 대한 5회 읽기의 평균 (1등 확률 − 2등 확률). 0에 가까울수록 1·2등이 붙어 판정이 불안정합니다.
+                5회 평균 판정 여유(1등 − 2등 확률). 0에 가까울수록 불안정합니다.
               </p>
             </div>
             <Badge tone="slate">이미지 #{image.image_id}</Badge>
@@ -477,18 +477,19 @@ export function ChipCompareScreen({ chipLab, gaugeImages }: ChipCompareScreenPro
             </div>
           </div>
 
-          <div className="mt-4 rounded-lg border border-[#e8eaef] bg-[#f7f8fa] p-4">
-            <p className="text-xs font-semibold text-ink-900">왜 칩마다 결과가 다른가</p>
-            <p className="mt-1.5 text-xs leading-6 text-slate-600">{explainDifference(mode, level)}</p>
-          </div>
+          <Fold label="왜 칩마다 결과가 다른가">
+            <p>{explainDifference(mode, level)}</p>
+          </Fold>
         </Card>
       </div>
 
-      <InfoNote tone="slate" title="자료 출처와 범위">
-        이 화면의 수치는 Python 연구 엔진이 검증 이미지 30장에 대해 생성한 <span className="font-mono">chip_lab.json</span>입니다. 여기의 6개 칩 일치율은
-        비교 화면용 별도 칩 세트이며, 화면 4의 Gauge R&amp;R 분석은 10개 칩 × 5회 반복으로 계산한 다른 결과입니다. 모든 값은 가상 멤리스터 모델의
-        시뮬레이션이며 실제 칩 측정이 아닙니다.
-      </InfoNote>
+      <Fold label="자료 출처와 범위">
+        <p>
+          이 화면의 수치는 Python 연구 엔진이 검증 이미지 30장에 대해 생성한 <span className="font-mono">chip_lab.json</span>입니다. 여기의 6개 칩 일치율은
+          비교 화면용 별도 칩 세트이며, 화면 4의 Gauge R&amp;R 분석은 10개 칩 × 5회 반복으로 계산한 다른 결과입니다. 모든 값은 가상 멤리스터 모델의
+          시뮬레이션이며 실제 칩 측정이 아닙니다.
+        </p>
+      </Fold>
     </div>
   );
 }

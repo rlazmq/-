@@ -95,6 +95,32 @@ export function InfoNote({
   );
 }
 
+/* 보조 설명은 기본 화면에서 접어 두고 필요할 때만 펼친다 */
+export function Fold({
+  label = '자세히 보기',
+  openLabel = '접기',
+  children,
+  className,
+}: {
+  label?: string;
+  openLabel?: string;
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <details className={cn('group mt-5 border-t border-[#eceef2] pt-3.5', className)}>
+      <summary className="flex w-fit cursor-pointer list-none items-center gap-1.5 rounded-md text-[12px] font-medium text-slate-500 transition-colors hover:text-ink-900 [&::-webkit-details-marker]:hidden">
+        <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 text-slate-400 transition-transform group-open:rotate-90" aria-hidden>
+          <path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+        <span className="group-open:hidden">{label}</span>
+        <span className="hidden group-open:inline">{openLabel}</span>
+      </summary>
+      <div className="mt-3 text-[13px] leading-[1.75] text-slate-600">{children}</div>
+    </details>
+  );
+}
+
 export function StatCard({
   label,
   value,

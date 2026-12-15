@@ -15,7 +15,7 @@ import {
 import {
   Badge,
   Card,
-  InfoNote,
+  Fold,
   ModeLevelSelector,
   SectionTitle,
   StatCard,
@@ -207,20 +207,18 @@ function BlindCasePanel({
           </div>
         </div>
 
-        <div className="mt-5 border-t border-[#e4e7ec] pt-3.5">
-          <p className="mb-2 text-[11px] font-semibold text-slate-500">자동 분류기 입력 특징</p>
+        <Fold label="자동 분류기 입력 특징">
           <div className="flex flex-wrap gap-2">
             {blindCase.diagnostic_features.feature_names.map((name, i) => (
-              <span key={name} className="rounded-lg border border-[#e4e7ec] bg-transparent px-2 py-0.5 text-[11px] text-slate-600">
+              <span key={name} className="rounded-lg border border-[#e4e7ec] bg-transparent px-2 py-1 text-[11.5px] text-slate-600">
                 {FEATURE_LABELS[name] ?? name} = {blindCase.diagnostic_features.values[i].toFixed(3)}
               </span>
             ))}
           </div>
-        </div>
+        </Fold>
 
-        <details className="mt-3 text-[11px] text-slate-500">
-          <summary className="cursor-pointer font-semibold text-slate-600">난이도별 요약 보기</summary>
-          <div className="mt-2 grid grid-cols-1 gap-1.5 sm:grid-cols-3">
+        <Fold label="난이도별 요약 보기">
+          <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-3">
             {difficultyOrder.map((diff) => (
               <div key={diff} className="border-t border-[#e4e7ec] px-0.5 pt-2">
                 <p className="font-semibold text-slate-700">{DIFFICULTY_LABELS[diff]}</p>
@@ -230,14 +228,14 @@ function BlindCasePanel({
               </div>
             ))}
           </div>
-        </details>
+        </Fold>
       </div>
 
       {/* Guess panel */}
       <div className="border-t border-[#e4e7ec] pt-5 xl:col-span-5 xl:border-l xl:border-t-0 xl:border-l-[#e4e7ec] xl:pl-6 xl:pt-0">
         <h4 className="font-display text-[15px] font-bold leading-[1.45] tracking-[-0.01em] text-ink-900">이 세트의 편차, 무엇이 얼마나 클까요?</h4>
-        <p className="mt-1.5 text-[11px] leading-5 text-slate-500">
-          왼쪽 진단 자료만 보고 편차 종류와 상대 크기를 고르세요. 제출하면 정답과 자동 분류기 예측이 함께 공개됩니다.
+        <p className="mt-1.5 text-xs leading-5 text-slate-500">
+          왼쪽 자료만 보고 편차 종류와 크기를 고르세요. 제출 후 정답이 공개됩니다.
         </p>
 
         <div className="mt-4">
@@ -278,7 +276,7 @@ function BlindCasePanel({
               </button>
             ))}
           </div>
-          <p className="mt-1.5 text-[11px] text-slate-500">low = 1~2% · medium = 5~10% · high = 20% (상대 표준편차)</p>
+          <p className="mt-1.5 text-[11px] text-slate-500">low 1~2% · medium 5~10% · high 20%</p>
         </div>
 
         {!revealed ? (
@@ -330,7 +328,7 @@ function BlindCasePanel({
               </div>
             </div>
             <p className="text-[11px] leading-[1.65] text-slate-500">
-              상대 크기 low는 1% 또는 2%, medium은 5% 또는 10%, high는 20%를 뜻합니다. 정확한 % 수준은 정답란에 표시됩니다.
+              low 1~2% · medium 5~10% · high 20% (상대 표준편차)
             </p>
           </div>
         )}
@@ -439,10 +437,10 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
   const strategy = (key: string) => METHOD_LABELS[key] ?? METHOD_SHORT[key] ?? key;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8 sm:space-y-10">
       <SectionTitle
         title="AI 칩 건강검진 — 판정 불안정성 진단"
-        description="검증 이미지 30장 × 가상 칩 10개 × 반복 5회 = 1,500회 판정 여유를 균형 이원 확률효과 ANOVA로 분해합니다. 변동이 읽기에서 오는지, 칩 간 차이에서 오는지 진단하고 같은 조건의 실험 2 근거로 대응 전략을 제안합니다."
+        description="1,500회 판정 여유로 변동이 읽기와 칩 중 어디서 오는지 진단하고, 같은 조건의 실험 2 근거로 대응을 제안합니다."
         right={
           <div className="flex flex-wrap gap-2">
             <Badge tone="slate">30장 × 10칩 × 5회</Badge>
@@ -460,19 +458,19 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
           value={condition.percent_study_variation_gauge.toFixed(1)}
           unit="%"
           tone={gaugeClass === 'red' ? 'red' : gaugeClass === 'amber' ? 'amber' : 'teal'}
-          hint={`100·σ_gauge/σ_total (AIAG 참고 방식) · Gauge 분산 기여 ${condition.percent_contribution.gauge.toFixed(1)}%`}
+          hint={`Gauge 분산 기여 ${condition.percent_contribution.gauge.toFixed(1)}%`}
         />
         <StatCard
           label="반복성 σ_repeat"
           value={condition.sigma.repeat.toFixed(3)}
           tone="teal"
-          hint="같은 칩에서 반복 읽기 때 생기는 판정 여유의 표준편차"
+          hint="반복 읽기 때 생기는 표준편차"
         />
         <StatCard
           label="칩 관련 σ"
           value={condition.sigma.chip_related.toFixed(3)}
           tone="amber"
-          hint="√(σ²_칩 + σ²_상호작용). 칩이 바뀔 때 생기는 변동"
+          hint="칩 간 + 칩×사진 상호작용"
         />
         <StatCard
           label="판정 능력 지수 SNR"
@@ -480,21 +478,21 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
           tone="blue"
           hint={
             condition.distinct_categories_ndc !== null
-              ? `σ_image / σ_gauge (프로젝트 정의) · ndc ${condition.distinct_categories_ndc.toFixed(1)}`
-              : 'Gauge 분산이 0이라 비율 정의 불가'
+              ? `σ_image / σ_gauge · ndc ${condition.distinct_categories_ndc.toFixed(1)}`
+              : 'Gauge 분산이 0이라 정의 불가'
           }
         />
         <StatCard
           label="반복 뒤집힘"
           value={pct(jm.flip_rate_within_chip, 1)}
           tone={jm.flip_rate_within_chip === 0 ? 'teal' : jm.flip_rate_within_chip >= 0.2 ? 'red' : 'amber'}
-          hint="이미지×칩 300개 셀 중 5회 판정이 모두 같지 않은 비율"
+          hint="5회 판정이 갈린 셀"
         />
         <StatCard
           label="칩 불일치"
           value={pct(jm.chip_disagreement_rate_chip_majority, 1)}
           tone={jm.chip_disagreement_rate_chip_majority === 0 ? 'teal' : jm.chip_disagreement_rate_chip_majority >= 0.2 ? 'red' : 'amber'}
-          hint="30장 중 10개 칩의 다수결 판정이 모두 같지 않은 이미지 비율"
+          hint="다수결이 갈린 이미지"
         />
       </div>
 
@@ -505,7 +503,7 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
             <div>
               <h3 className="font-display text-[18px] font-bold leading-[1.4] tracking-[-0.015em] text-ink-900">판정 여유의 분산을 네 성분으로 나누기</h3>
               <p className="mt-1 text-xs leading-5 text-slate-500">
-                관측값 = 판정 여유(소프트맥스 1등 − 2등). 균형 이원 확률효과 ANOVA, 음의 분산 추정은 0으로 절단합니다.
+                관측값은 판정 여유(1등 − 2등 확률)입니다. 성분별 분산과 전체 기여도를 봅니다.
               </p>
             </div>
             <Badge tone="slate">{condition.condition_id}</Badge>
@@ -533,14 +531,13 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
           </div>
 
           <div className="mt-5 overflow-x-auto rounded-lg border border-[#e4e7ec]">
-            <table className="w-full min-w-[620px] text-left text-xs">
+            <table className="w-full min-w-[480px] text-left text-xs">
               <thead className="bg-slate-50 text-[10.5px] text-slate-600">
                 <tr>
                   <th className="px-3.5 py-2.5 font-semibold">성분</th>
                   <th className="px-3.5 py-2.5 text-right font-semibold">분산 σ²</th>
                   <th className="whitespace-nowrap px-3.5 py-2.5 text-right font-semibold">표준편차 σ</th>
                   <th className="px-3.5 py-2.5 text-right font-semibold">전체 기여</th>
-                  <th className="px-3.5 py-2.5 font-semibold">의미</th>
                 </tr>
               </thead>
               <tbody>
@@ -558,7 +555,6 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
                     </td>
                     <td className="num px-3.5 py-2.5 text-right text-slate-600">{row.sigma.toFixed(4)}</td>
                     <td className="num px-3.5 py-2.5 text-right font-semibold text-ink-900">{row.share.toFixed(1)}%</td>
-                    <td className="px-3.5 py-2.5 text-[11px] leading-4 text-slate-500">{row.desc}</td>
                   </tr>
                 ))}
                 <tr className="border-t border-slate-200 bg-slate-50/70">
@@ -570,9 +566,6 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
                   <td className="num px-3.5 py-2.5 text-right font-semibold text-ink-900">
                     {condition.percent_contribution.gauge.toFixed(1)}%
                   </td>
-                  <td className="px-3.5 py-2.5 text-[11px] text-slate-500">
-                    분산 기여 · %GRR = {condition.percent_study_variation_gauge.toFixed(1)}% (100·σ_gauge / σ_total)
-                  </td>
                 </tr>
                 <tr className="border-t border-slate-100">
                   <td className="px-3.5 py-2.5 font-semibold text-slate-700">전체 (사진 + Gauge)</td>
@@ -581,7 +574,6 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
                   </td>
                   <td className="num px-3.5 py-2.5 text-right text-slate-600">{condition.sigma.total.toFixed(4)}</td>
                   <td className="num px-3.5 py-2.5 text-right text-slate-600">100.0%</td>
-                  <td className="px-3.5 py-2.5 text-[11px] text-slate-500">판정 여유 전체 평균 {condition.grand_mean_margin.toFixed(4)}</td>
                 </tr>
               </tbody>
             </table>
@@ -589,18 +581,29 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
 
           <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
             <span>
-              풀링 첫 읽기 정확도 <b className="num text-slate-700">{pct(jm.pooled_first_read_accuracy, 1)}</b> · 칩 다수결 정확도{' '}
-              <b className="num text-slate-700">{pct(jm.pooled_chip_majority_accuracy, 1)}</b>
+              첫 읽기 정확도 <b className="num text-slate-700">{pct(jm.pooled_first_read_accuracy, 1)}</b> · 칩 다수결{' '}
+              <b className="num text-slate-700">{pct(jm.pooled_chip_majority_accuracy, 1)}</b> · 전체 평균 여유{' '}
+              <b className="num text-slate-700">{condition.grand_mean_margin.toFixed(4)}</b>
             </span>
-            {condition.negative_raw_estimates.length > 0 ? (
+            {condition.negative_raw_estimates.length > 0 && (
               <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#ecd6b4] bg-[#fdf6ea] px-2.5 py-1 font-medium text-[#7f4d12]">
                 <AlertTriangle className="h-3.5 w-3.5" aria-hidden />
                 음의 추정을 0으로 절단: {condition.negative_raw_estimates.join(', ')}
               </span>
-            ) : (
-              <span className="text-[10.5px] text-slate-500">{exp3.selection && 'Gauge R&R · balanced two-way random-effects ANOVA'}</span>
             )}
           </div>
+          <Fold label="성분 의미와 계산식">
+            <ul className="space-y-1">
+              {varianceRows.map((row) => (
+                <li key={row.key}>
+                  <b className="text-slate-700">{row.label}</b> — {row.desc}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-2">
+              관측값 = 판정 여유(소프트맥스 1등 − 2등). 균형 이원 확률효과 ANOVA를 쓰고, 음의 분산 추정은 0으로 절단합니다. %GRR = 100·σ_gauge/σ_total, Gauge 분산 기여 = 100·σ²_gauge/σ²_total입니다.
+            </p>
+          </Fold>
         </Card>
 
         <Card className="xl:col-span-5">
@@ -608,7 +611,7 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
             <div>
               <h3 className="font-display text-[18px] font-bold leading-[1.4] tracking-[-0.015em] text-ink-900">Gauge 변동은 어디서 오는가</h3>
               <p className="mt-1 text-xs leading-5 text-slate-500">
-                Gauge 안에서 각 성분이 차지하는 비중입니다. 칩 관련 = 칩 간 + 칩×사진 상호작용.
+                Gauge 변동 안에서 각 성분이 차지하는 비중입니다.
               </p>
             </div>
             <Badge tone={diagnosisTone(rec.diagnosis)}>{rec.diagnosis_ko}</Badge>
@@ -653,34 +656,27 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
           <div className="mt-5 rounded-lg border border-[#e8eaef] bg-[#f7f8fa] p-4">
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-bold text-slate-800">자동 진단</span>
-              <span className="text-[10.5px] text-slate-500">{rec.diagnosis}</span>
+              <span className="font-mono text-[10.5px] text-slate-500">{rec.diagnosis}</span>
             </div>
             <p className="mt-1.5 text-sm font-semibold leading-6 text-ink-900">{rec.diagnosis_summary_ko}</p>
-            <p className="mt-1.5 text-xs leading-5 text-slate-600">{rec.rationale_ko}</p>
-            <div className="mt-3 grid grid-cols-3 gap-2 text-center">
-              <div className="border-t border-[#e4e7ec] px-1 pt-2 text-center">
-                <p className="text-[10.5px] text-slate-500">무시 기준</p>
-                <p className="num mt-0.5 text-xs font-semibold text-slate-700">&lt; {rec.thresholds_used.gauge_pct_significance}%</p>
-              </div>
-              <div className="border-t border-[#e4e7ec] px-1 pt-2 text-center">
-                <p className="text-[10.5px] text-slate-500">우세 기준</p>
-                <p className="num mt-0.5 text-xs font-semibold text-slate-700">≥ {pct(rec.thresholds_used.dominant_share, 0)}</p>
-              </div>
-              <div className="border-t border-[#e4e7ec] px-1 pt-2 text-center">
-                <p className="text-[10.5px] text-slate-500">혼합 기준</p>
-                <p className="num mt-0.5 text-xs font-semibold text-slate-700">둘 다 ≥ {pct(rec.thresholds_used.mixed_share, 0)}</p>
-              </div>
-            </div>
-            <p className="mt-2.5 text-[11px] leading-[1.65] text-slate-500">
-              분류 규칙: Gauge 분산이 전체의 10% 미만이고 반복 뒤집힘·칩 불일치가 모두 0이면 안정. 반복 비중 ≥ 60%이면 읽기 우세, 칩 관련 ≥ 60%이면 칩 간 우세,
-              둘 다 ≥ 25%이면서 어느 쪽도 60% 미만이면 혼합.
+            <p className="mt-1.5 text-[11.5px] leading-5 text-slate-500">
+              무시 &lt; {rec.thresholds_used.gauge_pct_significance}% · 우세 ≥ {pct(rec.thresholds_used.dominant_share, 0)} · 혼합 둘 다 ≥ {pct(rec.thresholds_used.mixed_share, 0)}
             </p>
-          </div>
-
-          <div className="mt-3 space-y-1 text-[11px] text-slate-500">
-            <p>· Gauge R&R(총분산) = {condition.percent_study_variation_gauge.toFixed(1)}% (100·σ_gauge/σ_total) · Gauge 분산 기여 = {condition.percent_contribution.gauge.toFixed(1)}%</p>
-            <p>· ndc = {condition.distinct_categories_ndc !== null ? condition.distinct_categories_ndc.toFixed(1) : '정의 불가'} · SNR = {condition.capability_index_snr !== null ? condition.capability_index_snr.toFixed(2) : '정의 불가'}</p>
-            <p>· 워크숍/인증 기준이 아닌 프로젝트 내부 발견적 기준입니다.</p>
+            <Fold label="진단 근거와 기준" className="mt-3">
+              <div className="space-y-2">
+                <p>{rec.rationale_ko}</p>
+                <p>
+                  분류 규칙: Gauge 분산이 전체의 10% 미만이고 반복 뒤집힘·칩 불일치가 모두 0이면 안정. 반복 비중 ≥ 60%이면 읽기 우세, 칩 관련 ≥ 60%이면 칩 간 우세,
+                  둘 다 ≥ 25%이면서 어느 쪽도 60% 미만이면 혼합.
+                </p>
+                <p>
+                  Gauge R&amp;R(총분산) = {condition.percent_study_variation_gauge.toFixed(1)}% (100·σ_gauge/σ_total) · Gauge 분산 기여 ={' '}
+                  {condition.percent_contribution.gauge.toFixed(1)}% · ndc = {condition.distinct_categories_ndc !== null ? condition.distinct_categories_ndc.toFixed(1) : '정의 불가'} · SNR ={' '}
+                  {condition.capability_index_snr !== null ? condition.capability_index_snr.toFixed(2) : '정의 불가'}
+                </p>
+                <p>워크숍·인증 기준이 아닌 프로젝트 내부 발견적 기준입니다.</p>
+              </div>
+            </Fold>
           </div>
         </Card>
       </div>
@@ -691,7 +687,7 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
           <div>
             <h3 className="font-display text-[18px] font-bold leading-[1.4] tracking-[-0.015em] text-ink-900">판정 일치도 — Cohen&apos;s κ · Fleiss&apos; κ</h3>
             <p className="mt-1 text-xs leading-5 text-slate-500">
-              우연히 일치할 수 있는 부분을 보정한 일치도입니다. 1에 가까울수록 일치, 0은 우연 수준, 음수는 우연보다 나쁜 일치입니다.
+              우연 일치를 보정한 일치도입니다. 1에 가까울수록 일치합니다.
             </p>
           </div>
           <div className="flex flex-wrap gap-2 text-[11px]">
@@ -745,19 +741,16 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
           />
         </div>
 
-        <div className="mt-4 rounded-lg border border-[#e8eaef] bg-[#f7f8fa] p-4">
-          <p className="mb-1.5 flex items-center gap-1.5 text-xs font-bold text-slate-700">
-            <AlertTriangle className="h-3.5 w-3.5 text-slate-500" aria-hidden /> κ 해석 시 주의
-          </p>
-          <ul className="grid grid-cols-1 gap-x-6 gap-y-1.5 text-[11px] leading-5 text-slate-500 lg:grid-cols-2">
+        <Fold label={`κ 해석 시 주의 (${exp3.kappa_limitations.length})`}>
+          <ul className="grid grid-cols-1 gap-x-6 gap-y-1.5 text-[12px] leading-[1.7] lg:grid-cols-2">
             {exp3.kappa_limitations.map((item) => (
               <li key={item} className="flex gap-2">
-                <span className="mt-2 h-1 w-1 shrink-0 rounded-[1px] bg-slate-400" />
+                <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400" />
                 <span>{item}</span>
               </li>
             ))}
           </ul>
-        </div>
+        </Fold>
       </Card>
 
       {/* Recommendation */}
@@ -766,7 +759,7 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
           <div>
             <h3 className="font-display text-[18px] font-bold leading-[1.4] tracking-[-0.015em] text-ink-900">진단에 따른 대응 권고</h3>
             <p className="mt-1 text-xs leading-5 text-slate-500">
-              성분 비율 기반 진단과 같은 조건의 실험 2 실제 비교를 함께 제시합니다. 근거가 약하면 1차 권고를 무조건 채택하지 않습니다.
+              진단과 같은 조건의 실험 2 비교를 함께 제시합니다.
             </p>
           </div>
           <Badge tone={diagnosisTone(rec.diagnosis)}>{MODE_LABELS[condition.mode]} {smallLevel(condition.level_pct)} · {rec.diagnosis_ko}</Badge>
@@ -781,8 +774,6 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
               </div>
               <Badge tone={diagnosisTone(rec.diagnosis)}>{rec.diagnosis_ko}</Badge>
             </div>
-            <p className="mt-2.5 text-xs leading-6 text-slate-600">{rec.rationale_ko}</p>
-
             <div className="mt-4 rounded-lg border border-[#e8eaef] bg-[#f7f8fa] p-4">
               <p className="text-[11px] font-semibold text-slate-500">1차 권고 전략</p>
               <p className="mt-1.5 text-xl font-bold text-ink-900">{strategy(rec.recommended_primary)}</p>
@@ -799,7 +790,7 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
                   </div>
                 </div>
               ) : (
-                <p className="mt-3 text-xs leading-5 text-slate-500">추가 해결책이 필요하지 않다고 진단되었습니다. 다른 전략을 억지로 권하지 않습니다.</p>
+                <p className="mt-3 text-xs leading-5 text-slate-500">추가로 권할 전략이 없습니다.</p>
               )}
             </div>
 
@@ -878,7 +869,7 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
                   </table>
                 </div>
                 <p className="mt-2.5 text-[11px] leading-5 text-slate-500">
-                  기준은 {rec.evidence[0] ? strategy(rec.evidence[0].baseline) : '고정 1회'}입니다. 뒤집힘 감소는 양수(+)일 때 줄었다는 뜻입니다. {rec.evidence_note_ko}
+                  기준은 {rec.evidence[0] ? strategy(rec.evidence[0].baseline) : '고정 1회'}입니다. 뒤집힘 감소는 양수(+)일 때 줄었다는 뜻입니다.
                 </p>
               </>
             ) : (
@@ -888,10 +879,14 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
               </div>
             )}
 
-            <div className="mt-4 rounded-lg border border-[#e8eaef] p-3.5 text-[11px] leading-5 text-slate-500">
-              <p><span className="font-semibold text-slate-700">채택 규칙:</span> {rec.adoption_rule_ko}</p>
-              <p className="mt-1"><span className="font-semibold text-slate-700">면책:</span> {rec.disclaimer_ko}</p>
-            </div>
+            <Fold label="진단 근거 · 채택 규칙 · 주의사항">
+              <div className="space-y-2">
+                <p><b className="text-slate-700">진단 근거.</b> {rec.rationale_ko}</p>
+                {rec.evidence_note_ko && <p><b className="text-slate-700">실험 2 비교.</b> {rec.evidence_note_ko}</p>}
+                <p><b className="text-slate-700">채택 규칙.</b> {rec.adoption_rule_ko}</p>
+                <p><b className="text-slate-700">면책.</b> {rec.disclaimer_ko}</p>
+              </div>
+            </Fold>
           </div>
         </div>
       </Card>
@@ -902,7 +897,7 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
           <div>
             <h3 className="font-display text-[18px] font-bold leading-[1.4] tracking-[-0.015em] text-ink-900">난이도별 판정 안정성</h3>
             <p className="mt-1 text-xs leading-5 text-slate-500">
-              기준 모델의 clean 판정 여유 순으로 나눈 검증 이미지 30장(난이도별 10장)입니다. 어려운 이미지에서 어떤 지표가 무너지는지 봅니다.
+              기준 모델의 clean 판정 여유 순으로 나눈 30장입니다. 어려운 이미지에서 지표가 어떻게 무너지는지 봅니다.
             </p>
           </div>
           <Badge tone="slate">난이도별 10장</Badge>
@@ -942,20 +937,18 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
             </tbody>
           </table>
         </div>
-        <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[11px] text-slate-500">
-          <span>· 반복 뒤집힘: 이미지×칩 셀에서 5회 판정이 모두 같지 않은 비율</span>
-          <span>· 칩 불일치: 이미지에서 10개 칩 다수결이 모두 같지 않은 비율</span>
-          <span>· 다수결 동점은 가장 작은 숫자로 처리</span>
-        </div>
+        <p className="mt-3 text-[11px] leading-5 text-slate-500">
+          반복 뒤집힘 = 5회 판정이 갈린 이미지×칩 셀 비율 · 칩 불일치 = 10개 칩 다수결이 갈린 이미지 비율 · 동점은 작은 숫자로 처리
+        </p>
       </Card>
 
       {/* Blind practice */}
       <Card>
         <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <h3 className="font-display text-[18px] font-bold leading-[1.4] tracking-[-0.015em] text-ink-900">블라인드 진단 연습 — 진단 자료만 보고 맞혀 보기</h3>
+            <h3 className="font-display text-[18px] font-bold leading-[1.4] tracking-[-0.015em] text-ink-900">블라인드 진단 연습</h3>
             <p className="mt-1 max-w-3xl text-xs leading-5 text-slate-500">
-              숨겨진 조건 5세트의 진단 지표만 보고 편차 종류와 상대 크기를 추정합니다. 실제 답과 자동 분류기 예측은 제출 후에 공개됩니다.
+              진단 지표만 보고 편차 종류와 상대 크기를 고르세요. 제출 후 정답과 자동 분류기 예측이 공개됩니다.
             </p>
           </div>
           <div className="flex shrink-0 flex-wrap gap-2">
@@ -965,10 +958,9 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
           </div>
         </div>
 
-        <InfoNote tone="amber" title="사람 블라인드 테스트는 아직 수행되지 않았습니다" className="mt-4">
-          자동 분류 정확도 {pct(blind.accuracy_mode, 0)}({blind.n_cases}세트)는 진단 파이프라인의 최소 점검 결과입니다. 참조 격자와 같은 30장 이미지·같은 기준 모델을
-          사용하므로 독립적인 외부 검증이 아닙니다. {blind.human_blind_test.note}
-        </InfoNote>
+        <p className="mt-4 text-[11.5px] leading-5 text-slate-500">
+          자동 분류 정확도 {pct(blind.accuracy_mode, 0)}({blind.n_cases}세트)는 파이프라인 점검용이며, 사람 블라인드 테스트는 아직 수행되지 않았습니다.
+        </p>
 
         <div className="mt-4 flex flex-wrap items-center gap-2">
           {blind.cases.map((c, idx) => {
@@ -1021,24 +1013,29 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
           onSubmit={submitBlindGuess}
         />
 
-        <div className="mt-4 rounded-lg border border-[#e8eaef] bg-[#f7f8fa] p-4">
-          <p className="mb-1.5 text-xs font-bold text-slate-700">블라인드 검증의 한계</p>
-          <ul className="space-y-1 text-[11px] leading-5 text-slate-500">
+        <Fold label="블라인드 검증의 한계">
+          <p>
+            자동 분류 정확도 {pct(blind.accuracy_mode, 0)}({blind.n_cases}세트)는 진단 파이프라인의 최소 점검 결과입니다. 참조 격자와 같은 30장 이미지·같은 기준 모델을
+            사용하므로 독립적인 외부 검증이 아닙니다. {blind.human_blind_test.note}
+          </p>
+          <ul className="mt-2 space-y-1.5">
             {blind.limitations.map((item) => (
               <li key={item} className="flex gap-2">
-                <span className="mt-2 h-1 w-1 shrink-0 rounded-[1px] bg-slate-400" />
+                <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400" />
                 <span>{item}</span>
               </li>
             ))}
           </ul>
-        </div>
+        </Fold>
       </Card>
 
-      <InfoNote tone="slate" title="이 화면 수치의 출처">
-        모든 수치는 Python 연구 엔진이 생성한 <span className="font-mono">experiments.json</span>의 실험 3(exp3)과 블라인드 분석(blind)입니다. 판정 여유는
-        각 읽기의 소프트맥스 1등 확률 − 2등 확률이며, Gauge R&amp;R과 κ는 이 값에서 계산합니다. 가상 멤리스터 모델의 시뮬레이션이며 실제 칩 측정이나
-        인증된 측정 시스템 분석이 아닙니다.
-      </InfoNote>
+      <Fold label="이 화면 수치의 출처와 범위" className="!mt-8 sm:!mt-10">
+        <p>
+          모든 수치는 Python 연구 엔진이 생성한 <span className="font-mono">experiments.json</span>의 실험 3(exp3)과 블라인드 분석(blind)입니다. 판정 여유는
+          각 읽기의 소프트맥스 1등 확률 − 2등 확률이며, Gauge R&amp;R과 κ는 이 값에서 계산합니다. 가상 멤리스터 모델의 시뮬레이션이며 실제 칩 측정이나
+          인증된 측정 시스템 분석이 아닙니다.
+        </p>
+      </Fold>
     </div>
   );
 }

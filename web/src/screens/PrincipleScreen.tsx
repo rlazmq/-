@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { ArrowRight, Grid3X3, RotateCcw, Zap } from 'lucide-react';
-import { Badge, Card, InfoNote, KeyValue, SectionTitle } from '../components/ui';
+import { Badge, Card, Fold, KeyValue, SectionTitle } from '../components/ui';
 import { cn } from '../lib/format';
 import type { ModelsFile } from '../lib/types';
 
@@ -59,10 +59,10 @@ export function PrincipleScreen({ modelsFile }: { modelsFile: ModelsFile }) {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8 sm:space-y-10">
       <SectionTitle
         title="멤리스터는 어떻게 곱셈과 덧셈을 하는가"
-        description="전도도 G에 전압 V를 걸면 옴의 법칙 I = V × G로 전류가 흐릅니다. 여러 소자의 전류를 한 도선에서 합치면 곱셈과 덧셈이 동시에 이루어집니다. 이 화면의 모든 전도도는 설정된 1.4–3.5 mS, 64단계 격자의 예시값입니다."
+        description="전도도에 전압을 곱해 전류를 모으면 곱셈과 덧셈이 동시에 됩니다. 전도도는 모두 1.4–3.5 mS, 64단계 격자의 예시값입니다."
         right={<Badge tone="teal">잠정 설정 · 1.4–3.5 mS · 64단계</Badge>}
       />
 
@@ -208,7 +208,7 @@ export function PrincipleScreen({ modelsFile }: { modelsFile: ModelsFile }) {
               </div>
             </div>
             <p className="mt-2.5 text-[11.5px] leading-[1.7] text-slate-500">
-              두 예시 전도도 3.00 mS(레벨 48)와 1.40 mS(레벨 0)는 모두 64단계 격자에 정확히 들어 있습니다.
+              3.00 mS(레벨 48)와 1.40 mS(레벨 0)는 모두 64단계 격자 값입니다.
             </p>
           </div>
         </Card>
@@ -217,8 +217,7 @@ export function PrincipleScreen({ modelsFile }: { modelsFile: ModelsFile }) {
         <Card className="xl:col-span-7">
           <h3 className="font-display text-[18px] font-bold leading-[1.4] tracking-[-0.015em] text-ink-900">차동 멤리스터 쌍: 음수 가중치를 표현하는 방법</h3>
           <p className="mt-2 text-sm leading-6 text-slate-600">
-            멤리스터의 전도도는 양수(1.4–3.5 mS)만 가능합니다. 그래서 가중치 하나를 멤리스터 두 개의 차이로 표현합니다.
-            <span className="ml-1 font-semibold text-ink-900">G_eff = G₊ − G₋</span>. 한쪽에 더 큰 전도도를 프로그래밍하면 음수 가중치가 됩니다.
+            전도도는 양수만 가능하므로, 가중치를 두 소자의 차이 <span className="font-semibold text-ink-900">G_eff = G₊ − G₋</span>로 표현합니다.
           </p>
 
           <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-[1.05fr_1fr]">
@@ -261,22 +260,23 @@ export function PrincipleScreen({ modelsFile }: { modelsFile: ModelsFile }) {
               <div className="border-t border-[#e4e7ec] pt-3">
                 <p className="text-[12.5px] font-semibold text-ink-900">왜 차이를 쓰나</p>
                 <p className="mt-1.5 text-xs leading-5 text-slate-600">
-                  두 전도도의 차이에서 공통 기준값을 빼면 양수·음수 가중치를 모두 표현할 수 있습니다. 단, 두 소자에 서로 다른
-                  편차가 생기면 차이에 오차가 더해집니다. 이것이 이 연구에서 분석하는 판정 흔들림의 출발점입니다.
+                  기준값을 빼면 양수·음수 가중치를 모두 표현할 수 있습니다. 두 소자에 편차가 생기면 차이에 오차가 더해집니다.
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <InfoNote tone="blue" title="행렬 곱셈과의 연결">
-              입력 xᵢ를 전압 Vᵢ = xᵢ · V_read로 바꾸면 한 열의 전류는 <span className="font-mono">I_j = Σᵢ Vᵢ(G₊,ij − G₋,ij)</span>입니다.
-              전류를 읽어 정해진 이득으로 나누면 <span className="font-mono">Σᵢ wᵢⱼxᵢ</span>라는 가중합이 됩니다.
-            </InfoNote>
-            <InfoNote tone="amber" title="이 시뮬레이터의 가정">
-              편향(bias)은 교차 어레이 읽기 뒤 디지털로 더합니다. 읽기 전압은 원리 화면의 예시 값이며, 실제 추론은 정규화된 전도도 차이로 계산하므로 특정 전압에 종속되지 않습니다.
-            </InfoNote>
-          </div>
+          <Fold label="행렬 곱셈 연결과 시뮬레이터 가정">
+            <div className="space-y-2">
+              <p>
+                <b className="text-slate-700">행렬 곱셈과의 연결.</b> 입력 xᵢ를 전압 Vᵢ = xᵢ · V_read로 바꾸면 한 열의 전류는 <span className="font-mono">I_j = Σᵢ Vᵢ(G₊,ij − G₋,ij)</span>입니다. 전류를
+                읽어 정해진 이득으로 나누면 <span className="font-mono">Σᵢ wᵢⱼxᵢ</span>라는 가중합이 됩니다.
+              </p>
+              <p>
+                <b className="text-slate-700">이 시뮬레이터의 가정.</b> 편향(bias)은 교차 어레이 읽기 뒤 디지털로 더합니다. 읽기 전압은 이 화면의 예시 값이며, 실제 추론은 정규화된 전도도 차이로 계산하므로 특정 전압에 종속되지 않습니다.
+              </p>
+            </div>
+          </Fold>
         </Card>
       </div>
 
@@ -287,8 +287,7 @@ export function PrincipleScreen({ modelsFile }: { modelsFile: ModelsFile }) {
             <div>
               <h3 className="font-display text-[18px] font-bold leading-[1.4] tracking-[-0.015em] text-ink-900">교차 어레이에서 3개 전압 × 2개 출력 열 계산하기</h3>
               <p className="mt-1.5 max-w-3xl text-sm leading-6 text-slate-500">
-                전압 슬라이더를 움직이면 각 셀의 전류, 열의 합, 차동 출력 전류가 단계별로 다시 계산됩니다. 각 셀의 전도도 쌍은
-                모두 1.4–3.5 mS, 64단계 격자 위의 예시값입니다.
+                전압을 바꾸면 각 셀 전류, 열 합, 차동 출력이 다시 계산됩니다. 전도도는 모두 예시값입니다.
               </p>
             </div>
             <div className="flex items-center gap-2 rounded-lg border border-[#e8eaef] px-3 py-1.5">
@@ -425,23 +424,27 @@ export function PrincipleScreen({ modelsFile }: { modelsFile: ModelsFile }) {
               </div>
             </div>
 
-            {/* Steps */}
-            <div className="mt-5 grid grid-cols-1 gap-x-5 gap-y-5 sm:grid-cols-2 xl:grid-cols-4">
-              {[
-                { n: '1', title: '전압 입력', text: '입력 뉴런 값을 전압 Vᵢ로 바꿉니다. 예: xᵢ × 0.1 V.' },
-                { n: '2', title: '셀 전류 계산', text: '옴의 법칙으로 각 소자의 전류 I₊, I₋를 구합니다.' },
-                { n: '3', title: '열에서 합산', text: '같은 열의 전류를 모두 더해 I₊ 합과 I₋ 합을 만듭니다.' },
-                { n: '4', title: '차동 읽기', text: 'I_out = I₊ − I₋. 이 값이 가중합 Σ wᵢⱼxᵢ에 비례합니다.' },
-              ].map((s) => (
-                <div key={s.n} className="border-t border-[#e4e7ec] pt-3">
-                  <div className="flex items-baseline gap-2">
-                    <span className="num font-display text-[15px] font-bold text-[#1b44bd]">{s.n}</span>
-                    <p className="text-[12.5px] font-semibold text-ink-900">{s.title}</p>
-                  </div>
-                  <p className="mt-1 text-[12px] leading-[1.7] text-slate-500">{s.text}</p>
-                </div>
-              ))}
-            </div>
+                        {/* Steps */}
+            <Fold label="계산 순서 보기" className="mt-5">
+              <div className="grid grid-cols-1 gap-x-5 gap-y-5 sm:grid-cols-2 xl:grid-cols-4">
+                {
+                  [
+                    { n: '1', title: '전압 입력', text: '입력 뉴런 값을 전압 Vᵢ로 바꿉니다. 예: xᵢ × 0.1 V.' },
+                    { n: '2', title: '셀 전류 계산', text: '옴의 법칙으로 각 소자의 전류 I₊, I₋를 구합니다.' },
+                    { n: '3', title: '열에서 합산', text: '같은 열의 전류를 모두 더해 I₊ 합과 I₋ 합을 만듭니다.' },
+                    { n: '4', title: '차동 읽기', text: 'I_out = I₊ − I₋. 이 값이 가중합 Σ wᵢⱼxᵢ에 비례합니다.' },
+                  ].map((s) => (
+                    <div key={s.n}>
+                      <div className="flex items-baseline gap-2">
+                        <span className="num font-display text-[13px] font-bold text-[#1b44bd]">{s.n}</span>
+                        <p className="text-[12.5px] font-semibold text-ink-900">{s.title}</p>
+                      </div>
+                      <p className="mt-1 text-[12px] leading-[1.7] text-slate-500">{s.text}</p>
+                    </div>
+                  ))
+                }
+              </div>
+            </Fold>
           </div>
         </div>
 
@@ -470,13 +473,13 @@ export function PrincipleScreen({ modelsFile }: { modelsFile: ModelsFile }) {
         </div>
       </Card>
 
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <Card>
           <h4 className="font-display text-[16px] font-bold leading-[1.45] text-ink-900">이 화면에서 확인할 것</h4>
           <ul className="mt-2 space-y-2 text-[13px] leading-6 text-slate-600">
-            <li>• 같은 전압에서 전도도가 2배가 되면 전류도 2배가 됩니다. (곱셈)</li>
-            <li>• 한 열에 들어오는 전류는 모두 더해집니다. (덧셈)</li>
-            <li>• G₊보다 G₋가 크면 차동 출력 전류가 음수가 됩니다. (음수 가중치)</li>
+            <li>• 전도도가 2배가 되면 전류도 2배가 됩니다. (곱셈)</li>
+            <li>• 한 열의 전류는 모두 더해집니다. (덧셈)</li>
+            <li>• G₊보다 G₋가 크면 차동 출력이 음수가 됩니다. (음수 가중치)</li>
           </ul>
         </Card>
         <Card>
@@ -487,13 +490,6 @@ export function PrincipleScreen({ modelsFile }: { modelsFile: ModelsFile }) {
             <KeyValue label="전류">mA = V × mS</KeyValue>
           </div>
           <p className="mt-2 text-[12px] leading-5 text-slate-500">예: 0.1 V × 3.0 mS = 0.30 mA</p>
-        </Card>
-        <Card>
-          <h4 className="font-display text-[16px] font-bold leading-[1.45] text-ink-900">화면 1 → 화면 2</h4>
-          <p className="mt-2 text-[13px] leading-6 text-slate-600">
-            실제 신경망은 784개 입력 → 128개 은닉 뉴런 → 10개 출력 뉴런의 세 층으로 계산합니다. 다음 화면에서 직접 손글씨를 그려
-            이 멤리스터 칩이 숫자를 어떻게 판정하는지 확인할 수 있습니다.
-          </p>
         </Card>
       </div>
     </div>

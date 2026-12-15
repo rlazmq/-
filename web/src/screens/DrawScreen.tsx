@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { Cpu, Eraser, Pencil, RefreshCw, Shuffle, Sparkles } from 'lucide-react';
-import { Badge, Card, InfoNote, PixelImage, SectionTitle } from '../components/ui';
+import { Badge, Card, Fold, PixelImage, SectionTitle } from '../components/ui';
 import { cn, DIFFICULTY_LABELS, MODE_LABELS, normalizeLevels, pct } from '../lib/format';
 import {
   buildReadSession,
@@ -236,10 +236,10 @@ export function DrawScreen({ modelsFile, models, gaugeImages, manifest }: DrawSc
   const readIdx = Math.max(0, levels.indexOf(readPct));
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8 sm:space-y-10">
       <SectionTitle
         title="직접 그려서 AI 칩의 판정을 관찰하기"
-        description="손글씨 숫자를 그리면 28×28 MNIST 형식으로 자동 정렬된 뒤, 브라우저에서 멤리스터 칩 추론이 실행됩니다. 읽기 편차를 바꾸거나 다시 읽기를 누르면 같은 그림에서도 판정이 어떻게 달라지는지 볼 수 있습니다."
+        description="숫자를 그리면 28×28로 정리되어 브라우저에서 바로 판정됩니다. 편차나 다시 읽기를 바꿔 같은 그림의 판정 흔들림을 봅니다."
         right={
           <div className="flex flex-wrap gap-2">
             <Badge tone="teal">Python과 동일 계산 · 허용 오차 검증</Badge>
@@ -311,8 +311,7 @@ export function DrawScreen({ modelsFile, models, gaugeImages, manifest }: DrawSc
             <div className="min-w-0">
               <p className="text-xs font-bold text-slate-800">전처리된 28×28 입력</p>
               <p className="mt-1 text-[11px] leading-5 text-slate-500">
-                캔버스의 숫자를 잘라 가장 긴 변을 20px로 맞추고, 무게중심을 중앙에 놓아 MNIST 형식으로 만듭니다.
-                이 784개 픽셀 값이 그대로 입력 전압이 됩니다.
+                가장 긴 변을 20px로 맞추고 무게중심을 중앙에 둡니다. 784개 픽셀이 입력 전압이 됩니다.
               </p>
             </div>
           </div>
@@ -332,15 +331,16 @@ export function DrawScreen({ modelsFile, models, gaugeImages, manifest }: DrawSc
             {!result || !pixels ? (
               <div className="flex min-h-[360px] flex-col items-center justify-center px-2 py-10 text-center">
                 <h3 className="font-display text-[24px] font-bold leading-[1.35] text-ink-900">아직 판정할 그림이 없습니다</h3>
-                <p className="mt-2 max-w-md text-[13px] leading-[1.8] text-slate-600">
-                  왼쪽 캔버스에 숫자를 그리거나 검증 샘플을 불러오면, 이곳에 10개 숫자의 점수·1등과 2등의 차이·판정 이력이 나타납니다.
+                                <p className="mt-2 max-w-md text-[13px] leading-[1.8] text-slate-600">
+                  왼쪽 캔버스에 숫자를 그리거나 검증 샘플을 불러오세요.
                 </p>
                 <div className="mt-7 grid w-full max-w-lg grid-cols-1 gap-x-5 gap-y-4 text-left sm:grid-cols-3">
-                  {[
-                    ['01', '그리기', '숫자를 그리면 자동 전처리'],
-                    ['02', '읽기', '새 읽기 잡음으로 추론'],
-                    ['03', '비교', '다시 읽기로 흔들림 확인'],
-                  ].map(([n, t, d]) => (
+                  {
+                    [
+                      ['01', '그리기', '자동 전처리'],
+                      ['02', '읽기', '새 잡음으로 추론'],
+                      ['03', '비교', '다시 읽어 흔들림 확인'],
+                    ].map(([n, t, d]) => (
                     <div key={n} className="border-t border-[#d9dde4] pt-2.5">
                       <span className="num font-display text-[15px] font-bold text-[#1b44bd]">{n}</span>
                       <p className="mt-1 text-[12.5px] font-semibold text-ink-900">{t}</p>
@@ -475,8 +475,8 @@ export function DrawScreen({ modelsFile, models, gaugeImages, manifest }: DrawSc
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h3 className="font-display text-[18px] font-bold leading-[1.4] tracking-[-0.015em] text-ink-900">칩과 편차 조건 바꾸기</h3>
-            <p className="mt-1 text-sm leading-6 text-slate-500">
-              편차 크기는 전도도에 곱하는 상대 표준편차 ε의 표준편차(%)입니다. 전도도 범위 1.4–3.5 mS에 대한 %가 아닙니다.
+            <p className="mt-1 text-[13px] leading-6 text-slate-500">
+              편차는 전도도에 곱하는 상대 표준편차(%)입니다.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -537,7 +537,7 @@ export function DrawScreen({ modelsFile, models, gaugeImages, manifest }: DrawSc
                 </span>
               ))}
             </div>
-            <p className="mt-3 text-[11px] leading-5 text-slate-500">소자 간 편차는 그대로 두고 읽기 잡음만 바꿉니다. 같은 칩에서 반복 읽기의 흔들림을 봅니다.</p>
+            <p className="mt-3 text-[11px] leading-5 text-slate-500">같은 칩에서 반복 읽기의 흔들림을 봅니다.</p>
           </div>
 
           {/* Device noise */}
@@ -566,7 +566,7 @@ export function DrawScreen({ modelsFile, models, gaugeImages, manifest }: DrawSc
                 </span>
               ))}
             </div>
-            <p className="mt-3 text-[11px] leading-5 text-slate-500">편차 수준을 바꾸면 같은 칩 시드에서 고정 오프셋의 크기만 바뀝니다. "새 칩 생성"은 다른 오프셋 배치를 만듭니다.</p>
+            <p className="mt-3 text-[11px] leading-5 text-slate-500">같은 시드에서 고정 오프셋의 크기만 바뀝니다. 새 칩 생성은 배치를 바꿉니다.</p>
           </div>
 
           {/* Chip state */}
@@ -595,19 +595,17 @@ export function DrawScreen({ modelsFile, models, gaugeImages, manifest }: DrawSc
                 <p className="num mt-1 font-display text-[16px] font-bold text-ink-900">{result ? result.value.margin.toFixed(4) : '—'}</p>
               </div>
             </div>
-            <p className="mt-3 text-[11px] leading-5 text-slate-500">
-              전도도는 64단계로 양자화되고, 1.4–3.5 mS를 벗어나는 값은 경계로 잘립니다. 칩 생성 클리핑은 실제 셀 수, 읽기 클리핑은 기대 셀 수입니다.
-            </p>
           </div>
         </div>
-      </Card>
 
-      <InfoNote tone="slate" title="이 화면의 계산에 대해">
-        추론은 Python에서 내보낸 반올림된 모델 가중치와 같은 멤리스터 방정식으로 브라우저에서 실행됩니다. 같은 입력·시드에서 Python과 웹의
-        확률·로짓·판정 여유가 허용 오차 안에 일치하는지 자동 테스트로 확인합니다. 손글씨 전처리는 MNIST 스타일(20×20 상자, 무게중심 정렬)이며
-        실제 칩 측정이 아니라 가상 모델 시뮬레이션입니다. 읽기 이력은 브라우저에서 방금 계산한 값이며, 실험 1~4의 논문 수치는 Python이
-        생성한 별도 JSON 결과입니다.
-      </InfoNote>
+        <Fold label="편차 정의 · 클리핑 · 계산 방식">
+          <div className="space-y-2">
+            <p>편차 크기는 전도도에 곱하는 상대 표준편차 ε의 표준편차(%)이며, 1.4–3.5 mS 범위에 대한 %가 아닙니다. 전도도는 64단계로 양자화되고, 범위를 벗어나는 값은 경계로 잘립니다. 칩 생성 클리핑은 실제 셀 수, 읽기 클리핑은 기대 셀 수입니다.</p>
+            <p>추론은 Python에서 내보낸 반올림 모델 가중치와 같은 멤리스터 방정식으로 브라우저에서 실행됩니다. 같은 입력·시드에서 Python과 웹의 확률·로짓·판정 여유가 허용 오차 안에 일치하는지 자동 테스트로 확인합니다.</p>
+            <p>손글씨 전처리는 MNIST 스타일(20×20 상자, 무게중심 정렬)이며 실제 칩 측정이 아니라 가상 모델 시뮬레이션입니다. 읽기 이력은 브라우저에서 계산한 값이고, 실험 1~4의 수치는 Python이 생성한 별도 JSON 결과입니다.</p>
+          </div>
+        </Fold>
+      </Card>
     </div>
   );
 }
