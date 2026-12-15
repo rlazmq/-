@@ -106,7 +106,7 @@ function ChartHeader({
     <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
       <div>
         <p className="eyebrow mb-1">{eyebrow}</p>
-        <h3 className="text-base font-bold text-ink-900">{title}</h3>
+        <h3 className="text-[18px] font-semibold leading-[1.3] text-ink-900">{title}</h3>
         {desc && <p className="mt-1 text-xs leading-5 text-slate-500">{desc}</p>}
       </div>
       {right && <div className="shrink-0">{right}</div>}
@@ -291,7 +291,7 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
         <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <p className="eyebrow mb-1">Experiment 1 · variation and reproducibility</p>
-            <h3 className="flex items-center gap-2 text-base font-bold text-ink-900">
+            <h3 className="flex items-center gap-2 text-[18px] font-semibold leading-[1.3] text-ink-900">
               <BarChart3 className="h-4 w-4 text-accent-teal" aria-hidden />
               편차가 판정을 어떻게 흔드는가
             </h3>
@@ -321,13 +321,13 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
             <div className="mt-3 h-[270px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={exp1AccuracyData} margin={{ top: 8, right: 12, left: -14, bottom: 4 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-                  <XAxis dataKey="levelLabel" tick={{ fontSize: 10, fill: '#64748B' }} axisLine={false} tickLine={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#2a2a2a" vertical={false} />
+                  <XAxis dataKey="levelLabel" tick={{ fontSize: 10, fill: '#b3b3b3' }} axisLine={false} tickLine={false} />
                   <YAxis
                     domain={[0, 1]}
                     ticks={[0, 0.25, 0.5, 0.75, 1]}
                     tickFormatter={(v: number) => `${Math.round(v * 100)}%`}
-                    tick={{ fontSize: 10, fill: '#94A3B8' }}
+                    tick={{ fontSize: 10, fill: '#8f8f8f' }}
                     axisLine={false}
                     tickLine={false}
                   />
@@ -366,13 +366,13 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
             <div className="mt-3 h-[270px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={exp1FlipData} margin={{ top: 8, right: 12, left: -14, bottom: 4 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-                  <XAxis dataKey="levelLabel" tick={{ fontSize: 10, fill: '#64748B' }} axisLine={false} tickLine={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#2a2a2a" vertical={false} />
+                  <XAxis dataKey="levelLabel" tick={{ fontSize: 10, fill: '#b3b3b3' }} axisLine={false} tickLine={false} />
                   <YAxis
                     domain={[0, 1]}
                     ticks={[0, 0.25, 0.5, 0.75, 1]}
                     tickFormatter={(v: number) => `${Math.round(v * 100)}%`}
-                    tick={{ fontSize: 10, fill: '#94A3B8' }}
+                    tick={{ fontSize: 10, fill: '#8f8f8f' }}
                     axisLine={false}
                     tickLine={false}
                   />
@@ -424,7 +424,7 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
           </div>
         </div>
 
-        <details className="mt-4 rounded-xl border border-slate-200 bg-white">
+        <details className="mt-4 rounded-xl border border-slate-200 bg-[#1f1f1f]">
           <summary className="cursor-pointer px-4 py-3 text-xs font-semibold text-slate-600">
             실험 1 조건 18개 전체 표 보기 (정확도 · 뒤집힘 · 칩 불일치 · 클리핑)
           </summary>
@@ -479,7 +479,7 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
         <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <p className="eyebrow mb-1">Experiment 2 · mitigation strategies</p>
-            <h3 className="flex items-center gap-2 text-base font-bold text-ink-900">
+            <h3 className="flex items-center gap-2 text-[18px] font-semibold leading-[1.3] text-ink-900">
               <FlaskConical className="h-4 w-4 text-accent-teal" aria-hidden />
               어떤 대응 전략이 효과가 있는가
             </h3>
@@ -514,13 +514,13 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
             <div className="mt-3 h-[280px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={exp2LineData} margin={{ top: 8, right: 12, left: -14, bottom: 4 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-                  <XAxis dataKey="levelLabel" tick={{ fontSize: 10, fill: '#64748B' }} axisLine={false} tickLine={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#2a2a2a" vertical={false} />
+                  <XAxis dataKey="levelLabel" tick={{ fontSize: 10, fill: '#b3b3b3' }} axisLine={false} tickLine={false} />
                   <YAxis
                     domain={[0, 1]}
                     ticks={[0, 0.25, 0.5, 0.75, 1]}
                     tickFormatter={(v: number) => `${Math.round(v * 100)}%`}
-                    tick={{ fontSize: 10, fill: '#94A3B8' }}
+                    tick={{ fontSize: 10, fill: '#8f8f8f' }}
                     axisLine={false}
                     tickLine={false}
                   />
@@ -542,7 +542,7 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 xl:col-span-5">
+          <div className="rounded-2xl border border-slate-200 bg-[#1f1f1f] p-4 xl:col-span-5">
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
                 <p className="text-sm font-bold text-slate-800">
@@ -570,7 +570,7 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
                     <tr key={m} className={cn('border-t border-slate-100', m === 'variation_aware_fixed_3' && 'bg-amber-50/40')} title={exp2.methods[m]}>
                       <td className="px-3 py-2">
                         <span className="flex items-start gap-1.5">
-                          <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: METHOD_COLORS[m] ?? '#94A3B8' }} />
+                          <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: METHOD_COLORS[m] ?? '#7c7c7c' }} />
                           <span>
                             <span className="block font-semibold leading-4 text-slate-800">{METHOD_LABELS[m] ?? m}</span>
                             <span className="font-mono text-[9px] text-slate-400">{m}</span>
@@ -582,7 +582,7 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
                         <span className="mt-1 block h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
                           <span
                             className="block h-full rounded-full"
-                            style={{ width: `${Math.max(0, Math.min(1, metrics?.accuracy ?? 0)) * 100}%`, backgroundColor: METHOD_COLORS[m] ?? '#64748B' }}
+                            style={{ width: `${Math.max(0, Math.min(1, metrics?.accuracy ?? 0)) * 100}%`, backgroundColor: METHOD_COLORS[m] ?? '#7c7c7c' }}
                           />
                         </span>
                       </td>
@@ -616,7 +616,7 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
         <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <p className="eyebrow mb-1">Experiment 3 · variance components & agreement</p>
-            <h3 className="flex items-center gap-2 text-base font-bold text-ink-900">
+            <h3 className="flex items-center gap-2 text-[18px] font-semibold leading-[1.3] text-ink-900">
               <Layers className="h-4 w-4 text-accent-teal" aria-hidden />
               변동을 나누고 판정 일치도를 보다
             </h3>
@@ -637,34 +637,34 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
               </div>
               <LegendDots
                 items={[
-                  { label: '사진 간', color: '#CBD5E1' },
-                  { label: '칩 간', color: '#E3A44F' },
-                  { label: '상호작용', color: '#A78BFA' },
-                  { label: '반복', color: '#2BB3A6' },
+                  { label: '사진 간', color: '#7c7c7c' },
+                  { label: '칩 간', color: '#ffa42b' },
+                  { label: '상호작용', color: '#539df5' },
+                  { label: '반복', color: '#1ed760' },
                 ]}
               />
             </div>
             <div className="mt-3 h-[290px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={exp3StackData} margin={{ top: 8, right: 8, left: -16, bottom: 4 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-                  <XAxis dataKey="name" tick={{ fontSize: 10, fill: '#64748B' }} axisLine={false} tickLine={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#2a2a2a" vertical={false} />
+                  <XAxis dataKey="name" tick={{ fontSize: 10, fill: '#b3b3b3' }} axisLine={false} tickLine={false} />
                   <YAxis
                     domain={[0, 100]}
                     ticks={[0, 25, 50, 75, 100]}
                     tickFormatter={(v: number) => `${v}%`}
-                    tick={{ fontSize: 10, fill: '#94A3B8' }}
+                    tick={{ fontSize: 10, fill: '#8f8f8f' }}
                     axisLine={false}
                     tickLine={false}
                   />
                   <Tooltip
-                    cursor={{ fill: 'rgba(15, 35, 63, 0.04)' }}
+                    cursor={{ fill: 'rgba(255, 255, 255, 0.06)' }}
                     content={<ChartTooltip formatter={(value: number) => `${Number(value).toFixed(1)}%`} />}
                   />
-                  <Bar dataKey="image" name="사진 간" stackId="v" fill="#CBD5E1" barSize={42} />
-                  <Bar dataKey="chip" name="칩 간" stackId="v" fill="#E3A44F" barSize={42} />
-                  <Bar dataKey="interaction" name="상호작용" stackId="v" fill="#A78BFA" barSize={42} />
-                  <Bar dataKey="repeat" name="반복" stackId="v" fill="#2BB3A6" barSize={42} radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="image" name="사진 간" stackId="v" fill="#7c7c7c" barSize={42} />
+                  <Bar dataKey="chip" name="칩 간" stackId="v" fill="#ffa42b" barSize={42} />
+                  <Bar dataKey="interaction" name="상호작용" stackId="v" fill="#539df5" barSize={42} />
+                  <Bar dataKey="repeat" name="반복" stackId="v" fill="#1ed760" barSize={42} radius={[6, 6, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -710,7 +710,7 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
                   {pct(exp3.conditions.find((c) => c.condition_id === 'both_5')?.shares_of_gauge.chip_related ?? 0, 1)}입니다.
                 </p>
               )}
-              <p className="rounded-xl border border-slate-200 bg-white p-3.5 text-[11px] text-slate-500">
+              <p className="rounded-xl border border-slate-200 bg-[#1f1f1f] p-3.5 text-[11px] text-slate-500">
                 κ 요약: 같은 칩 반복 간 일치(within-chip Fleiss), 칩 간 일치(between-chip Fleiss), 정답 대비 일치(against-truth Cohen)를 조건별로 계산합니다.
                 블라인드 5세트 자동 분류기는 조건 종류·상대 크기에서 {pct(blind.accuracy_mode, 0)} 일치했지만, 같은 참조 격자를 사용한 최소 점검이며 사람
                 블라인드 테스트는 수행되지 않았습니다.
@@ -726,7 +726,7 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
         <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <p className="eyebrow mb-1">Experiment 4 · 3σ re-judgment rule</p>
-            <h3 className="flex items-center gap-2 text-base font-bold text-ink-900">
+            <h3 className="flex items-center gap-2 text-[18px] font-semibold leading-[1.3] text-ink-900">
               <Clock className="h-4 w-4 text-accent-teal" aria-hidden />
               3σ 재판정 규칙 — 애매하면 다시 읽기
             </h3>
@@ -782,13 +782,13 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
             <div className="mt-3 h-[250px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={exp4AccData} margin={{ top: 8, right: 12, left: -14, bottom: 4 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-                  <XAxis dataKey="levelLabel" tick={{ fontSize: 10, fill: '#64748B' }} axisLine={false} tickLine={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#2a2a2a" vertical={false} />
+                  <XAxis dataKey="levelLabel" tick={{ fontSize: 10, fill: '#b3b3b3' }} axisLine={false} tickLine={false} />
                   <YAxis
                     domain={[0, 1]}
                     ticks={[0, 0.25, 0.5, 0.75, 1]}
                     tickFormatter={(v: number) => `${Math.round(v * 100)}%`}
-                    tick={{ fontSize: 10, fill: '#94A3B8' }}
+                    tick={{ fontSize: 10, fill: '#8f8f8f' }}
                     axisLine={false}
                     tickLine={false}
                   />
@@ -821,13 +821,13 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
             <div className="mt-3 h-[250px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={exp4ReadData} margin={{ top: 8, right: 12, left: -18, bottom: 4 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-                  <XAxis dataKey="levelLabel" tick={{ fontSize: 10, fill: '#64748B' }} axisLine={false} tickLine={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#2a2a2a" vertical={false} />
+                  <XAxis dataKey="levelLabel" tick={{ fontSize: 10, fill: '#b3b3b3' }} axisLine={false} tickLine={false} />
                   <YAxis
                     domain={[1, 5]}
                     ticks={[1, 2, 3, 4, 5]}
                     tickFormatter={(v: number) => `${v}회`}
-                    tick={{ fontSize: 10, fill: '#94A3B8' }}
+                    tick={{ fontSize: 10, fill: '#8f8f8f' }}
                     axisLine={false}
                     tickLine={false}
                   />
@@ -872,7 +872,7 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
                   <tr key={m} className={cn('border-t border-slate-100', highlight && 'bg-rose-50/50')}>
                     <td className="px-3.5 py-2.5">
                       <span className="flex items-center gap-2">
-                        <span className="h-2 w-2 rounded-full" style={{ backgroundColor: METHOD_COLORS[m] ?? '#94A3B8' }} />
+                        <span className="h-2 w-2 rounded-full" style={{ backgroundColor: METHOD_COLORS[m] ?? '#7c7c7c' }} />
                         <span className={cn('font-semibold', highlight ? 'text-rose-900' : 'text-slate-800')}>{METHOD_LABELS[m] ?? m}</span>
                         <span className="font-mono text-[9px] text-slate-400">{m}</span>
                       </span>
@@ -925,7 +925,7 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
           </div>
         </div>
 
-        <details className="mt-4 rounded-xl border border-slate-200 bg-white">
+        <details className="mt-4 rounded-xl border border-slate-200 bg-[#1f1f1f]">
           <summary className="cursor-pointer px-4 py-3 text-xs font-semibold text-slate-600">
             3σ 재판정 규칙의 한계 {exp4.limitations.length}가지 보기
           </summary>
@@ -947,7 +947,7 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
           <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
             <div>
               <p className="eyebrow mb-1">Final evaluation · untouched test split</p>
-              <h3 className="flex items-center gap-2 text-base font-bold text-ink-900">
+              <h3 className="flex items-center gap-2 text-[18px] font-semibold leading-[1.3] text-ink-900">
                 <ShieldCheck className="h-4 w-4 text-accent-teal" aria-hidden />
                 최종 평가 — 0% 편차에서 모델 자체의 성능
               </h3>
@@ -976,7 +976,7 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
             </div>
           </div>
 
-          <div className="mt-4 grid gap-2 rounded-2xl border border-slate-200 bg-white p-4 text-xs leading-5 text-slate-600">
+          <div className="mt-4 grid gap-2 rounded-2xl border border-slate-200 bg-[#1f1f1f] p-4 text-xs leading-5 text-slate-600">
             <p>
               <span className="font-semibold text-slate-800">데이터 분리:</span> 학습 {manifest.data.sizes.train.toLocaleString()}장 · 검증{' '}
               {manifest.data.sizes.validation.toLocaleString()}장 · 최종 평가 {manifest.data.sizes.test.toLocaleString()}장 (분리 시드{' '}
@@ -998,7 +998,7 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
           <div className="flex items-start justify-between gap-3">
             <div>
               <p className="eyebrow mb-1">Experiment 5 · deferred</p>
-              <h3 className="flex items-center gap-2 text-base font-bold text-ink-900">
+              <h3 className="flex items-center gap-2 text-[18px] font-semibold leading-[1.3] text-ink-900">
                 <AlertTriangle className="h-4 w-4 text-accent-amber" aria-hidden />
                 실험 5 — 소자 비선형성은 보류
               </h3>

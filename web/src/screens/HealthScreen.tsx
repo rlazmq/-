@@ -55,10 +55,10 @@ interface BlindGuess {
 }
 
 const VARIANCE_COLORS = {
-  image: '#CBD5E1',
-  chip: '#E3A44F',
-  interaction: '#A78BFA',
-  repeat: '#2BB3A6',
+  image: '#7c7c7c',
+  chip: '#ffa42b',
+  interaction: '#539df5',
+  repeat: '#1ed760',
 } as const;
 
 const FEATURE_LABELS: Record<string, string> = {
@@ -97,7 +97,7 @@ function fmtKappa(value: number | null | undefined): string {
 
 function MetricPill({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-xl border border-slate-200 bg-white px-3 py-2">
+    <div className="rounded-xl border border-slate-200 bg-[#1f1f1f] px-3 py-2">
       <p className="text-[10px] font-medium text-slate-400">{label}</p>
       <p className="num mt-0.5 text-sm font-semibold text-slate-800">{value}</p>
     </div>
@@ -204,10 +204,10 @@ function BlindCasePanel({
             )}
           </div>
           <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[10px] text-slate-500">
-            <span><span className="mr-1 inline-block h-2 w-2 rounded-sm bg-slate-300" />사진 {pImage.toFixed(1)}%</span>
-            <span><span className="mr-1 inline-block h-2 w-2 rounded-sm bg-[#E3A44F]" />칩 {pChip.toFixed(1)}%</span>
-            <span><span className="mr-1 inline-block h-2 w-2 rounded-sm bg-[#A78BFA]" />상호작용 {pInter.toFixed(1)}%</span>
-            <span><span className="mr-1 inline-block h-2 w-2 rounded-sm bg-[#2BB3A6]" />반복 {pRepeat.toFixed(1)}%</span>
+            <span><span className="mr-1 inline-block h-2 w-2 rounded-full bg-[#7c7c7c]" />사진 {pImage.toFixed(1)}%</span>
+            <span><span className="mr-1 inline-block h-2 w-2 rounded-sm bg-[#ffa42b]" />칩 {pChip.toFixed(1)}%</span>
+            <span><span className="mr-1 inline-block h-2 w-2 rounded-sm bg-[#539df5]" />상호작용 {pInter.toFixed(1)}%</span>
+            <span><span className="mr-1 inline-block h-2 w-2 rounded-sm bg-[#1ed760]" />반복 {pRepeat.toFixed(1)}%</span>
           </div>
         </div>
 
@@ -215,7 +215,7 @@ function BlindCasePanel({
           <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-400">자동 분류기 입력 특징</p>
           <div className="flex flex-wrap gap-2">
             {blindCase.diagnostic_features.feature_names.map((name, i) => (
-              <span key={name} className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-mono text-[10px] text-slate-600">
+              <span key={name} className="rounded-lg border border-slate-200 bg-[#1f1f1f] px-2.5 py-1 font-mono text-[10px] text-slate-600">
                 {FEATURE_LABELS[name] ?? name} = {blindCase.diagnostic_features.values[i].toFixed(3)}
               </span>
             ))}
@@ -226,7 +226,7 @@ function BlindCasePanel({
           <summary className="cursor-pointer font-semibold text-slate-600">난이도별 요약 보기</summary>
           <div className="mt-2 grid grid-cols-1 gap-1.5 sm:grid-cols-3">
             {difficultyOrder.map((diff) => (
-              <div key={diff} className="rounded-lg border border-slate-200 bg-white px-2.5 py-2">
+              <div key={diff} className="rounded-lg border border-slate-200 bg-[#1f1f1f] px-2.5 py-2">
                 <p className="font-semibold text-slate-700">{DIFFICULTY_LABELS[diff]}</p>
                 <p className="mt-1">다수결 정확도 {pct(d.difficulty_breakdown[diff].majority_accuracy, 1)}</p>
                 <p>반복 뒤집힘 {pct(d.difficulty_breakdown[diff].flip_rate_within_chip, 1)}</p>
@@ -238,7 +238,7 @@ function BlindCasePanel({
       </div>
 
       {/* Guess panel */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 xl:col-span-5">
+      <div className="rounded-2xl border border-slate-200 bg-[#1f1f1f] p-4 sm:p-5 xl:col-span-5">
         <p className="eyebrow mb-1">Your diagnosis</p>
         <h4 className="flex items-center gap-2 text-sm font-bold text-ink-900">
           <Target className="h-4 w-4 text-accent-teal" aria-hidden />
@@ -259,7 +259,7 @@ function BlindCasePanel({
                 onClick={() => onDraftMode(m)}
                 className={cn(
                   'rounded-xl border px-2 py-2.5 text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-60',
-                  draftMode === m ? 'border-ink-900 bg-ink-900 text-white' : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50',
+                  draftMode === m ? 'border-transparent bg-accent-teal text-black' : 'border-white/[0.08] bg-[#1f1f1f] text-[#b3b3b3] hover:bg-[#2a2a2a] hover:text-white',
                 )}
               >
                 {BLIND_MODE_LABELS[m]}
@@ -279,7 +279,7 @@ function BlindCasePanel({
                 onClick={() => onDraftSize(s)}
                 className={cn(
                   'rounded-xl border px-2 py-2.5 text-[11px] font-semibold transition disabled:cursor-not-allowed disabled:opacity-60',
-                  draftSize === s ? 'border-ink-900 bg-ink-900 text-white' : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50',
+                  draftSize === s ? 'border-transparent bg-accent-teal text-black' : 'border-white/[0.08] bg-[#1f1f1f] text-[#b3b3b3] hover:bg-[#2a2a2a] hover:text-white',
                 )}
               >
                 {RELATIVE_SIZE_LABELS[s]}
@@ -513,7 +513,7 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
           <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
             <div>
               <p className="eyebrow mb-1">Variance decomposition</p>
-              <h3 className="flex items-center gap-2 text-base font-bold text-ink-900">
+              <h3 className="flex items-center gap-2 text-[18px] font-semibold leading-[1.3] text-ink-900">
                 <BarChart3 className="h-4 w-4 text-accent-teal" aria-hidden />
                 판정 여유의 분산을 네 성분으로 나누기
               </h3>
@@ -620,7 +620,7 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
           <div className="flex items-start justify-between gap-3">
             <div>
               <p className="eyebrow mb-1">Gauge composition & diagnosis</p>
-              <h3 className="text-base font-bold text-ink-900">Gauge 변동은 어디서 오는가</h3>
+              <h3 className="text-[18px] font-semibold leading-[1.3] text-ink-900">Gauge 변동은 어디서 오는가</h3>
               <p className="mt-1 text-xs leading-5 text-slate-500">
                 Gauge 안에서 각 성분이 차지하는 비중입니다. 칩 관련 = 칩 간 + 칩×사진 상호작용.
               </p>
@@ -664,7 +664,7 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
             </div>
           </div>
 
-          <div className="mt-5 rounded-2xl border border-slate-200 bg-gradient-to-b from-slate-50 to-white p-4">
+          <div className="mt-5 rounded-2xl border border-slate-200 bg-gradient-to-b from-slate-50 to-[#181818] p-4">
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-bold text-slate-800">자동 진단</span>
               <span className="font-mono text-[10px] text-slate-400">{rec.diagnosis}</span>
@@ -672,15 +672,15 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
             <p className="mt-1.5 text-sm font-semibold leading-6 text-ink-900">{rec.diagnosis_summary_ko}</p>
             <p className="mt-1.5 text-xs leading-5 text-slate-600">{rec.rationale_ko}</p>
             <div className="mt-3 grid grid-cols-3 gap-2 text-center">
-              <div className="rounded-lg border border-slate-200 bg-white px-2 py-2">
+              <div className="rounded-lg border border-slate-200 bg-[#1f1f1f] px-2 py-2">
                 <p className="text-[9px] text-slate-400">무시 기준</p>
                 <p className="num mt-0.5 text-xs font-semibold text-slate-700">&lt; {rec.thresholds_used.gauge_pct_significance}%</p>
               </div>
-              <div className="rounded-lg border border-slate-200 bg-white px-2 py-2">
+              <div className="rounded-lg border border-slate-200 bg-[#1f1f1f] px-2 py-2">
                 <p className="text-[9px] text-slate-400">우세 기준</p>
                 <p className="num mt-0.5 text-xs font-semibold text-slate-700">≥ {pct(rec.thresholds_used.dominant_share, 0)}</p>
               </div>
-              <div className="rounded-lg border border-slate-200 bg-white px-2 py-2">
+              <div className="rounded-lg border border-slate-200 bg-[#1f1f1f] px-2 py-2">
                 <p className="text-[9px] text-slate-400">혼합 기준</p>
                 <p className="num mt-0.5 text-xs font-semibold text-slate-700">둘 다 ≥ {pct(rec.thresholds_used.mixed_share, 0)}</p>
               </div>
@@ -704,7 +704,7 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
         <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <p className="eyebrow mb-1">Agreement metrics</p>
-            <h3 className="flex items-center gap-2 text-base font-bold text-ink-900">
+            <h3 className="flex items-center gap-2 text-[18px] font-semibold leading-[1.3] text-ink-900">
               <Scale className="h-4 w-4 text-accent-teal" aria-hidden />
               판정 일치도 — Cohen&apos;s κ · Fleiss&apos; κ
             </h3>
@@ -783,7 +783,7 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
         <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <p className="eyebrow mb-1">Diagnosis → action</p>
-            <h3 className="flex items-center gap-2 text-base font-bold text-ink-900">
+            <h3 className="flex items-center gap-2 text-[18px] font-semibold leading-[1.3] text-ink-900">
               <Lightbulb className="h-4 w-4 text-accent-teal" aria-hidden />
               진단에 따른 대응 권고
             </h3>
@@ -805,7 +805,7 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
             </div>
             <p className="mt-2.5 text-xs leading-6 text-slate-600">{rec.rationale_ko}</p>
 
-            <div className="mt-4 rounded-xl border border-ink-900/10 bg-white p-4">
+            <div className="mt-4 rounded-xl border border-white/[0.06] bg-[#1f1f1f] p-4">
               <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-400">1차 권고 전략</p>
               <p className="mt-1.5 text-xl font-bold text-ink-900">{strategy(rec.recommended_primary)}</p>
               <p className="mt-1 font-mono text-[10px] text-slate-400">{rec.recommended_primary}</p>
@@ -826,11 +826,11 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
             </div>
 
             <div className="mt-3 grid grid-cols-2 gap-2 text-[11px]">
-              <div className="rounded-lg border border-slate-200 bg-white px-3 py-2">
+              <div className="rounded-lg border border-slate-200 bg-[#1f1f1f] px-3 py-2">
                 <p className="text-slate-400">Gauge 분산 기여 (전체)</p>
                 <p className="num mt-0.5 font-semibold text-slate-800">{rec.gauge_pct_of_total.toFixed(1)}%</p>
               </div>
-              <div className="rounded-lg border border-slate-200 bg-white px-3 py-2">
+              <div className="rounded-lg border border-slate-200 bg-[#1f1f1f] px-3 py-2">
                 <p className="text-slate-400">Gauge 안 반복 비중</p>
                 <p className="num mt-0.5 font-semibold text-slate-800">{pct(rec.shares_of_gauge.repeat, 1)}</p>
               </div>
@@ -926,7 +926,7 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
         <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <p className="eyebrow mb-1">Breakdown by clean margin</p>
-            <h3 className="text-base font-bold text-ink-900">난이도별 판정 안정성</h3>
+            <h3 className="text-[18px] font-semibold leading-[1.3] text-ink-900">난이도별 판정 안정성</h3>
             <p className="mt-1 text-xs leading-5 text-slate-500">
               기준 모델의 clean 판정 여유 순으로 나눈 검증 이미지 30장(난이도별 10장)입니다. 어려운 이미지에서 어떤 지표가 무너지는지 봅니다.
             </p>
@@ -980,7 +980,7 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
         <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <p className="eyebrow mb-1">Blind diagnosis practice</p>
-            <h3 className="flex items-center gap-2 text-base font-bold text-ink-900">
+            <h3 className="flex items-center gap-2 text-[18px] font-semibold leading-[1.3] text-ink-900">
               <EyeOff className="h-4 w-4 text-accent-teal" aria-hidden />
               블라인드 진단 연습 — 진단 자료만 보고 맞혀 보기
             </h3>
@@ -1012,15 +1012,15 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
                 className={cn(
                   'inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition',
                   active
-                    ? 'border-ink-900 bg-ink-900 text-white shadow-sm'
-                    : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50',
+                    ? 'border-transparent bg-accent-teal text-black shadow-sm'
+                    : 'border-white/[0.08] bg-[#1f1f1f] text-[#b3b3b3] hover:bg-[#2a2a2a] hover:text-white',
                 )}
               >
                 세트 {c.case_id}
                 {done ? (
-                  <CheckCircle2 className={cn('h-3.5 w-3.5', active ? 'text-teal-300' : 'text-teal-600')} aria-hidden />
+                  <CheckCircle2 className={cn('h-3.5 w-3.5', active ? 'text-black' : 'text-teal-600')} aria-hidden />
                 ) : (
-                  <span className={cn('h-1.5 w-1.5 rounded-full', active ? 'bg-teal-300' : 'bg-slate-300')} />
+                  <span className={cn('h-1.5 w-1.5 rounded-full', active ? 'bg-black' : 'bg-slate-300')} />
                 )}
               </button>
             );

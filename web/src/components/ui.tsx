@@ -6,23 +6,23 @@ import type { Mode } from '../lib/types';
 export type Tone = 'slate' | 'teal' | 'blue' | 'amber' | 'red' | 'violet' | 'green';
 
 const BADGE_TONES: Record<Tone, string> = {
-  slate: 'border-slate-200 bg-slate-100 text-slate-600',
-  teal: 'border-teal-200 bg-teal-50 text-teal-800',
-  blue: 'border-blue-200 bg-blue-50 text-blue-800',
-  amber: 'border-amber-200 bg-amber-50 text-amber-800',
-  red: 'border-rose-200 bg-rose-50 text-rose-800',
-  violet: 'border-violet-200 bg-violet-50 text-violet-800',
-  green: 'border-emerald-200 bg-emerald-50 text-emerald-800',
+  slate: 'border-white/[0.08] bg-white/[0.06] text-[#b3b3b3]',
+  teal: 'border-accent-teal/25 bg-accent-teal/10 text-accent-teal',
+  blue: 'border-accent-blue/25 bg-accent-blue/10 text-accent-blue',
+  amber: 'border-accent-amber/25 bg-accent-amber/10 text-accent-amber',
+  red: 'border-accent-red/25 bg-accent-red/10 text-accent-red',
+  violet: 'border-white/10 bg-white/[0.06] text-[#cbcbcb]',
+  green: 'border-accent-teal/25 bg-accent-teal/10 text-accent-teal',
 };
 
 const NOTE_TONES: Record<Tone, string> = {
-  slate: 'border-slate-200 bg-slate-50 text-slate-600',
-  teal: 'border-teal-200/70 bg-teal-50/70 text-teal-900',
-  blue: 'border-blue-200/70 bg-blue-50/70 text-blue-900',
-  amber: 'border-amber-200/70 bg-amber-50/80 text-amber-950',
-  red: 'border-rose-200/70 bg-rose-50/80 text-rose-950',
-  violet: 'border-violet-200/70 bg-violet-50/80 text-violet-950',
-  green: 'border-emerald-200/70 bg-emerald-50/70 text-emerald-950',
+  slate: 'border-white/[0.06] bg-[#1f1f1f] text-[#cbcbcb]',
+  teal: 'border-accent-teal/20 bg-accent-teal/[0.07] text-[#d6fbe2]',
+  blue: 'border-accent-blue/20 bg-accent-blue/[0.08] text-[#cfe4ff]',
+  amber: 'border-accent-amber/20 bg-accent-amber/[0.08] text-[#ffe0b0]',
+  red: 'border-accent-red/20 bg-accent-red/[0.08] text-[#ffd9dd]',
+  violet: 'border-white/10 bg-[#1f1f1f] text-[#e6e6e6]',
+  green: 'border-accent-teal/20 bg-accent-teal/[0.07] text-[#d6fbe2]',
 };
 
 export function Card({ children, className }: { children: ReactNode; className?: string }) {
@@ -46,8 +46,8 @@ export function SectionTitle({
     <div className={cn('flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between', className)}>
       <div className="min-w-0">
         {eyebrow && <p className="eyebrow mb-1.5">{eyebrow}</p>}
-        <h2 className="text-xl font-bold tracking-tight text-ink-900 sm:text-[22px]">{title}</h2>
-        {description && <p className="mt-1.5 max-w-3xl text-sm leading-6 text-slate-500">{description}</p>}
+        <h2 className="text-[24px] font-bold leading-tight tracking-[-0.02em] text-white">{title}</h2>
+        {description && <p className="mt-1.5 max-w-3xl text-sm leading-6 text-[#b3b3b3]">{description}</p>}
       </div>
       {right && <div className="shrink-0">{right}</div>}
     </div>
@@ -66,7 +66,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold leading-none',
+        'inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-[10.5px] font-semibold leading-none tracking-[0.02em]',
         BADGE_TONES[tone],
         className,
       )}
@@ -116,25 +116,25 @@ export function StatCard({
   className?: string;
 }) {
   const accent: Record<Tone, string> = {
-    slate: 'text-ink-900',
+    slate: 'text-white',
     teal: 'text-accent-teal',
     blue: 'text-accent-blue',
     amber: 'text-accent-amber',
     red: 'text-accent-red',
-    violet: 'text-accent-violet',
-    green: 'text-emerald-700',
+    violet: 'text-[#cbcbcb]',
+    green: 'text-accent-teal',
   };
   return (
     <div className={cn('card p-4 sm:p-5', className)}>
       <div className="flex items-center justify-between gap-2">
-        <p className="text-[12px] font-semibold text-slate-500">{label}</p>
-        {icon && <span className="text-slate-300">{icon}</span>}
+        <p className="text-[12px] font-semibold text-[#b3b3b3]">{label}</p>
+        {icon && <span className="text-[#7c7c7c]">{icon}</span>}
       </div>
       <div className="mt-2 flex items-baseline gap-1.5">
-        <span className={cn('num text-[26px] font-semibold leading-none tracking-tight sm:text-[28px]', accent[tone])}>{value}</span>
-        {unit && <span className="text-xs font-medium text-slate-400">{unit}</span>}
+        <span className={cn('num text-[26px] font-bold leading-none tracking-[-0.02em] sm:text-[28px]', accent[tone])}>{value}</span>
+        {unit && <span className="text-xs font-medium text-[#7c7c7c]">{unit}</span>}
       </div>
-      {hint && <div className="mt-2 text-[12px] leading-5 text-slate-500">{hint}</div>}
+      {hint && <div className="mt-2 text-[12px] leading-5 text-[#949494]">{hint}</div>}
     </div>
   );
 }
@@ -162,16 +162,16 @@ export function ModeLevelSelector({
   return (
     <div
       className={cn(
-        'flex flex-col gap-3 rounded-2xl border border-slate-200/80 bg-white/80 p-3 shadow-sm sm:p-4 xl:flex-row xl:items-center xl:justify-between',
+        'flex flex-col gap-3 rounded-lg border border-white/[0.04] bg-[#181818] p-3 shadow-card sm:p-4 xl:flex-row xl:items-center xl:justify-between',
         className,
       )}
     >
       <div className="flex flex-wrap items-center gap-3">
-        <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-400">
+        <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#8f8f8f]">
           <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden />
           실험 조건
         </span>
-        <div role="tablist" aria-label="편차 종류" className="inline-flex rounded-xl bg-slate-100 p-1">
+        <div role="tablist" aria-label="편차 종류" className="inline-flex rounded-full bg-[#121212] p-1">
           {modeList.map((m) => (
             <button
               key={m}
@@ -180,8 +180,8 @@ export function ModeLevelSelector({
               aria-selected={mode === m}
               onClick={() => onModeChange(m)}
               className={cn(
-                'inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition',
-                mode === m ? 'bg-white text-ink-900 shadow-sm' : 'text-slate-500 hover:text-slate-800',
+                'inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition',
+                mode === m ? 'bg-[#2a2a2a] text-white shadow-sm' : 'text-[#b3b3b3] hover:text-white',
               )}
             >
               <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: MODE_COLORS[m] }} />
@@ -200,8 +200,10 @@ export function ModeLevelSelector({
               onClick={() => onLevelChange(l)}
               aria-pressed={level === l}
               className={cn(
-                'num min-w-[46px] rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition',
-                level === l ? 'border-ink-900 bg-ink-900 text-white shadow-sm' : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50',
+                'num min-w-[46px] rounded-full border px-3 py-1.5 text-xs font-bold transition',
+                level === l
+                  ? 'border-transparent bg-accent-teal text-black shadow-sm'
+                  : 'border-white/[0.08] bg-[#1f1f1f] text-[#b3b3b3] hover:bg-[#2a2a2a] hover:text-white',
               )}
             >
               {smallLevel(l)}
@@ -249,7 +251,7 @@ export function PixelImage({
       height={28}
       role="img"
       aria-label={label ?? 'MNIST 손글씨 이미지'}
-      className={cn('pixelated shrink-0 rounded-md border border-slate-800/20 bg-black', className)}
+      className={cn('pixelated shrink-0 rounded-md border border-white/10 bg-black', className)}
       style={{ width: size, height: size }}
     />
   );
@@ -257,9 +259,9 @@ export function PixelImage({
 
 export function KeyValue({ label, children, className }: { label: string; children: ReactNode; className?: string }) {
   return (
-    <div className={cn('flex items-center justify-between gap-3 border-b border-slate-100 py-2 last:border-b-0', className)}>
-      <span className="text-[12px] text-slate-500">{label}</span>
-      <span className="text-right text-[12px] font-semibold text-slate-800">{children}</span>
+    <div className={cn('flex items-center justify-between gap-3 border-b border-white/[0.06] py-2 last:border-b-0', className)}>
+      <span className="text-[12px] text-[#949494]">{label}</span>
+      <span className="text-right text-[12px] font-semibold text-white">{children}</span>
     </div>
   );
 }
@@ -267,16 +269,16 @@ export function KeyValue({ label, children, className }: { label: string; childr
 export function ChartTooltip({ active, payload, label, formatter }: any) {
   if (!active || !payload || payload.length === 0) return null;
   return (
-    <div className="rounded-xl border border-slate-200 bg-white/95 px-3.5 py-2.5 text-xs shadow-lift backdrop-blur">
-      {label !== undefined && <p className="mb-1.5 font-mono text-[11px] font-semibold text-slate-500">{label}</p>}
+    <div className="rounded-lg border border-white/10 bg-[#282828] px-3.5 py-2.5 text-xs shadow-lift">
+      {label !== undefined && <p className="mb-1.5 text-[11px] font-semibold text-[#b3b3b3]">{label}</p>}
       <div className="space-y-1">
         {payload.map((entry: any, idx: number) => (
           <div key={idx} className="flex items-center justify-between gap-4">
-            <span className="flex items-center gap-1.5 text-slate-600">
-              <span className="h-2 w-2 rounded-sm" style={{ backgroundColor: entry.color || entry.fill || '#64748b' }} />
+            <span className="flex items-center gap-1.5 text-[#b3b3b3]">
+              <span className="h-2 w-2 rounded-full" style={{ backgroundColor: entry.color || entry.fill || '#b3b3b3' }} />
               {entry.name}
             </span>
-            <span className="num font-semibold text-ink-900">
+            <span className="num font-bold text-white">
               {formatter ? formatter(entry.value, entry.name) : entry.value}
             </span>
           </div>
@@ -290,7 +292,7 @@ export function LegendDots({ items }: { items: Array<{ label: string; color: str
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
       {items.map((item) => (
-        <span key={item.label} className="inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-500">
+        <span key={item.label} className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#b3b3b3]">
           <span className="h-2 w-2 rounded-full" style={{ backgroundColor: item.color }} />
           {item.label}
         </span>

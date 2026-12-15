@@ -255,7 +255,7 @@ export function DrawScreen({ modelsFile, models, gaugeImages, manifest }: DrawSc
           <div className="flex items-start justify-between gap-3">
             <div>
               <p className="eyebrow mb-1">Input pad</p>
-              <h3 className="flex items-center gap-2 text-base font-bold text-ink-900">
+              <h3 className="flex items-center gap-2 text-[18px] font-semibold leading-[1.3] text-ink-900">
                 <Pencil className="h-4 w-4 text-accent-teal" aria-hidden />
                 손글씨 숫자 그리기
               </h3>
@@ -337,10 +337,10 @@ export function DrawScreen({ modelsFile, models, gaugeImages, manifest }: DrawSc
           <Card className="relative overflow-hidden p-5 sm:p-6">
             {!result || !pixels ? (
               <div className="flex min-h-[360px] flex-col items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-slate-50/50 px-6 py-12 text-center">
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-slate-300 shadow-sm">
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#1f1f1f] text-slate-300 shadow-sm">
                   <Pencil className="h-6 w-6" aria-hidden />
                 </div>
-                <h3 className="mt-4 text-base font-bold text-ink-900">아직 판정할 그림이 없습니다</h3>
+                <h3 className="mt-4 text-[18px] font-semibold leading-[1.3] text-ink-900">아직 판정할 그림이 없습니다</h3>
                 <p className="mt-2 max-w-sm text-sm leading-6 text-slate-500">
                   왼쪽 캔버스에 숫자를 그리거나 검증 샘플을 불러오면, 이곳에 10개 숫자의 점수·1등과 2등의 차이·판정 이력이 나타납니다.
                 </p>
@@ -350,7 +350,7 @@ export function DrawScreen({ modelsFile, models, gaugeImages, manifest }: DrawSc
                     ['2', '읽기', '새 읽기 잡음으로 추론'],
                     ['3', '비교', '다시 읽기로 흔들림 확인'],
                   ].map(([n, t, d]) => (
-                    <div key={n} className="rounded-xl border border-slate-200 bg-white p-3">
+                    <div key={n} className="rounded-xl border border-slate-200 bg-[#1f1f1f] p-3">
                       <span className="font-mono text-[10px] font-semibold text-accent-teal">STEP {n}</span>
                       <p className="mt-1 text-xs font-bold text-slate-800">{t}</p>
                       <p className="mt-0.5 text-[10px] leading-4 text-slate-500">{d}</p>
@@ -363,7 +363,7 @@ export function DrawScreen({ modelsFile, models, gaugeImages, manifest }: DrawSc
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <p className="eyebrow mb-1">Chip verdict</p>
-                    <h3 className="flex items-center gap-2 text-base font-bold text-ink-900">
+                    <h3 className="flex items-center gap-2 text-[18px] font-semibold leading-[1.3] text-ink-900">
                       <Cpu className="h-4 w-4 text-accent-teal" aria-hidden />
                       이번 읽기의 판정
                     </h3>
@@ -376,14 +376,14 @@ export function DrawScreen({ modelsFile, models, gaugeImages, manifest }: DrawSc
                 </div>
 
                 <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-[190px_1fr]">
-                  <div className="flex flex-col items-center justify-center rounded-2xl border border-slate-200 bg-gradient-to-b from-slate-50 to-white px-5 py-6 text-center">
+                  <div className="flex flex-col items-center justify-center rounded-2xl border border-slate-200 bg-gradient-to-b from-slate-50 to-[#181818] px-5 py-6 text-center">
                     <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">예측 숫자</p>
                     <p className="num mt-1 text-[86px] font-semibold leading-none tracking-tighter text-ink-900">{result.value.top1}</p>
                     <p className="mt-3 text-xs text-slate-500">
                       1등 확률 <span className="num font-semibold text-accent-teal">{pct(result.value.s1, 1)}</span>
                     </p>
                     {plainTop && (
-                      <div className={cn('mt-3 rounded-lg border px-2.5 py-1.5 text-[11px]', digitalDiffers ? 'border-amber-200 bg-amber-50 text-amber-900' : 'border-slate-200 bg-white text-slate-500')}>
+                      <div className={cn('mt-3 rounded-lg border px-2.5 py-1.5 text-[11px]', digitalDiffers ? 'border-amber-200 bg-amber-50 text-amber-900' : 'border-slate-200 bg-[#1f1f1f] text-slate-500')}>
                         디지털 float 기준 <b className="num">{plainTop.top1}</b>
                         {digitalDiffers ? ' · 판정이 다릅니다' : ' · 판정 일치'}
                       </div>
@@ -461,7 +461,7 @@ export function DrawScreen({ modelsFile, models, gaugeImages, manifest }: DrawSc
                           key={h.readNo}
                           className={cn(
                             'min-w-[72px] rounded-xl border px-2.5 py-2 text-center',
-                            unstable ? 'border-amber-300 bg-amber-50' : 'border-slate-200 bg-white',
+                            unstable ? 'border-amber-300 bg-amber-50' : 'border-slate-200 bg-[#1f1f1f]',
                           )}
                         >
                           <p className="font-mono text-[9px] uppercase tracking-wider text-slate-400">#{h.readNo}</p>
@@ -489,13 +489,13 @@ export function DrawScreen({ modelsFile, models, gaugeImages, manifest }: DrawSc
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="eyebrow mb-1">Chip & variation controls</p>
-            <h3 className="text-base font-bold text-ink-900">칩과 편차 조건 바꾸기</h3>
+            <h3 className="text-[18px] font-semibold leading-[1.3] text-ink-900">칩과 편차 조건 바꾸기</h3>
             <p className="mt-1 text-sm leading-6 text-slate-500">
               편차 크기는 전도도에 곱하는 상대 표준편차 ε의 표준편차(%)입니다. 전도도 범위 1.4–3.5 mS에 대한 %가 아닙니다.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <div className="inline-flex rounded-xl bg-slate-100 p-1">
+            <div className="inline-flex rounded-full bg-[#121212] p-1">
               {(
                 [
                   ['baseline', '기준 모델'],
@@ -507,8 +507,8 @@ export function DrawScreen({ modelsFile, models, gaugeImages, manifest }: DrawSc
                   type="button"
                   onClick={() => onModelChange(key)}
                   className={cn(
-                    'rounded-lg px-3 py-1.5 text-xs font-semibold transition',
-                    modelKey === key ? 'bg-white text-ink-900 shadow-sm' : 'text-slate-500 hover:text-slate-800',
+                    'rounded-full px-3.5 py-1.5 text-xs font-bold transition',
+                    modelKey === key ? 'bg-[#2a2a2a] text-white shadow-sm' : 'text-slate-500 hover:text-white',
                   )}
                 >
                   {label}
@@ -529,7 +529,7 @@ export function DrawScreen({ modelsFile, models, gaugeImages, manifest }: DrawSc
                 <p className="text-sm font-bold text-slate-800">{MODE_LABELS.read}</p>
                 <p className="text-[11px] text-slate-500">읽을 때마다 새로 생기는 잡음</p>
               </div>
-              <span className="num rounded-lg border border-teal-200 bg-white px-2.5 py-1 text-sm font-semibold text-accent-teal">{readPct}%</span>
+              <span className="num rounded-lg border border-teal-200 bg-[#1f1f1f] px-2.5 py-1 text-sm font-semibold text-accent-teal">{readPct}%</span>
             </div>
             <input
               type="range"
@@ -558,7 +558,7 @@ export function DrawScreen({ modelsFile, models, gaugeImages, manifest }: DrawSc
                 <p className="text-sm font-bold text-slate-800">{MODE_LABELS.device}</p>
                 <p className="text-[11px] text-slate-500">칩을 만들 때 한 번 고정되는 잡음</p>
               </div>
-              <span className="num rounded-lg border border-amber-200 bg-white px-2.5 py-1 text-sm font-semibold text-accent-amber">{devicePct}%</span>
+              <span className="num rounded-lg border border-amber-200 bg-[#1f1f1f] px-2.5 py-1 text-sm font-semibold text-accent-amber">{devicePct}%</span>
             </div>
             <input
               type="range"
@@ -581,7 +581,7 @@ export function DrawScreen({ modelsFile, models, gaugeImages, manifest }: DrawSc
           </div>
 
           {/* Chip state */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-4">
+          <div className="rounded-2xl border border-slate-200 bg-[#1f1f1f] p-4">
             <div className="flex items-center justify-between gap-2">
               <p className="text-sm font-bold text-slate-800">현재 가상 칩</p>
               <span className="rounded-md bg-slate-100 px-2 py-1 font-mono text-[10px] text-slate-500">seed {chipSeed.toString(16).toUpperCase().slice(0, 8)}</span>

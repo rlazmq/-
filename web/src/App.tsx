@@ -82,12 +82,12 @@ function formatGeneratedAt(iso: string): string {
 function Brand({ compact = false }: { compact?: boolean }) {
   return (
     <div className="flex items-center gap-3">
-      <div className={cn('flex shrink-0 items-center justify-center rounded-xl bg-accent-teal text-ink-950 shadow-lg shadow-teal-950/30', compact ? 'h-8 w-8' : 'h-10 w-10')}>
+      <div className={cn('flex shrink-0 items-center justify-center rounded-full bg-accent-teal text-black', compact ? 'h-8 w-8' : 'h-10 w-10')}>
         <Cpu className={compact ? 'h-4 w-4' : 'h-5 w-5'} aria-hidden />
       </div>
       <div className="min-w-0">
-        <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.2em] text-teal-300">Memristor AI</p>
-        <p className={cn('font-bold leading-tight text-white', compact ? 'text-sm' : 'text-[16px]')}>Gauge Lab</p>
+        <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#b3b3b3]">Memristor AI</p>
+        <p className={cn('font-bold leading-tight tracking-[-0.01em] text-white', compact ? 'text-sm' : 'text-[18px]')}>Gauge Lab</p>
       </div>
     </div>
   );
@@ -164,16 +164,16 @@ export default function App() {
   return (
     <div className="min-h-screen bg-lab-bg lg:flex">
       {/* Desktop sidebar */}
-      <aside className="sidebar-grid fixed inset-y-0 left-0 z-40 hidden w-[272px] flex-col border-r border-white/5 bg-ink-950 text-white lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[272px] flex-col border-r border-white/[0.06] bg-[#121212] text-white lg:flex">
         <div className="px-5 pb-5 pt-6">
           <Brand />
-          <p className="mt-3.5 text-[11px] leading-5 text-slate-400">
-            멤리스터 기반 AI 반도체의 <span className="font-semibold text-slate-200">판정 불안정성</span>을 분석하는 연구 시뮬레이터
+          <p className="mt-4 text-xs leading-5 text-[#b3b3b3]">
+            멤리스터 기반 AI 반도체의 <span className="font-bold text-white">판정 불안정성</span>을 분석하는 연구 시뮬레이터
           </p>
         </div>
 
         <nav className="scrollbar-thin flex-1 space-y-1 overflow-y-auto px-3 py-1" aria-label="연구 화면">
-          <p className="px-3 pb-2 font-mono text-[9px] font-semibold uppercase tracking-[0.18em] text-slate-600">Research modules</p>
+          <p className="px-3 pb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-[#7c7c7c]">Research modules</p>
           {SCREENS.map((s) => {
             const active = s.id === screen;
             const Icon = s.icon;
@@ -184,20 +184,19 @@ export default function App() {
                 onClick={() => navigate(s.id)}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'group relative flex w-full items-start gap-3 rounded-xl px-3 py-2.5 text-left transition',
-                  active ? 'bg-white/[0.09] text-white shadow-inner' : 'text-slate-400 hover:bg-white/[0.04] hover:text-slate-100',
+                  'group relative flex w-full items-start gap-3 rounded-lg px-3 py-2.5 text-left transition',
+                  active ? 'bg-[#1f1f1f] text-white' : 'text-[#b3b3b3] hover:bg-[#181818] hover:text-white',
                 )}
               >
-                {active && <span className="absolute left-0 top-2.5 h-[calc(100%-20px)] w-[3px] rounded-r-full bg-teal-400" aria-hidden />}
-                <span className={cn('mt-0.5 font-mono text-[10px] font-semibold', active ? 'text-teal-300' : 'text-slate-600 group-hover:text-slate-400')}>
+                <span className={cn('mt-0.5 text-[10px] font-bold', active ? 'text-accent-teal' : 'text-[#7c7c7c] group-hover:text-[#b3b3b3]')}>
                   {s.num}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="flex items-center gap-2 text-[13px] font-semibold leading-5">
-                    <Icon className={cn('h-4 w-4 shrink-0', active ? 'text-teal-300' : 'text-slate-500 group-hover:text-slate-300')} aria-hidden />
+                  <span className={cn('flex items-center gap-2 text-sm leading-5', active ? 'font-bold' : 'font-normal')}>
+                    <Icon className={cn('h-4 w-4 shrink-0', active ? 'text-accent-teal' : 'text-[#7c7c7c] group-hover:text-white')} aria-hidden />
                     {s.label}
                   </span>
-                  <span className={cn('mt-0.5 block pl-6 text-[10px] leading-4', active ? 'text-slate-400' : 'text-slate-600 group-hover:text-slate-500')}>
+                  <span className={cn('mt-0.5 block pl-6 text-[10px] leading-4', active ? 'text-[#b3b3b3]' : 'text-[#7c7c7c] group-hover:text-[#b3b3b3]')}>
                     {s.sub}
                   </span>
                 </span>
@@ -206,20 +205,20 @@ export default function App() {
           })}
         </nav>
 
-        <div className="space-y-3 border-t border-white/10 px-5 py-4">
-          <div className="flex items-start gap-2 rounded-xl border border-amber-400/20 bg-amber-400/10 px-3 py-2.5 text-[10px] leading-4 text-amber-200">
+        <div className="space-y-3 border-t border-white/[0.06] px-5 py-4">
+          <div className="flex items-start gap-2 rounded-lg bg-[#1f1f1f] px-3 py-2.5 text-[10px] leading-4 text-[#ffc56b]">
             <ShieldAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
             <span>
-              실제 칩 측정이 아닌 <b className="font-semibold text-amber-100">가상 모델 시뮬레이션</b>입니다.
+              실제 칩 측정이 아닌 <b className="font-bold text-accent-amber">가상 모델 시뮬레이션</b>입니다.
             </span>
           </div>
-          <div className="space-y-1 font-mono text-[10px] leading-4 text-slate-500">
+          <div className="space-y-1 text-[10px] leading-4 text-[#7c7c7c]">
             <p>G: 1.4–3.5 mS · 64 levels</p>
             <p>deviation: 0/1/2/5/10/20%</p>
             <p>MNIST: 50k / 10k / 10k</p>
           </div>
           {data && (
-            <p className="font-mono text-[9px] leading-4 text-slate-600">
+            <p className="text-[9px] leading-4 text-[#6a6a6a]">
               v{data.manifest.version} · data {data.manifest.fingerprint}
               <br />
               generated {generatedLabel}
@@ -231,10 +230,10 @@ export default function App() {
       {/* Main column */}
       <div className="flex min-h-screen min-w-0 flex-1 flex-col lg:pl-[272px]">
         {/* Mobile header */}
-        <header className="sticky top-0 z-40 border-b border-white/10 bg-ink-950 text-white lg:hidden">
+        <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-[#121212] text-white lg:hidden">
           <div className="flex items-center justify-between gap-3 px-4 pb-2 pt-3">
             <Brand compact />
-            <span className="rounded-full border border-amber-400/25 bg-amber-400/10 px-2.5 py-1 text-[10px] font-semibold text-amber-200">
+            <span className="rounded-full bg-[#1f1f1f] px-2.5 py-1 text-[10px] font-semibold text-[#ffc56b]">
               가상 모델 시뮬레이션
             </span>
           </div>
@@ -249,11 +248,11 @@ export default function App() {
                   onClick={() => navigate(s.id)}
                   aria-current={active ? 'page' : undefined}
                   className={cn(
-                    'inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition',
-                    active ? 'bg-white/10 text-white' : 'text-slate-400 hover:bg-white/5 hover:text-slate-200',
+                    'inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-bold transition',
+                    active ? 'bg-accent-teal text-black' : 'text-[#b3b3b3] hover:bg-[#1f1f1f] hover:text-white',
                   )}
                 >
-                  <Icon className={cn('h-3.5 w-3.5', active ? 'text-teal-300' : 'text-slate-500')} aria-hidden />
+                  <Icon className={cn('h-3.5 w-3.5', active ? 'text-black' : 'text-[#7c7c7c]')} aria-hidden />
                   {s.shortLabel}
                 </button>
               );
@@ -262,23 +261,23 @@ export default function App() {
         </header>
 
         {/* Status bar */}
-        <div className="border-b border-slate-200/70 bg-white/60 backdrop-blur lg:sticky lg:top-0 lg:z-30">
+        <div className="border-b border-white/[0.06] bg-[#121212]/90 backdrop-blur lg:sticky lg:top-0 lg:z-30">
           <div className="mx-auto flex w-full max-w-[1480px] flex-wrap items-center justify-between gap-2 px-4 py-3 sm:px-6 lg:px-8">
             <div className="flex min-w-0 items-center gap-2 text-[11px]">
-              <span className="hidden font-mono uppercase tracking-[0.14em] text-slate-400 sm:inline">Research dashboard</span>
-              <span className="hidden text-slate-300 sm:inline">/</span>
-              <span className="truncate font-semibold text-slate-700">
-                <span className="mr-1.5 font-mono text-[10px] text-slate-400">{current.num}</span>
+              <span className="hidden text-[10px] font-bold uppercase tracking-[0.14em] text-[#7c7c7c] sm:inline">Research dashboard</span>
+              <span className="hidden text-[#4d4d4d] sm:inline">/</span>
+              <span className="truncate font-bold text-white">
+                <span className="mr-1.5 text-[10px] text-[#7c7c7c]">{current.num}</span>
                 {current.label}
               </span>
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="hidden items-center gap-1.5 rounded-full border border-rose-200 bg-rose-50 px-2.5 py-1 text-[10px] font-semibold text-rose-700 sm:inline-flex">
+              <span className="hidden items-center gap-1.5 rounded-full border border-accent-red/25 bg-accent-red/10 px-2.5 py-1 text-[10px] font-semibold text-accent-red sm:inline-flex">
                 <ShieldAlert className="h-3 w-3" aria-hidden />
                 실제 칩 측정 아님
               </span>
               {data && (
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-1 font-mono text-[10px] text-slate-500">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-[#181818] px-2.5 py-1 text-[10px] text-[#b3b3b3]">
                   <Database className="h-3 w-3" aria-hidden />
                   Python JSON · {generatedLabel}
                 </span>
@@ -291,11 +290,11 @@ export default function App() {
         <main className="mx-auto w-full max-w-[1480px] flex-1 px-4 pb-10 pt-5 sm:px-6 lg:px-8 lg:pt-7">
           {status === 'loading' && (
             <Card className="mx-auto mt-10 max-w-xl p-8 text-center sm:p-10">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-teal-50 text-accent-teal">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-accent-teal/10 text-accent-teal">
                 <RefreshCw className="h-6 w-6 animate-spin" aria-hidden />
               </div>
-              <h2 className="mt-4 text-base font-bold text-ink-900">연구 데이터를 불러오는 중입니다</h2>
-              <p className="mt-2 text-sm leading-6 text-slate-500">
+              <h2 className="mt-4 text-base font-bold text-white">연구 데이터를 불러오는 중입니다</h2>
+              <p className="mt-2 text-sm leading-6 text-[#b3b3b3]">
                 Python이 생성한 모델 가중치와 실험 결과 JSON을 읽고 있습니다.
                 <br />
                 manifest · models · experiments · gauge_images · chip_lab
@@ -305,18 +304,18 @@ export default function App() {
 
           {status === 'error' && (
             <Card className="mx-auto mt-10 max-w-xl p-8 text-center sm:p-10">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-rose-50 text-accent-red">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-accent-red/10 text-accent-red">
                 <AlertTriangle className="h-6 w-6" aria-hidden />
               </div>
-              <h2 className="mt-4 text-base font-bold text-ink-900">연구 데이터를 불러오지 못했습니다</h2>
-              <p className="mt-2 text-sm leading-6 text-slate-500">
+              <h2 className="mt-4 text-base font-bold text-white">연구 데이터를 불러오지 못했습니다</h2>
+              <p className="mt-2 text-sm leading-6 text-[#b3b3b3]">
                 {error ?? '네트워크 오류가 발생했습니다.'}
               </p>
-              <p className="mt-2 text-xs leading-5 text-slate-400">
+              <p className="mt-2 text-xs leading-5 text-[#8f8f8f]">
                 먼저 <span className="font-mono">python -m memristor_ai.cli export-web</span>으로 <span className="font-mono">web/public/data</span>를 생성한 뒤{' '}
                 <span className="font-mono">npm run dev</span>로 개발 서버를 실행했는지 확인하세요. 파일을 직접 열면 브라우저가 JSON을 읽지 못합니다.
               </p>
-              <button type="button" onClick={() => setRetryKey((k) => k + 1)} className="btn-teal mx-auto mt-5 !px-4 !py-2 text-sm">
+              <button type="button" onClick={() => setRetryKey((k) => k + 1)} className="btn-teal mx-auto mt-5 !px-5 !py-2.5 text-xs">
                 <RefreshCw className="h-4 w-4" aria-hidden /> 다시 불러오기
               </button>
             </Card>
@@ -340,17 +339,17 @@ export default function App() {
               </div>
 
               {/* Screen pager */}
-              <div className="mt-8 flex flex-col-reverse gap-3 border-t border-slate-200/80 pt-5 sm:flex-row sm:items-center sm:justify-between">
+              <div className="mt-8 flex flex-col-reverse gap-3 border-t border-white/[0.06] pt-5 sm:flex-row sm:items-center sm:justify-between">
                 {prev ? (
                   <button
                     type="button"
                     onClick={() => navigate(prev.id)}
-                    className="group flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-left shadow-sm transition hover:border-slate-300 hover:bg-slate-50"
+                    className="group flex items-center gap-3 rounded-full bg-[#181818] px-5 py-2.5 text-left transition hover:bg-[#252525]"
                   >
-                    <ArrowLeft className="h-4 w-4 text-slate-400 transition group-hover:-translate-x-0.5 group-hover:text-ink-900" aria-hidden />
+                    <ArrowLeft className="h-4 w-4 text-[#7c7c7c] transition group-hover:-translate-x-0.5 group-hover:text-accent-teal" aria-hidden />
                     <span>
-                      <span className="block text-[10px] text-slate-400">이전 화면 · {prev.num}</span>
-                      <span className="block text-xs font-semibold text-slate-700">{prev.label}</span>
+                      <span className="block text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7c7c7c]">이전 화면 · {prev.num}</span>
+                      <span className="block text-[13px] font-semibold text-white">{prev.label}</span>
                     </span>
                   </button>
                 ) : (
@@ -360,13 +359,13 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => navigate(next.id)}
-                    className="group flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-right shadow-sm transition hover:border-slate-300 hover:bg-slate-50 sm:ml-auto"
+                    className="group flex items-center gap-3 rounded-full bg-[#181818] px-5 py-2.5 text-right transition hover:bg-[#252525] sm:ml-auto"
                   >
                     <span>
-                      <span className="block text-[10px] text-slate-400">다음 화면 · {next.num}</span>
-                      <span className="block text-xs font-semibold text-slate-700">{next.label}</span>
+                      <span className="block text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7c7c7c]">다음 화면 · {next.num}</span>
+                      <span className="block text-[13px] font-semibold text-white">{next.label}</span>
                     </span>
-                    <ArrowRight className="h-4 w-4 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-ink-900" aria-hidden />
+                    <ArrowRight className="h-4 w-4 text-[#7c7c7c] transition group-hover:translate-x-0.5 group-hover:text-accent-teal" aria-hidden />
                   </button>
                 ) : (
                   <span className="hidden sm:block" />
@@ -377,14 +376,14 @@ export default function App() {
         </main>
 
         {/* Footer */}
-        <footer className="border-t border-slate-200/70 bg-white/40">
-          <div className="mx-auto flex w-full max-w-[1480px] flex-col gap-2 px-4 py-4 text-[10px] leading-5 text-slate-400 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+        <footer className="border-t border-white/[0.06]">
+          <div className="mx-auto flex w-full max-w-[1480px] flex-col gap-2 px-4 py-4 text-[10px] leading-5 text-[#7c7c7c] sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
             <p className="max-w-4xl">
               Memristor AI Gauge Lab · 고등학생 4인 연구팀 연구 시뮬레이터. 모든 결과는 MNIST 데이터와 가상 멤리스터 모델로 만든 시뮬레이션이며 실제
               반도체 칩 측정값이 아닙니다. 전도도 범위·64단계·편차 수준·학습 조건은 연구 계획서 기반의 잠정 설정값입니다.
             </p>
             {data && (
-              <p className="shrink-0 font-mono text-[10px]">
+              <p className="shrink-0 text-[10px] text-[#6a6a6a]">
                 v{data.manifest.version} · fingerprint {data.manifest.fingerprint}
               </p>
             )}

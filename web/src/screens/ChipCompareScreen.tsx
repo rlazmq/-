@@ -240,7 +240,7 @@ export function ChipCompareScreen({ chipLab, gaugeImages }: ChipCompareScreenPro
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="eyebrow mb-1">Image set</p>
-            <h3 className="text-base font-bold text-ink-900">검증 이미지 30장 중 하나 선택</h3>
+            <h3 className="text-[18px] font-semibold leading-[1.3] text-ink-900">검증 이미지 30장 중 하나 선택</h3>
           </div>
           <p className="text-xs text-slate-500">
             난이도는 기준 모델의 clean 판정 여유로 나눈 검증 데이터 그룹입니다. 최종 평가 데이터는 사용하지 않았습니다.
@@ -272,8 +272,8 @@ export function ChipCompareScreen({ chipLab, gaugeImages }: ChipCompareScreenPro
                       className={cn(
                         'relative rounded-lg p-0.5 transition',
                         img.image_id === image.image_id
-                          ? 'bg-ink-900 ring-2 ring-ink-900 ring-offset-1'
-                          : 'bg-slate-100 hover:bg-slate-200',
+                          ? 'bg-[#1f1f1f] ring-2 ring-accent-teal ring-offset-2 ring-offset-[#121212]'
+                          : 'bg-[#1f1f1f] hover:bg-[#2a2a2a]',
                       )}
                     >
                       <PixelImage pixels={img.pixels} size={38} className="rounded-md border-0" label="" />
@@ -290,7 +290,7 @@ export function ChipCompareScreen({ chipLab, gaugeImages }: ChipCompareScreenPro
         <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
           <div>
             <p className="eyebrow mb-1">Virtual chips</p>
-            <h3 className="flex items-center gap-2 text-base font-bold text-ink-900">
+            <h3 className="flex items-center gap-2 text-[18px] font-semibold leading-[1.3] text-ink-900">
               <Layers className="h-4 w-4 text-accent-teal" aria-hidden />
               칩 카드 — 클릭하면 자세히 볼 수 있습니다
             </h3>
@@ -314,12 +314,12 @@ export function ChipCompareScreen({ chipLab, gaugeImages }: ChipCompareScreenPro
                 aria-pressed={selected}
                 className={cn(
                   'card group p-4 text-left transition sm:p-5',
-                  selected ? 'ring-2 ring-ink-900 ring-offset-2' : 'hover:-translate-y-0.5 hover:shadow-lift',
+                  selected ? 'bg-[#1f1f1f] ring-2 ring-accent-teal ring-offset-2 ring-offset-[#121212]' : 'hover:-translate-y-0.5 hover:bg-[#1f1f1f] hover:shadow-lift',
                 )}
               >
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-ink-900 font-mono text-xs font-semibold text-white">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#2a2a2a] font-mono text-xs font-bold text-white">
                       {chip.shortName}
                     </span>
                     <div>
@@ -386,7 +386,7 @@ export function ChipCompareScreen({ chipLab, gaugeImages }: ChipCompareScreenPro
           <div className="flex items-start justify-between gap-3">
             <div>
               <p className="eyebrow mb-1">Margin by chip</p>
-              <h3 className="flex items-center gap-2 text-base font-bold text-ink-900">
+              <h3 className="flex items-center gap-2 text-[18px] font-semibold leading-[1.3] text-ink-900">
                 <Grid3X3 className="h-4 w-4 text-accent-teal" aria-hidden />
                 칩별 평균 판정 여유
               </h3>
@@ -399,23 +399,23 @@ export function ChipCompareScreen({ chipLab, gaugeImages }: ChipCompareScreenPro
           <div className="mt-5 h-[260px] w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={chartData} margin={{ top: 8, right: 8, left: -18, bottom: 4 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-                <XAxis dataKey="chip" tick={{ fontSize: 11, fill: '#64748B' }} axisLine={false} tickLine={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#2a2a2a" vertical={false} />
+                <XAxis dataKey="chip" tick={{ fontSize: 11, fill: '#b3b3b3' }} axisLine={false} tickLine={false} />
                 <YAxis
                   domain={[0, 1]}
                   ticks={[0, 0.25, 0.5, 0.75, 1]}
                   tickFormatter={(v: number) => v.toFixed(2)}
-                  tick={{ fontSize: 10, fill: '#94A3B8' }}
+                  tick={{ fontSize: 10, fill: '#8f8f8f' }}
                   axisLine={false}
                   tickLine={false}
                 />
                 <Tooltip
-                  cursor={{ fill: 'rgba(15, 35, 63, 0.04)' }}
+                  cursor={{ fill: 'rgba(255, 255, 255, 0.06)' }}
                   content={<ChartTooltip formatter={(value: number) => Number(value).toFixed(4)} />}
                 />
                 <Bar dataKey="meanMargin" name="평균 판정 여유" radius={[8, 8, 8, 8]} maxBarSize={44}>
                   {chartData.map((entry) => (
-                    <Cell key={entry.chip} fill={entry.selected ? '#0A1526' : '#94A3B8'} />
+                    <Cell key={entry.chip} fill={entry.selected ? '#1ed760' : '#4d4d4d'} />
                   ))}
                 </Bar>
               </BarChart>
@@ -423,10 +423,10 @@ export function ChipCompareScreen({ chipLab, gaugeImages }: ChipCompareScreenPro
           </div>
           <div className="mt-2 flex flex-wrap gap-3 text-[11px] text-slate-500">
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-sm bg-ink-900" /> 선택한 칩
+              <span className="h-2 w-2 rounded-full bg-accent-teal" /> 선택한 칩
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-sm bg-slate-400" /> 다른 칩
+              <span className="h-2 w-2 rounded-full bg-[#4d4d4d]" /> 다른 칩
             </span>
             <span className="ml-auto font-mono text-slate-400">시나리오 {scenario.condition_id}</span>
           </div>
@@ -436,7 +436,7 @@ export function ChipCompareScreen({ chipLab, gaugeImages }: ChipCompareScreenPro
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <p className="eyebrow mb-1">Selected chip</p>
-              <h3 className="flex items-center gap-2 text-base font-bold text-ink-900">
+              <h3 className="flex items-center gap-2 text-[18px] font-semibold leading-[1.3] text-ink-900">
                 <Cpu className="h-4 w-4 text-accent-teal" aria-hidden />
                 {selectedChip.label} 자세히 보기
               </h3>

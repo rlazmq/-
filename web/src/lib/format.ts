@@ -32,9 +32,9 @@ export const MODE_EN: Record<Mode, string> = {
 };
 
 export const MODE_COLORS: Record<Mode, string> = {
-  read: '#2563EB',
-  device: '#D27A1F',
-  both: '#0E8F84',
+  read: '#539df5',
+  device: '#ffa42b',
+  both: '#1ed760',
 };
 
 export const BLIND_MODE_LABELS: Record<Mode, string> = {
@@ -68,14 +68,14 @@ export const METHOD_SHORT: Record<string, string> = {
 };
 
 export const METHOD_COLORS: Record<string, string> = {
-  fixed_1: '#64748B',
-  fixed_3: '#2E5FD0',
-  fixed_5: '#1E3A8A',
-  adaptive: '#0E8F84',
-  adaptive_tuned: '#0E8F84',
-  variation_aware: '#D27A1F',
-  variation_aware_fixed_3: '#B45309',
-  three_sigma: '#D4455A',
+  fixed_1: '#7c7c7c',
+  fixed_3: '#b3b3b3',
+  fixed_5: '#539df5',
+  adaptive: '#1ed760',
+  adaptive_tuned: '#1ed760',
+  variation_aware: '#ffa42b',
+  variation_aware_fixed_3: '#f3727f',
+  three_sigma: '#f3727f',
 };
 
 export const METHOD_ORDER = [
