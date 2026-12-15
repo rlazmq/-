@@ -4,26 +4,26 @@ import type { Mode } from '../lib/types';
 
 export type Tone = 'slate' | 'teal' | 'blue' | 'amber' | 'red' | 'violet' | 'green';
 
-/* 배지: 배경색 없이 얇은 테두리만 두른 작은 스탬프 */
+/* 배지: 옅은 배경에 둥근 사각형 — 상태를 조용히 구분한다 */
 const BADGE_TONES: Record<Tone, string> = {
-  slate: 'border-[#b8ab99] text-[#5f564b]',
-  teal: 'border-[#d5a595] text-[#93351f]',
-  blue: 'border-[#a9bccd] text-[#345d84]',
-  amber: 'border-[#d2b583] text-[#855217]',
-  red: 'border-[#cfa59b] text-[#8f3228]',
-  violet: 'border-[#bfb2c9] text-[#5d4a77]',
-  green: 'border-[#b3c4ad] text-[#3d5637]',
+  slate: 'bg-[#f0f1f4] text-[#525a68]',
+  teal: 'bg-[#eaf0fe] text-[#1b44bd]',
+  blue: 'bg-[#e6f4f6] text-[#0d6675]',
+  amber: 'bg-[#fdf3e3] text-[#8a5410]',
+  red: 'bg-[#fceceb] text-[#a8322d]',
+  violet: 'bg-[#efedfb] text-[#5646b5]',
+  green: 'bg-[#eaf5ef] text-[#24664c]',
 };
 
-/* 안내 메모: 상자 대신 왼쪽 규칙선만 두른 여백 주석 */
+/* 안내 메모: 상자 대신 왼쪽 규칙선만 두른 주석 */
 const NOTE_TONES: Record<Tone, string> = {
-  slate: 'border-[#bfb4a3] text-[#4a433a]',
-  teal: 'border-[#b8452c] text-[#6f3023]',
-  blue: 'border-[#6f8ba8] text-[#2f4c66]',
-  amber: 'border-[#c1843a] text-[#684b1e]',
-  red: 'border-[#993b31] text-[#75332a]',
-  violet: 'border-[#6f5d8a] text-[#514267]',
-  green: 'border-[#4d7b58] text-[#3b5036]',
+  slate: 'border-[#c9ced6] text-[#3c414b]',
+  teal: 'border-[#2553d9] text-[#1b3fa8]',
+  blue: 'border-[#0f7a8a] text-[#25566b]',
+  amber: 'border-[#c27c1e] text-[#7a4c14]',
+  red: 'border-[#c2403a] text-[#8f302c]',
+  violet: 'border-[#6857c9] text-[#4c418f]',
+  green: 'border-[#2f7d5c] text-[#2a5d45]',
 };
 
 export function Card({ children, className }: { children: ReactNode; className?: string }) {
@@ -42,10 +42,10 @@ export function SectionTitle({
   className?: string;
 }) {
   return (
-    <div className={cn('flex flex-col gap-4 border-b border-[#bfb4a3] pb-4 sm:flex-row sm:items-end sm:justify-between', className)}>
+    <div className={cn('flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between', className)}>
       <div className="min-w-0">
-        <h2 className="font-display text-[27px] font-bold leading-[1.25] text-ink-900 sm:text-[32px]">{title}</h2>
-        {description && <p className="mt-2 max-w-3xl text-[14.5px] leading-[1.8] text-slate-600">{description}</p>}
+        <h2 className="break-keep font-display text-[26px] font-bold leading-[1.25] tracking-[-0.03em] text-ink-900 sm:text-[32px] lg:text-[34px]">{title}</h2>
+        {description && <p className="mt-2.5 max-w-3xl text-[14.5px] leading-[1.75] text-slate-600">{description}</p>}
       </div>
       {right && <div className="shrink-0">{right}</div>}
     </div>
@@ -64,7 +64,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1 whitespace-nowrap rounded-[2px] border bg-transparent px-1.5 py-[3px] text-[10.5px] font-medium leading-none tracking-normal',
+        'inline-flex items-center gap-1 whitespace-nowrap rounded-md px-2 py-[3px] text-[11px] font-medium leading-[1.35] tracking-normal',
         BADGE_TONES[tone],
         className,
       )}
@@ -89,7 +89,7 @@ export function InfoNote({
     <div className={cn('border-l-2 py-0.5 pl-3.5 text-[13px] leading-[1.7]', NOTE_TONES[tone], className)}>
       <div className="min-w-0">
         {title && <p className="mb-0.5 font-semibold">{title}</p>}
-        <div className="text-[13px] leading-[1.7] text-[#352f29]">{children}</div>
+        <div className="text-[13px] leading-[1.7] text-[#3c414b]">{children}</div>
       </div>
     </div>
   );
@@ -113,21 +113,21 @@ export function StatCard({
 }) {
   const accent: Record<Tone, string> = {
     slate: 'text-ink-900',
-    teal: 'text-[#9c3924]',
-    blue: 'text-[#345d84]',
-    amber: 'text-[#8b571b]',
-    red: 'text-[#8f3228]',
-    violet: 'text-[#5d4a77]',
-    green: 'text-[#3f5a39]',
+    teal: 'text-ink-900',
+    blue: 'text-ink-900',
+    green: 'text-ink-900',
+    amber: 'text-[#9a5c12]',
+    red: 'text-[#b33a34]',
+    violet: 'text-[#5646b5]',
   };
   return (
-    <div className={cn('border-t border-[#bfb4a3] pt-3', className)}>
-      <p className="text-[12px] font-medium leading-5 text-slate-600">{label}</p>
-      <div className="mt-1.5 flex items-baseline gap-1.5">
-        <span className={cn('num font-display text-[28px] font-bold leading-none sm:text-[31px]', accent[tone])}>{value}</span>
+    <div className={cn('card p-4', className)}>
+      <p className="text-[12px] font-medium leading-5 text-slate-500">{label}</p>
+      <div className="mt-2 flex items-baseline gap-1.5">
+        <span className={cn('num font-display text-[26px] font-bold leading-none sm:text-[28px]', accent[tone])}>{value}</span>
         {unit && <span className="text-[12px] font-medium text-slate-500">{unit}</span>}
       </div>
-      {hint && <div className="mt-2 text-[12px] leading-[1.65] text-slate-500">{hint}</div>}
+      {hint && <div className="mt-2 text-[11.5px] leading-[1.6] text-slate-500">{hint}</div>}
     </div>
   );
 }
@@ -153,15 +153,9 @@ export function ModeLevelSelector({
 }) {
   const modeList = modes ?? ['read', 'device', 'both'];
   return (
-    <div
-      className={cn(
-        'flex flex-col gap-3 border-y border-[#bfb4a3] py-3 xl:flex-row xl:items-center xl:justify-between xl:gap-6',
-        className,
-      )}
-    >
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <span className="text-[12px] font-medium text-slate-500">편차 종류</span>
-        <div role="tablist" aria-label="편차 종류" className="flex flex-wrap items-center gap-x-1 gap-y-1">
+    <div className={cn('flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6', className)}>
+      <div className="flex flex-wrap items-center gap-3">
+        <div role="tablist" aria-label="편차 종류" className="inline-flex items-center gap-0.5 rounded-[10px] bg-[#eceef2] p-1">
           {modeList.map((m) => (
             <button
               key={m}
@@ -170,13 +164,13 @@ export function ModeLevelSelector({
               aria-selected={mode === m}
               onClick={() => onModeChange(m)}
               className={cn(
-                'relative inline-flex items-center gap-1.5 px-2.5 pb-1.5 pt-1 text-[13px] transition-colors',
+                'inline-flex items-center gap-1.5 rounded-[7px] px-3 py-1.5 text-[12.5px] transition-colors',
                 mode === m
-                  ? 'font-semibold text-ink-900 after:absolute after:inset-x-2 after:bottom-0 after:h-[2px] after:bg-accent-teal'
-                  : 'font-normal text-slate-500 hover:text-ink-900',
+                  ? 'bg-white font-semibold text-ink-900 shadow-sm'
+                  : 'font-medium text-slate-500 hover:text-ink-900',
               )}
             >
-              <span className="h-2 w-2 rounded-[1px]" style={{ backgroundColor: MODE_COLORS[m] }} aria-hidden />
+              <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: MODE_COLORS[m] }} aria-hidden />
               {MODE_LABELS[m]}
             </button>
           ))}
@@ -184,7 +178,7 @@ export function ModeLevelSelector({
       </div>
       {showLevel && (
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="mr-1.5 text-[12px] font-medium text-slate-500">상대 표준편차</span>
+          <span className="mr-1 text-[12px] font-medium text-slate-500">상대 표준편차</span>
           {levels.map((l) => (
             <button
               key={l}
@@ -192,10 +186,10 @@ export function ModeLevelSelector({
               onClick={() => onLevelChange(l)}
               aria-pressed={level === l}
               className={cn(
-                'num min-w-[44px] rounded-[3px] border px-2.5 py-1 text-[12px] font-semibold transition-colors',
+                'num min-w-[42px] rounded-lg border px-2.5 py-1.5 text-[12px] font-medium transition-colors',
                 level === l
-                  ? 'border-accent-teal bg-accent-teal text-[#fbf8f1]'
-                  : 'border-[#c9beae] bg-transparent text-slate-600 hover:border-[#8a7e6f] hover:bg-[#ebe4d8] hover:text-ink-900',
+                  ? 'border-[#2553d9] bg-[#2553d9] text-white'
+                  : 'border-[#dfe2e8] bg-white text-slate-600 hover:border-[#c2c8d2] hover:text-ink-900',
               )}
             >
               {smallLevel(l)}
@@ -243,7 +237,7 @@ export function PixelImage({
       height={28}
       role="img"
       aria-label={label ?? 'MNIST 손글씨 이미지'}
-      className={cn('pixelated shrink-0 rounded-[2px] border border-[#c9beae] bg-black', className)}
+      className={cn('pixelated shrink-0 rounded-md border border-[#e0e3e8] bg-black', className)}
       style={{ width: size, height: size }}
     />
   );
@@ -251,7 +245,7 @@ export function PixelImage({
 
 export function KeyValue({ label, children, className }: { label: string; children: ReactNode; className?: string }) {
   return (
-    <div className={cn('flex items-center justify-between gap-3 border-b border-[#ddd4c6] py-1.5 last:border-b-0', className)}>
+    <div className={cn('flex items-center justify-between gap-3 border-b border-[#eceef2] py-1.5 last:border-b-0', className)}>
       <span className="text-[12px] text-slate-500">{label}</span>
       <span className="text-right text-[12px] font-semibold text-ink-900">{children}</span>
     </div>
@@ -261,15 +255,15 @@ export function KeyValue({ label, children, className }: { label: string; childr
 export function ChartTooltip({ active, payload, label, formatter }: any) {
   if (!active || !payload || payload.length === 0) return null;
   return (
-    <div className="rounded-[2px] border border-[#c9beae] bg-[#fbf8f1] px-3 py-2 text-xs shadow-lift">
-      {label !== undefined && <p className="mb-1.5 border-b border-[#e0d8cb] pb-1 text-[11px] font-semibold text-slate-600">{label}</p>}
+    <div className="rounded-lg border border-[#e3e5ea] bg-white px-3 py-2 text-xs shadow-lift">
+      {label !== undefined && <p className="mb-1.5 border-b border-[#eceef2] pb-1 text-[11px] font-semibold text-slate-500">{label}</p>}
       <div className="space-y-0.5">
         {payload.map((entry: any, idx: number) => (
           <div key={idx} className="flex items-center justify-between gap-4">
             <span className="flex items-center gap-1.5 text-slate-600">
               <span
-                className="h-2 w-2 rounded-[1px]"
-                style={{ backgroundColor: entry.color || entry.fill || '#9d9181' }}
+                className="h-2 w-2 rounded-[2px]"
+                style={{ backgroundColor: entry.color || entry.fill || '#9aa1ad' }}
               />
               {entry.name}
             </span>
@@ -288,7 +282,7 @@ export function LegendDots({ items }: { items: Array<{ label: string; color: str
     <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
       {items.map((item) => (
         <span key={item.label} className="inline-flex items-center gap-1.5 text-[11.5px] font-medium text-slate-600">
-          <span className="h-2 w-2 rounded-[1px]" style={{ backgroundColor: item.color }} />
+          <span className="h-2 w-2 rounded-[2px]" style={{ backgroundColor: item.color }} />
           {item.label}
         </span>
       ))}

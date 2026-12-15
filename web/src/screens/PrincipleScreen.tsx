@@ -68,10 +68,10 @@ export function PrincipleScreen({ modelsFile }: { modelsFile: ModelsFile }) {
 
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
         {/* 01 Ohm's law */}
-        <Card className="pt-5 sm:pt-6 xl:col-span-5">
+        <Card className="xl:col-span-5">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <h3 className="font-display text-[19px] font-bold leading-[1.4] text-ink-900">단일 소자: 옴의 법칙</h3>
+              <h3 className="font-display text-[18px] font-bold leading-[1.4] tracking-[-0.015em] text-ink-900">단일 소자: 옴의 법칙</h3>
             </div>
             <button
               type="button"
@@ -85,7 +85,7 @@ export function PrincipleScreen({ modelsFile }: { modelsFile: ModelsFile }) {
             </button>
           </div>
 
-          <div className="mt-5 border-y border-[#bfb4a3] py-4">
+          <div className="mt-5 border-y border-[#d9dde4] py-4">
             <div className="num flex flex-wrap items-center gap-x-2.5 gap-y-1 font-display text-[21px] font-bold text-ink-900 sm:text-[24px]">
               <span className="text-accent-blue">{voltage.toFixed(2)} V</span>
               <span className="font-normal text-slate-500">×</span>
@@ -151,7 +151,7 @@ export function PrincipleScreen({ modelsFile }: { modelsFile: ModelsFile }) {
                     title={`레벨 ${idx}: ${(spec.g_min_ms + idx * stepMs).toFixed(3)} mS`}
                     className={cn(
                       'h-5 flex-1 rounded-none transition-colors',
-                      idx === levelIdx ? 'bg-accent-teal' : idx < levelIdx ? 'bg-[#c6d3c1]' : 'bg-[#e0d8cb] hover:bg-[#cfc4b4]',
+                      idx === levelIdx ? 'bg-accent-teal' : idx < levelIdx ? 'bg-[#c2dfcf]' : 'bg-[#e4e7ec] hover:bg-[#e4e7ec]',
                     )}
                   />
                 ))}
@@ -187,7 +187,7 @@ export function PrincipleScreen({ modelsFile }: { modelsFile: ModelsFile }) {
             </div>
           </div>
 
-          <div className="mt-5 border-t-2 border-t-[#9e631f] pt-3.5">
+          <div className="mt-5 border-t-2 border-t-[#a86414] pt-3.5">
             <div className="flex items-center justify-between gap-2">
               <p className="font-display text-[16px] font-bold text-ink-900">두 전류의 합산 예시</p>
               <Badge tone="amber">0.580 mA</Badge>
@@ -201,7 +201,7 @@ export function PrincipleScreen({ modelsFile }: { modelsFile: ModelsFile }) {
                 <span>0.20 V × 1.40 mS</span>
                 <span>= 0.280 mA</span>
               </div>
-              <div className="h-px bg-[#d5cbbb]" />
+              <div className="h-px bg-[#e8eaef]" />
               <div className="flex items-center justify-between gap-3 font-semibold">
                 <span>한 도선에서 합산</span>
                 <span>= {exampleSum.toFixed(3)} mA</span>
@@ -214,42 +214,42 @@ export function PrincipleScreen({ modelsFile }: { modelsFile: ModelsFile }) {
         </Card>
 
         {/* 02 Differential pair */}
-        <Card className="pt-5 sm:pt-6 xl:col-span-7">
-          <h3 className="font-display text-[19px] font-bold leading-[1.4] text-ink-900">차동 멤리스터 쌍: 음수 가중치를 표현하는 방법</h3>
+        <Card className="xl:col-span-7">
+          <h3 className="font-display text-[18px] font-bold leading-[1.4] tracking-[-0.015em] text-ink-900">차동 멤리스터 쌍: 음수 가중치를 표현하는 방법</h3>
           <p className="mt-2 text-sm leading-6 text-slate-600">
             멤리스터의 전도도는 양수(1.4–3.5 mS)만 가능합니다. 그래서 가중치 하나를 멤리스터 두 개의 차이로 표현합니다.
             <span className="ml-1 font-semibold text-ink-900">G_eff = G₊ − G₋</span>. 한쪽에 더 큰 전도도를 프로그래밍하면 음수 가중치가 됩니다.
           </p>
 
           <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-[1.05fr_1fr]">
-            <div className="rounded-[2px] border border-[#c5d2dd] bg-[#eef2f5] p-4 text-ink-900">
+            <div className="rounded-lg border border-[#d3dcea] bg-[#f3f5f9] p-4 text-ink-900">
               <p className="text-[11px] font-medium text-slate-500">차동 쌍 · 두 소자</p>
               <div className="mt-4 grid grid-cols-[1fr_auto_1fr_auto_1fr] items-center gap-2">
-                <div className="rounded-[2px] border border-[#a9bccd] bg-[#fbf8f1] p-3">
+                <div className="rounded-lg border border-[#c6d2e4] bg-[#ffffff] p-3">
                   <p className="text-[11px] font-semibold text-accent-blue">G₊</p>
                   <p className="num mt-1 font-display text-[20px] font-bold leading-none">2.90</p>
                   <p className="mt-0.5 text-[11px] text-slate-500">mS</p>
                 </div>
                 <span className="text-[17px] text-slate-500">−</span>
-                <div className="rounded-[2px] border border-[#d2b583] bg-[#fbf8f1] p-3">
+                <div className="rounded-lg border border-[#dfc08f] bg-[#ffffff] p-3">
                   <p className="text-[11px] font-semibold text-accent-amber">G₋</p>
                   <p className="num mt-1 font-display text-[20px] font-bold leading-none">1.90</p>
                   <p className="mt-0.5 text-[11px] text-slate-500">mS</p>
                 </div>
                 <span className="text-[17px] text-slate-500">=</span>
-                <div className="rounded-[2px] border border-[#d5a595] bg-[#fbf2ed] p-3">
+                <div className="rounded-lg border border-[#b9c6e6] bg-[#eef3fc] p-3">
                   <p className="text-[11px] font-semibold text-accent-teal">ΔG</p>
                   <p className="num mt-1 font-display text-[20px] font-bold leading-none">+1.00</p>
                   <p className="mt-0.5 text-[11px] text-slate-500">mS</p>
                 </div>
               </div>
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-t border-[#c5d2dd] pt-2.5 text-[11.5px] text-slate-600">
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-t border-[#d3dcea] pt-2.5 text-[11.5px] text-slate-600">
                 <span>정규화 가중치</span>
                 <span className="num font-semibold text-ink-900">r = ΔG / (G_max − G_min) = +0.476</span>
               </div>
             </div>
             <div className="space-y-4">
-              <div className="border-t border-[#c9beae] pt-3">
+              <div className="border-t border-[#e4e7ec] pt-3">
                 <p className="text-[12.5px] font-semibold text-ink-900">가중치 → 전도도 사상</p>
                 <div className="num mt-2 space-y-1 text-[12px] leading-[1.8] text-slate-600">
                   <p>r = clip(w / W_ref, −1, +1)</p>
@@ -258,7 +258,7 @@ export function PrincipleScreen({ modelsFile }: { modelsFile: ModelsFile }) {
                   <p className="text-slate-500">→ 가장 가까운 64단계 레벨로 반올림</p>
                 </div>
               </div>
-              <div className="border-t border-[#c9beae] pt-3">
+              <div className="border-t border-[#e4e7ec] pt-3">
                 <p className="text-[12.5px] font-semibold text-ink-900">왜 차이를 쓰나</p>
                 <p className="mt-1.5 text-xs leading-5 text-slate-600">
                   두 전도도의 차이에서 공통 기준값을 빼면 양수·음수 가중치를 모두 표현할 수 있습니다. 단, 두 소자에 서로 다른
@@ -281,17 +281,17 @@ export function PrincipleScreen({ modelsFile }: { modelsFile: ModelsFile }) {
       </div>
 
       {/* 03 Crossbar */}
-      <Card className="overflow-hidden">
-        <div className="border-b border-[#d5cbbb] py-5">
+      <Card className="overflow-hidden p-0">
+        <div className="border-b border-[#e8eaef] px-5 py-5 sm:px-6">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <h3 className="font-display text-[19px] font-bold leading-[1.4] text-ink-900">교차 어레이에서 3개 전압 × 2개 출력 열 계산하기</h3>
+              <h3 className="font-display text-[18px] font-bold leading-[1.4] tracking-[-0.015em] text-ink-900">교차 어레이에서 3개 전압 × 2개 출력 열 계산하기</h3>
               <p className="mt-1.5 max-w-3xl text-sm leading-6 text-slate-500">
                 전압 슬라이더를 움직이면 각 셀의 전류, 열의 합, 차동 출력 전류가 단계별로 다시 계산됩니다. 각 셀의 전도도 쌍은
                 모두 1.4–3.5 mS, 64단계 격자 위의 예시값입니다.
               </p>
             </div>
-            <div className="flex items-center gap-2 rounded-[2px] border border-[#d5cbbb] px-3 py-1.5">
+            <div className="flex items-center gap-2 rounded-lg border border-[#e8eaef] px-3 py-1.5">
               <span className="num text-[12px] text-slate-600">I_out = Σᵢ Vᵢ · ΔGᵢ</span>
               <span className="text-[10.5px] text-slate-500">[mA]</span>
             </div>
@@ -300,7 +300,7 @@ export function PrincipleScreen({ modelsFile }: { modelsFile: ModelsFile }) {
 
         <div className="grid grid-cols-1 gap-0 xl:grid-cols-[300px_1fr]">
           {/* Input voltages */}
-          <div className="min-w-0 border-b border-[#d5cbbb] p-5 sm:p-6 xl:border-b-0 xl:border-r xl:border-r-[#d5cbbb]">
+          <div className="min-w-0 border-b border-[#e8eaef] p-5 sm:p-6 xl:border-b-0 xl:border-r xl:border-r-[#e8eaef]">
             <div className="space-y-5">
               {voltages.map((v, i) => (
                 <div key={i}>
@@ -325,15 +325,15 @@ export function PrincipleScreen({ modelsFile }: { modelsFile: ModelsFile }) {
                 </div>
               ))}
             </div>
-            <div className="mt-5 border-t border-[#c9beae] pt-3">
+            <div className="mt-5 border-t border-[#e4e7ec] pt-3">
               <p className="text-[12px] font-semibold text-ink-900">행렬-벡터 곱으로 보기</p>
               <div className="num mt-2.5 flex items-center gap-2 overflow-x-auto text-[12px] leading-[1.9] text-slate-600">
-                <div className="rounded-[2px] border border-[#c0d0db] bg-[#eef2f5] px-2.5 py-2 text-accent-blue">
+                <div className="rounded-lg border border-[#d3dcea] bg-[#f3f5f9] px-2.5 py-2 text-accent-blue">
                   {voltages.map((v, i) => (
                     <div key={i}>{v.toFixed(2)}</div>
                   ))}
                 </div>
-                <div className="rounded-[2px] border border-[#cfc4b4] px-2.5 py-2">
+                <div className="rounded-lg border border-[#e4e7ec] px-2.5 py-2">
                   <div className="mb-1 text-[10.5px] text-slate-500">ΔG [mS]</div>
                   {COLUMNS[0].gp.map((_, row) => (
                     <div key={row} className="whitespace-nowrap">
@@ -342,11 +342,11 @@ export function PrincipleScreen({ modelsFile }: { modelsFile: ModelsFile }) {
                   ))}
                 </div>
                 <span className="font-normal text-slate-500">=</span>
-                <div className="rounded-[2px] border border-[#c6d3c1] bg-[#f1f4ee] px-2.5 py-2 text-[#3f543a]">
+                <div className="rounded-lg border border-[#c2dfcf] bg-[#eef7f1] px-2.5 py-2 text-[#2b6149]">
                   {columnResults.map((r) => (
                     <div key={r.col.id}>{fmtSigned(r.iOut)}</div>
                   ))}
-                  <div className="mt-0.5 text-[10.5px] text-[#4d6647]">mA</div>
+                  <div className="mt-0.5 text-[10.5px] text-[#2c6e53]">mA</div>
                 </div>
               </div>
             </div>
@@ -359,7 +359,7 @@ export function PrincipleScreen({ modelsFile }: { modelsFile: ModelsFile }) {
                 <div className="grid grid-cols-[150px_repeat(2,minmax(0,1fr))] gap-3">
                   <div className="px-2 py-1 text-[11px] text-slate-500">입력 행 →</div>
                   {columnResults.map(({ col }) => (
-                    <div key={col.id} className="border-t border-[#bfb4a3] px-1 pt-2.5">
+                    <div key={col.id} className="border-t border-[#d9dde4] px-1 pt-2.5">
                       <div className="flex items-center justify-between">
                         <p className="text-[12.5px] font-semibold text-ink-900">{col.title}</p>
                         <Badge tone="slate">차동 쌍</Badge>
@@ -372,12 +372,12 @@ export function PrincipleScreen({ modelsFile }: { modelsFile: ModelsFile }) {
 
                   {[0, 1, 2].map((row) => (
                     <div key={row} className="contents">
-                      <div className="flex flex-col justify-center border-t border-[#c5d2dd] px-1 pt-2.5">
+                      <div className="flex flex-col justify-center border-t border-[#d3dcea] px-1 pt-2.5">
                         <span className="num text-[13px] font-semibold text-accent-blue">{INPUT_LABELS[row]} = {voltages[row].toFixed(2)} V</span>
                         <span className="mt-1 text-[11px] text-slate-500">입력 뉴런 {row + 1}의 전압</span>
                       </div>
                       {columnResults.map(({ col, deltaG, productTerms }) => (
-                        <div key={`${row}-${col.id}`} className="border-t border-[#ddd4c6] px-1 pt-2.5">
+                        <div key={`${row}-${col.id}`} className="border-t border-[#eceef2] px-1 pt-2.5">
                           <div className="num flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-slate-600">
                             <span>
                               G₊ <b className="text-accent-blue">{col.gp[row].toFixed(2)}</b>
@@ -390,7 +390,7 @@ export function PrincipleScreen({ modelsFile }: { modelsFile: ModelsFile }) {
                               ΔG = <b className="text-ink-900">{fmtSigned(deltaG[row], 2)}</b> mS
                             </span>
                           </div>
-                          <div className="num mt-2 flex items-center justify-between border-t border-dashed border-[#d5cbbb] pt-1.5 text-[11.5px]">
+                          <div className="num mt-2 flex items-center justify-between border-t border-dashed border-[#e8eaef] pt-1.5 text-[11.5px]">
                             <span className="text-slate-500">
                               {voltages[row].toFixed(2)} V × {fmtSigned(deltaG[row], 2)} mS
                             </span>
@@ -402,18 +402,18 @@ export function PrincipleScreen({ modelsFile }: { modelsFile: ModelsFile }) {
                   ))}
 
                   {/* Sum row */}
-                  <div className="flex items-center border-t-2 border-[#231f1b] px-1 pt-2.5 text-[12.5px] font-semibold text-ink-900">
+                  <div className="flex items-center border-t-2 border-[#16181d] px-1 pt-2.5 text-[12.5px] font-semibold text-ink-900">
                     Σ 행 전류 합
                   </div>
                   {columnResults.map(({ col, iPlus, iMinus, iOut, rowChecks }) => (
-                    <div key={`sum-${col.id}`} className="rounded-[2px] border border-[#231f1b] bg-[#f0eae0] px-3.5 py-3 text-ink-900">
+                    <div key={`sum-${col.id}`} className="rounded-lg border border-[#16181d] bg-[#f2f5fc] px-3.5 py-3 text-ink-900">
                       <div className="flex items-baseline justify-between gap-2">
                         <span className="num text-[11.5px] text-slate-600">I₊ 합 = {iPlus.toFixed(3)} mA</span>
                         <span className="num text-[11.5px] text-slate-600">I₋ 합 = {iMinus.toFixed(3)} mA</span>
                       </div>
                       <div className="mt-2 flex items-baseline justify-between gap-2">
                         <span className="text-[12.5px] text-ink-900">I_out = I₊ − I₋</span>
-                        <span className="num font-display text-[20px] font-bold leading-none text-[#9c3924]">{fmtSigned(iOut)} mA</span>
+                        <span className="num font-display text-[20px] font-bold leading-none text-[#1b44bd]">{fmtSigned(iOut)} mA</span>
                       </div>
                       <div className="mt-1.5 flex items-center justify-between text-[10.5px] text-slate-500">
                         <span>Σ VᵢΔGᵢ 검산</span>
@@ -433,9 +433,9 @@ export function PrincipleScreen({ modelsFile }: { modelsFile: ModelsFile }) {
                 { n: '3', title: '열에서 합산', text: '같은 열의 전류를 모두 더해 I₊ 합과 I₋ 합을 만듭니다.' },
                 { n: '4', title: '차동 읽기', text: 'I_out = I₊ − I₋. 이 값이 가중합 Σ wᵢⱼxᵢ에 비례합니다.' },
               ].map((s) => (
-                <div key={s.n} className="border-t border-[#c9beae] pt-3">
+                <div key={s.n} className="border-t border-[#e4e7ec] pt-3">
                   <div className="flex items-baseline gap-2">
-                    <span className="num font-display text-[15px] font-bold text-[#9c3924]">{s.n}</span>
+                    <span className="num font-display text-[15px] font-bold text-[#1b44bd]">{s.n}</span>
                     <p className="text-[12.5px] font-semibold text-ink-900">{s.title}</p>
                   </div>
                   <p className="mt-1 text-[12px] leading-[1.7] text-slate-500">{s.text}</p>
@@ -445,12 +445,12 @@ export function PrincipleScreen({ modelsFile }: { modelsFile: ModelsFile }) {
           </div>
         </div>
 
-        <div className="border-t border-[#d5cbbb] px-5 py-4 sm:px-6">
+        <div className="border-t border-[#e8eaef] px-5 py-4 sm:px-6">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex flex-wrap items-center gap-2 text-[11.5px] text-slate-500">
               <span className="font-semibold text-slate-700">현재 정규화 차동 전도도 r = ΔG / 2.1 mS</span>
               {columnResults.map(({ col, deltaG }) => (
-                <span key={col.id} className="num rounded-[2px] border border-[#d5cbbb] px-1.5 py-0.5">
+                <span key={col.id} className="num rounded-lg border border-[#e8eaef] px-1.5 py-0.5">
                   {col.id}: [{deltaG.map((d) => (d / spec.span_ms).toFixed(3)).join(', ')}]
                 </span>
               ))}
@@ -471,7 +471,7 @@ export function PrincipleScreen({ modelsFile }: { modelsFile: ModelsFile }) {
       </Card>
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
-        <Card className="pt-4">
+        <Card>
           <h4 className="font-display text-[16px] font-bold leading-[1.45] text-ink-900">이 화면에서 확인할 것</h4>
           <ul className="mt-2 space-y-2 text-[13px] leading-6 text-slate-600">
             <li>• 같은 전압에서 전도도가 2배가 되면 전류도 2배가 됩니다. (곱셈)</li>
@@ -479,7 +479,7 @@ export function PrincipleScreen({ modelsFile }: { modelsFile: ModelsFile }) {
             <li>• G₊보다 G₋가 크면 차동 출력 전류가 음수가 됩니다. (음수 가중치)</li>
           </ul>
         </Card>
-        <Card className="pt-4">
+        <Card>
           <h4 className="font-display text-[16px] font-bold leading-[1.45] text-ink-900">단위 약속</h4>
           <div className="mt-3 space-y-1">
             <KeyValue label="전압">V</KeyValue>
@@ -488,7 +488,7 @@ export function PrincipleScreen({ modelsFile }: { modelsFile: ModelsFile }) {
           </div>
           <p className="mt-2 text-[12px] leading-5 text-slate-500">예: 0.1 V × 3.0 mS = 0.30 mA</p>
         </Card>
-        <Card className="pt-4">
+        <Card>
           <h4 className="font-display text-[16px] font-bold leading-[1.45] text-ink-900">화면 1 → 화면 2</h4>
           <p className="mt-2 text-[13px] leading-6 text-slate-600">
             실제 신경망은 784개 입력 → 128개 은닉 뉴런 → 10개 출력 뉴런의 세 층으로 계산합니다. 다음 화면에서 직접 손글씨를 그려

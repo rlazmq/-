@@ -61,20 +61,25 @@ function formatGeneratedAt(iso: string): string {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
 
-/** 멤리스터의 히스테리시스 루프를 닮은 손그림풍 로고 마크 */
+/** 멤리스터의 히스테리시스 루프를 닮은 로고 마크 */
 function BrandMark({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 32 32" className={cn('shrink-0', className)} aria-hidden>
-      <rect x="0.75" y="0.75" width="30.5" height="30.5" fill="none" stroke="#231f1b" strokeWidth="1.5" />
+    <svg viewBox="0 0 28 28" className={cn('shrink-0', className)} aria-hidden>
       <path
-        d="M5.5 23.5 H10 C14.2 23.5 12.6 8.5 16.8 8.5 C21 8.5 19.4 23.5 23.6 23.5 H26.5"
+        d="M3 21.5c4.6 0 4-14 11-14s6.4 14 11 14"
         fill="none"
-        stroke="#231f1b"
-        strokeWidth="2"
+        stroke="#16181d"
+        strokeWidth="2.3"
         strokeLinecap="round"
       />
-      <circle cx="21.4" cy="15.8" r="2.1" fill="#b8452c" />
-      <path d="M5.5 5.5 H9 M23 5.5 H26.5" stroke="#231f1b" strokeWidth="1.5" />
+      <path
+        d="M3 21.5c6.8 0 6.4-9.2 11-9.2"
+        fill="none"
+        stroke="#2553d9"
+        strokeWidth="2.3"
+        strokeLinecap="round"
+      />
+      <circle cx="22" cy="7.5" r="2.2" fill="#2553d9" />
     </svg>
   );
 }
@@ -160,93 +165,74 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-lab-bg text-ink-900">
-      {/* 마스트헤드 */}
-      <header className="border-b border-[#231f1b]">
-        <div className="mx-auto w-full max-w-[1240px] px-4 pb-4 pt-5 sm:px-6 lg:px-8 lg:pt-7">
-          <div className="flex items-center justify-between gap-4">
-            <div className="flex items-center gap-2.5">
-              <BrandMark className="h-8 w-8" />
-              <p className="text-[12px] font-medium leading-5 text-slate-600">
-                연구 노트 <span className="mx-1 text-slate-400">·</span> 고등학생 4인 연구팀
-              </p>
-            </div>
-            <p className="hidden rounded-[2px] border border-[#b07a6c] px-2 py-0.5 text-[11px] font-medium leading-[1.5] text-[#93351f] sm:block">
-              가상 모델 시뮬레이션 · 실제 칩 측정 아님
-            </p>
+      {/* 상단 헤더 + 챕터 내비게이션 */}
+      <header className="sticky top-0 z-40 border-b border-[#e4e7ec] bg-white/95 backdrop-blur">
+        <div className="mx-auto flex w-full max-w-[1240px] flex-wrap items-center px-4 sm:px-6 lg:h-[60px] lg:flex-nowrap lg:gap-6 lg:px-8">
+          <div className="flex h-[56px] w-full items-center justify-between gap-3 lg:h-full lg:w-auto lg:justify-start">
+            <a
+              href="#/principle"
+              onClick={(e) => {
+                if (screen === 'principle') {
+                  e.preventDefault();
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+              }}
+              className="flex items-center gap-2.5"
+            >
+              <BrandMark className="h-6 w-6" />
+              <span>
+                <h1 className="text-[14px] font-semibold leading-tight tracking-[-0.02em] text-ink-900">멤리스터 판정 연구</h1>
+                <span className="block text-[10.5px] font-medium leading-tight text-slate-500">고등학생 4인 연구팀 · 시뮬레이터</span>
+              </span>
+            </a>
+            <span className="flex shrink-0 items-center gap-1.5 text-[11px] font-medium text-slate-500 lg:hidden">
+              <span className="h-1.5 w-1.5 rounded-full bg-accent-teal" aria-hidden />
+              가상 모델 시뮬레이션
+            </span>
           </div>
 
-          <div className="mt-4 flex flex-col gap-3 lg:mt-5 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
-            <div className="min-w-0">
-              <h1 className="break-keep font-display text-[28px] font-bold leading-[1.25] tracking-[-0.01em] text-ink-900 sm:text-[38px] lg:text-[42px]">
-                멤리스터 AI 반도체 판정 안정성 연구
-              </h1>
-              <p className="mt-2 max-w-2xl text-[13.5px] leading-[1.8] text-slate-600 sm:text-[14px]">
-                손글씨 숫자를 읽는 동안 흔들리는 판정을, 가상 멤리스터 모델로 하나씩 재어 보는 시뮬레이터입니다.
-              </p>
-            </div>
-            <p className="w-fit rounded-[2px] border border-[#b07a6c] px-2 py-0.5 text-[11px] font-medium leading-[1.5] text-[#93351f] sm:hidden">
-              가상 모델 시뮬레이션 · 실제 칩 측정 아님
-            </p>
-          </div>
+          <nav
+            ref={navRef}
+            aria-label="연구 챕터"
+            className="nav-scroll order-3 -mx-4 flex h-10 w-[calc(100%+2rem)] items-stretch gap-0.5 self-stretch overflow-x-auto border-t border-[#eef0f3] px-3 sm:-mx-6 sm:w-[calc(100%+3rem)] sm:px-5 lg:order-none lg:mx-0 lg:ml-auto lg:h-full lg:w-auto lg:border-t-0 lg:px-0"
+          >
+            {SCREENS.map((s) => {
+              const active = s.id === screen;
+              return (
+                <button
+                  key={s.id}
+                  type="button"
+                  data-screen={s.id}
+                  onClick={() => navigate(s.id)}
+                  aria-current={active ? 'page' : undefined}
+                  aria-label={`${s.num} ${s.label}`}
+                  className={cn(
+                    'relative inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap px-2.5 text-[13px] transition-colors sm:px-3',
+                    active
+                      ? 'font-semibold text-ink-900 after:absolute after:inset-x-2.5 after:bottom-0 after:h-[2px] after:bg-accent-teal sm:after:inset-x-3'
+                      : 'font-medium text-slate-500 hover:text-ink-900',
+                  )}
+                >
+                  <span className={cn('num text-[11px] font-medium', active ? 'text-accent-teal' : 'text-slate-400')}>{s.num}</span>
+                  {s.shortLabel}
+                </button>
+              );
+            })}
+          </nav>
 
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t border-[#d5cbbb] pt-2.5 text-[11.5px] leading-[1.6] text-slate-500">
-            <p>전도도 1.4–3.5 mS · 64단계 · 편차 0/1/2/5/10/20% · MNIST 50k / 10k / 10k</p>
-            {data && (
-              <p>
-                Python JSON <span className="mx-1 text-slate-400">·</span> {generatedLabel}{' '}
-                <span className="mx-1 text-slate-400">·</span> v{data.manifest.version} / {data.manifest.fingerprint}
-              </p>
-            )}
-          </div>
+          <span className="hidden shrink-0 items-center gap-1.5 text-[11px] font-medium text-slate-500 lg:flex">
+            <span className="h-1.5 w-1.5 rounded-full bg-accent-teal" aria-hidden />
+            가상 모델 시뮬레이션
+            <span className="hidden text-slate-400 xl:inline">· 실제 칩 측정 아님</span>
+          </span>
         </div>
       </header>
 
-      {/* 챕터 내비게이션 */}
-      <nav
-        aria-label="연구 챕터"
-        className="sticky top-0 z-30 border-b border-[#bfb4a3] bg-[#f4f0e7]/95 backdrop-blur-sm"
-      >
-        <div ref={navRef} className="nav-scroll mx-auto flex w-full max-w-[1240px] gap-0.5 overflow-x-auto px-4 sm:px-6 lg:px-8">
-          {SCREENS.map((s) => {
-            const active = s.id === screen;
-            return (
-              <button
-                key={s.id}
-                type="button"
-                data-screen={s.id}
-                onClick={() => navigate(s.id)}
-                aria-current={active ? 'page' : undefined}
-                aria-label={`${s.num} ${s.label}`}
-                className={cn(
-                  'inline-flex shrink-0 items-baseline gap-1.5 whitespace-nowrap border-b-2 px-2.5 pb-2 pt-2.5 text-[13px] transition-colors sm:px-3.5',
-                  active
-                    ? 'border-accent-teal font-semibold text-ink-900'
-                    : 'border-transparent font-normal text-slate-500 hover:border-[#c9beae] hover:text-ink-900',
-                )}
-              >
-                <span
-                  className={cn(
-                    'num text-[11px] font-medium',
-                    active ? 'text-[#9c3924]' : 'text-slate-400',
-                  )}
-                >
-                  {s.num}
-                </span>
-                {s.shortLabel}
-              </button>
-            );
-          })}
-          <span className="ml-auto hidden shrink-0 items-center pl-4 text-[11.5px] text-slate-500 xl:flex">
-            {currentIndex + 1} / {SCREENS.length}장
-          </span>
-        </div>
-      </nav>
-
       {/* 본문 */}
-      <main className="mx-auto w-full max-w-[1240px] flex-1 px-4 pb-12 pt-7 sm:px-6 lg:px-8 lg:pt-9">
+      <main className="mx-auto w-full max-w-[1240px] flex-1 px-4 pb-16 pt-7 sm:px-6 lg:px-8 lg:pt-10">
         {status === 'loading' && (
-          <div className="mx-auto max-w-xl border-y border-[#bfb4a3] py-10 text-center">
-            <h2 className="font-display text-[22px] font-bold text-ink-900">연구 데이터를 불러오는 중입니다</h2>
+          <div className="mx-auto max-w-xl py-16 text-center">
+            <h2 className="font-display text-[22px] font-bold tracking-[-0.02em] text-ink-900">연구 데이터를 불러오는 중입니다</h2>
             <p className="mt-2 text-[13.5px] leading-[1.8] text-slate-600">
               Python이 생성한 모델 가중치와 실험 결과 JSON을 읽고 있습니다.
               <br />
@@ -256,18 +242,18 @@ export default function App() {
         )}
 
         {status === 'error' && (
-          <div className="mx-auto max-w-xl border-y border-[#bfb4a3] py-8 text-center">
-            <h2 className="font-display text-[22px] font-bold text-ink-900">연구 데이터를 불러오지 못했습니다</h2>
+          <div className="mx-auto max-w-xl rounded-[12px] border border-[#e4e7ec] bg-white px-6 py-8 text-center">
+            <h2 className="font-display text-[22px] font-bold tracking-[-0.02em] text-ink-900">연구 데이터를 불러오지 못했습니다</h2>
             <p className="mt-2 text-[13.5px] leading-[1.8] text-slate-600">
               {error ?? '네트워크 오류가 발생했습니다.'}
             </p>
             <p className="mt-2 text-[12px] leading-[1.8] text-slate-500">
-              먼저 <code className="rounded-[2px] bg-[#ebe4d8] px-1 py-0.5 text-[11.5px]">python -m memristor_ai.cli export-web</code>으로{' '}
-              <code className="rounded-[2px] bg-[#ebe4d8] px-1 py-0.5 text-[11.5px]">web/public/data</code>를 생성한 뒤{' '}
-              <code className="rounded-[2px] bg-[#ebe4d8] px-1 py-0.5 text-[11.5px]">npm run dev</code>로 개발 서버를 실행했는지
+              먼저 <code className="rounded bg-[#f0f1f4] px-1 py-0.5 text-[11.5px]">python -m memristor_ai.cli export-web</code>으로{' '}
+              <code className="rounded bg-[#f0f1f4] px-1 py-0.5 text-[11.5px]">web/public/data</code>를 생성한 뒤{' '}
+              <code className="rounded bg-[#f0f1f4] px-1 py-0.5 text-[11.5px]">npm run dev</code>로 개발 서버를 실행했는지
               확인하세요. 파일을 직접 열면 브라우저가 JSON을 읽지 못합니다.
             </p>
-            <button type="button" onClick={() => setRetryKey((k) => k + 1)} className="btn btn-primary mt-5">
+            <button type="button" onClick={() => setRetryKey((k) => k + 1)} className="btn-primary mt-5">
               다시 불러오기
             </button>
           </div>
@@ -291,19 +277,19 @@ export default function App() {
             </div>
 
             {/* 이전/다음 장 */}
-            <div className="mt-10 flex flex-col gap-4 border-t border-[#bfb4a3] pt-4 sm:flex-row sm:items-start sm:justify-between">
+            <div className="mt-10 flex flex-col gap-4 border-t border-[#e4e7ec] pt-6 sm:flex-row sm:items-start sm:justify-between">
               {prev ? (
                 <button
                   type="button"
                   onClick={() => navigate(prev.id)}
-                  className="group flex items-start gap-2.5 text-left text-slate-600"
+                  className="group flex items-start gap-2.5 text-left"
                 >
-                  <span aria-hidden className="mt-[1px] text-[15px] leading-6 text-slate-400 transition group-hover:-translate-x-0.5 group-hover:text-[#9c3924]">
+                  <span aria-hidden className="mt-[1px] text-[15px] leading-6 text-slate-400 transition group-hover:-translate-x-0.5 group-hover:text-accent-teal">
                     ←
                   </span>
                   <span>
                     <span className="block text-[11.5px] leading-5 text-slate-500">이전 · {prev.num}</span>
-                    <span className="block text-[14px] font-medium leading-6 text-ink-900 group-hover:text-[#9c3924]">
+                    <span className="block text-[14px] font-medium leading-6 text-ink-900 group-hover:text-accent-teal">
                       {prev.label}
                     </span>
                   </span>
@@ -315,15 +301,15 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => navigate(next.id)}
-                  className="group flex items-start gap-2.5 text-left text-slate-600 sm:ml-auto sm:text-right"
+                  className="group flex items-start gap-2.5 text-left sm:ml-auto sm:text-right"
                 >
                   <span>
                     <span className="block text-[11.5px] leading-5 text-slate-500">다음 · {next.num}</span>
-                    <span className="block text-[14px] font-medium leading-6 text-ink-900 group-hover:text-[#9c3924]">
+                    <span className="block text-[14px] font-medium leading-6 text-ink-900 group-hover:text-accent-teal">
                       {next.label}
                     </span>
                   </span>
-                  <span aria-hidden className="mt-[1px] text-[15px] leading-6 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-[#9c3924]">
+                  <span aria-hidden className="mt-[1px] text-[15px] leading-6 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-accent-teal">
                     →
                   </span>
                 </button>
@@ -336,23 +322,21 @@ export default function App() {
       </main>
 
       {/* 푸터 */}
-      <footer className="border-t border-[#231f1b]">
-        <div className="mx-auto flex w-full max-w-[1240px] flex-col gap-3 px-4 py-5 text-[11.5px] leading-[1.8] text-slate-500 sm:px-6 lg:flex-row lg:items-start lg:justify-between lg:gap-8 lg:px-8">
+      <footer className="border-t border-[#e4e7ec] bg-white">
+        <div className="mx-auto flex w-full max-w-[1240px] flex-col gap-4 px-4 py-6 text-[11.5px] leading-[1.8] text-slate-500 sm:px-6 lg:flex-row lg:items-start lg:justify-between lg:gap-10 lg:px-8">
           <div className="max-w-3xl">
-            <p className="font-medium text-slate-700">멤리스터 AI 판정 안정성 연구 · 고등학생 4인 연구팀</p>
-            <p className="mt-1">
-              모든 결과는 MNIST 데이터와 가상 멤리스터 모델로 만든 시뮬레이션이며 실제 반도체 칩 측정값이 아닙니다. 전도도 범위·64단계·편차
-              수준·학습 조건은 연구 계획서 기반의 잠정 설정값입니다. 공식 MNIST test 10,000장은 학습·조기 종료·임계값 조정·난이도 선정에
-              사용하지 않았습니다.
+            <p className="font-semibold text-ink-900">멤리스터 AI 반도체 판정 안정성 연구 · 고등학생 4인 연구팀</p>
+            <p className="mt-1.5">
+              모든 결과는 MNIST 데이터와 가상 멤리스터 모델로 만든 시뮬레이션이며 실제 반도체 칩 측정값이 아닙니다. 전도도 범위(1.4–3.5 mS, 64단계)와
+              편차 수준(0/1/2/5/10/20%), 학습 조건은 연구 계획서 기반의 잠정 설정값입니다. 공식 MNIST test 10,000장은 학습·조기 종료·임계값 조정·난이도
+              선정에 사용하지 않았습니다.
             </p>
           </div>
           {data && (
             <p className="shrink-0 text-[11px] leading-[1.8] text-slate-500 lg:text-right">
-              v{data.manifest.version}
+              <span className="text-slate-600">Python JSON</span> · {generatedLabel}
               <br />
-              fingerprint {data.manifest.fingerprint}
-              <br />
-              generated {generatedLabel}
+              v{data.manifest.version} · fingerprint {data.manifest.fingerprint}
             </p>
           )}
         </div>

@@ -9,17 +9,15 @@
 
   html {
     scroll-behavior: smooth;
-    background-color: #f4f0e7;
+    background-color: #f5f6f8;
   }
 
   body {
     margin: 0;
     min-height: 100vh;
-    color: #231f1b;
-    background-color: #f4f0e7;
-    /* 미세한 종이 섬유 질감 — 아주 옅게 */
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.14 0 0 0 0 0.12 0 0 0 0 0.10 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    font-family: "IBM Plex Sans KR", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+    color: #16181d;
+    background-color: #f5f6f8;
+    font-family: "IBM Plex Sans KR", "Noto Sans KR", system-ui, sans-serif;
     font-size: 14px;
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
@@ -35,12 +33,12 @@
   }
 
   ::selection {
-    background: rgba(184, 69, 44, 0.22);
-    color: #231f1b;
+    background: rgba(37, 83, 217, 0.18);
+    color: #16181d;
   }
 
   :focus-visible {
-    outline: 2px solid #b8452c;
+    outline: 2px solid #2553d9;
     outline-offset: 2px;
   }
 
@@ -52,10 +50,10 @@
     display: none;
   }
 
-  /* 인쇄물 느낌의 스크롤바 */
+  /* 가는 스크롤바 */
   * {
     scrollbar-width: thin;
-    scrollbar-color: #cbbfae transparent;
+    scrollbar-color: #cfd4dc transparent;
   }
   *::-webkit-scrollbar {
     width: 8px;
@@ -65,27 +63,37 @@
     background: transparent;
   }
   *::-webkit-scrollbar-thumb {
-    background: #cbbfae;
-    border-radius: 0;
+    background: #cfd4dc;
+    border-radius: 999px;
   }
   *::-webkit-scrollbar-thumb:hover {
-    background: #a99c89;
+    background: #b3bac5;
   }
 }
 
 @layer components {
-  /* 종이 위에 얹은 기사 단위: 상단 규칙선만 두고, 상자·그림자·둥근 모서리는 쓰지 않는다 */
+  /* 흰색 표면 + 얇은 테두리. 그림자·그라데이션은 쓰지 않는다. */
   .card {
     position: relative;
-    border-top: 1px solid #c9beae;
-    background: transparent;
-    border-radius: 0;
+    border: 1px solid #e4e7ec;
+    border-radius: 12px;
+    background: #ffffff;
+    padding: 1.25rem;
     box-shadow: none;
+  }
+  @media (min-width: 640px) {
+    .card {
+      padding: 1.5rem;
+    }
+  }
+
+  .font-display {
+    letter-spacing: -0.02em;
   }
 
   .num {
     font-variant-numeric: tabular-nums;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
   }
 
   .btn,
@@ -98,14 +106,14 @@
     align-items: center;
     justify-content: center;
     gap: 0.4rem;
-    border-radius: 3px;
+    border-radius: 8px;
     border: 1px solid transparent;
     font-family: "IBM Plex Sans KR", "Noto Sans KR", sans-serif;
     font-size: 13px;
     font-weight: 500;
     letter-spacing: 0;
     line-height: 1.2;
-    padding: 0.55rem 0.9rem;
+    padding: 0.5rem 0.85rem;
     text-transform: none;
     transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
     cursor: pointer;
@@ -123,69 +131,69 @@
 
   .btn-primary,
   .btn-teal {
-    background: #b8452c;
-    border-color: #b8452c;
-    color: #fbf8f1;
+    background: #2553d9;
+    border-color: #2553d9;
+    color: #ffffff;
   }
   .btn-primary:hover:not(:disabled),
   .btn-teal:hover:not(:disabled) {
-    background: #9f3a24;
-    border-color: #9f3a24;
+    background: #1c44be;
+    border-color: #1c44be;
   }
 
   .btn-secondary {
-    background: transparent;
-    border-color: #a99c89;
-    color: #231f1b;
+    background: #ffffff;
+    border-color: #d9dde4;
+    color: #242832;
   }
   .btn-secondary:hover:not(:disabled) {
-    background: #ebe4d8;
-    border-color: #7d7264;
+    background: #f2f3f6;
+    border-color: #bfc6d1;
   }
 
   .btn-ghost {
     background: transparent;
     border-color: transparent;
-    color: #4f473d;
+    color: #4b5260;
   }
   .btn-ghost:hover:not(:disabled) {
-    background: #ebe4d8;
-    color: #231f1b;
+    background: #eceef2;
+    color: #16181d;
   }
 
   .btn-danger {
     background: transparent;
-    border-color: #cf9787;
-    color: #993b31;
+    border-color: #e7b4ae;
+    color: #b33a34;
   }
   .btn-danger:hover:not(:disabled) {
-    background: #f3e2dc;
-    border-color: #993b31;
+    background: #fceceb;
+    border-color: #c2403a;
   }
 
-  /* 작은 선택 버튼 — 둥근 알약 대신 직사각형 */
+  /* 작은 선택 버튼 */
   .chip-btn,
   .chip-btn-idle {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.3rem;
-    border-radius: 3px;
-    border: 1px solid #cfc4b4;
-    background: transparent;
-    padding: 0.28rem 0.6rem;
+    border-radius: 6px;
+    border: 1px solid #d9dde4;
+    background: #ffffff;
+    padding: 0.32rem 0.65rem;
     font-size: 12px;
     font-weight: 500;
     line-height: 1.3;
-    color: #4f473d;
+    color: #3c414b;
     transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
     cursor: pointer;
   }
   .chip-btn:hover:not(:disabled),
   .chip-btn-idle:hover:not(:disabled) {
-    border-color: #8a7e6f;
-    background: #f0eae0;
-    color: #231f1b;
+    border-color: #b9c0cb;
+    background: #f5f6f8;
+    color: #16181d;
   }
   .chip-btn:disabled,
   .chip-btn-idle:disabled {
@@ -193,17 +201,17 @@
     cursor: not-allowed;
   }
   .chip-btn-active {
-    border-color: #b8452c;
-    background: #f7e9e3;
-    color: #8f3220;
+    border-color: #2553d9;
+    background: #eaf0fe;
+    color: #1b44bd;
   }
   .chip-btn-active:hover:not(:disabled) {
-    border-color: #b8452c;
-    background: #f2ddd5;
-    color: #7c2a1b;
+    border-color: #2553d9;
+    background: #dfe8fd;
+    color: #163aa4;
   }
 
-  /* 입력 슬라이더: 가는 잉크 선과 붉은 펜 촉 */
+  /* 입력 슬라이더 */
   input[type="range"] {
     -webkit-appearance: none;
     appearance: none;
@@ -212,53 +220,54 @@
     cursor: pointer;
   }
   input[type="range"]::-webkit-slider-runnable-track {
-    height: 2px;
-    background: #cfc4b4;
-    border-radius: 0;
+    height: 3px;
+    background: #dfe2e8;
+    border-radius: 999px;
   }
   input[type="range"]::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
-    margin-top: -6px;
+    margin-top: -5.5px;
     height: 14px;
     width: 14px;
     border-radius: 50%;
-    background: #b8452c;
-    border: 2px solid #f4f0e7;
-    box-shadow: 0 0 0 1px #b8452c;
+    background: #2553d9;
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 0 1px #2553d9;
   }
   input[type="range"]::-moz-range-track {
-    height: 2px;
-    background: #cfc4b4;
+    height: 3px;
+    background: #dfe2e8;
+    border-radius: 999px;
   }
   input[type="range"]::-moz-range-thumb {
     height: 12px;
     width: 12px;
     border-radius: 50%;
-    background: #b8452c;
-    border: 2px solid #f4f0e7;
-    box-shadow: 0 0 0 1px #b8452c;
+    background: #2553d9;
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 0 1px #2553d9;
   }
   input[type="range"]:disabled {
     opacity: 0.4;
     cursor: not-allowed;
   }
 
-  /* Recharts 툴팁: 각진 종이 메모 */
+  /* Recharts 툴팁 */
   .recharts-default-tooltip {
-    border-radius: 2px !important;
-    border: 1px solid #c9beae !important;
-    background: #fbf8f1 !important;
-    box-shadow: 0 2px 8px rgba(35, 31, 27, 0.12) !important;
+    border-radius: 8px !important;
+    border: 1px solid #e3e5ea !important;
+    background: #ffffff !important;
+    box-shadow: 0 10px 28px rgba(16, 24, 40, 0.12) !important;
     font-family: "IBM Plex Sans KR", sans-serif !important;
     font-size: 12px !important;
   }
   .recharts-tooltip-label {
-    color: #231f1b !important;
+    color: #16181d !important;
     font-weight: 600 !important;
   }
   .recharts-tooltip-item {
-    color: #4f473d !important;
+    color: #3c414b !important;
   }
   .recharts-cartesian-axis-tick text {
     font-family: "IBM Plex Sans KR", sans-serif;

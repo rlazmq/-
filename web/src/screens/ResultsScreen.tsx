@@ -86,21 +86,21 @@ function HeadlineCard({
   return (
     <div
       className={cn(
-        'card flex flex-col pt-3.5',
-        featured ? 'border-t-2 border-t-[#231f1b]' : 'border-t-[#bfb4a3]',
+        'card flex flex-col',
+        featured && 'border-transparent bg-[#16181d] p-5 sm:p-7',
         className,
       )}
     >
-      <p className="text-[12px] font-medium leading-[1.6] text-slate-600">{label}</p>
+      <p className={cn('text-[12.5px] font-medium leading-[1.6]', featured ? 'text-white/65' : 'text-slate-500')}>{label}</p>
       <div
         className={cn(
-          'num mt-2 font-display font-bold leading-[1.08] text-ink-900',
-          featured ? 'text-[46px] sm:text-[58px]' : 'text-[28px] sm:text-[33px]',
+          'num mt-3 font-display font-bold leading-[1.05] tracking-[-0.03em]',
+          featured ? 'text-[50px] text-white sm:text-[66px]' : 'text-[30px] text-ink-900 sm:text-[34px]',
         )}
       >
         {value}
       </div>
-      <div className={cn('mt-3 text-[12px] leading-[1.75] text-slate-600', featured && 'max-w-2xl text-[12.5px]')}>{hint}</div>
+      <div className={cn('mt-3 text-[12px] leading-[1.75] text-slate-500', featured && 'max-w-2xl text-[12.5px] text-white/70')}>{hint}</div>
     </div>
   );
 }
@@ -117,7 +117,7 @@ function ChartHeader({
   return (
     <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
       <div>
-        <h3 className="font-display text-[19px] font-bold leading-[1.4] text-ink-900">{title}</h3>
+        <h3 className="font-display text-[18px] font-bold leading-[1.4] tracking-[-0.015em] text-ink-900">{title}</h3>
         {desc && <p className="mt-1 text-xs leading-5 text-slate-500">{desc}</p>}
       </div>
       {right && <div className="shrink-0">{right}</div>}
@@ -238,7 +238,7 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
       />
 
       {/* Headline */}
-      <div className="grid grid-cols-1 gap-x-6 gap-y-7 sm:grid-cols-2 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 md:grid-cols-3">
         <HeadlineCard
           featured
           className="sm:col-span-2 md:col-span-3"
@@ -295,10 +295,10 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
       </div>
 
       {/* ================= Experiment 1 ================= */}
-      <Card className="pt-5 sm:pt-6">
+      <Card>
         <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <h3 className="font-display text-[19px] font-bold leading-[1.4] text-ink-900">편차가 판정을 어떻게 흔드는가</h3>
+            <h3 className="font-display text-[18px] font-bold leading-[1.4] tracking-[-0.015em] text-ink-900">편차가 판정을 어떻게 흔드는가</h3>
             <p className="mt-1 max-w-3xl text-xs leading-5 text-slate-500">
               검증 이미지 10,000장, 기준 멤리스터 모델. 주 칩에서 10회 반복(평균 읽기 정확도·뒤집힘)과 10개 칩 비교(칩 불일치)를 측정했습니다.
               읽기 편차와 소자 간 편차를 각각, 그리고 함께 키웠습니다.
@@ -308,7 +308,7 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
         </div>
 
         <div className="mt-5 grid grid-cols-1 gap-5 xl:grid-cols-2">
-          <div className="border-t border-[#c9beae] pt-4">
+          <div className="border-t border-[#e4e7ec] pt-4">
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
                 <p className="text-sm font-bold text-slate-800">평균 읽기 정확도 vs 상대 편차</p>
@@ -325,13 +325,13 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
             <div className="mt-3 h-[270px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={exp1AccuracyData} margin={{ top: 8, right: 12, left: -14, bottom: 4 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#d9d0c2" vertical={false} />
-                  <XAxis dataKey="levelLabel" tick={{ fontSize: 10, fill: '#6f6558' }} axisLine={false} tickLine={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e5e7ec" vertical={false} />
+                  <XAxis dataKey="levelLabel" tick={{ fontSize: 10, fill: '#6b7280' }} axisLine={false} tickLine={false} />
                   <YAxis
                     domain={[0, 1]}
                     ticks={[0, 0.25, 0.5, 0.75, 1]}
                     tickFormatter={(v: number) => `${Math.round(v * 100)}%`}
-                    tick={{ fontSize: 10, fill: '#8a7e6f' }}
+                    tick={{ fontSize: 10, fill: '#8b93a1' }}
                     axisLine={false}
                     tickLine={false}
                   />
@@ -353,7 +353,7 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
             </div>
           </div>
 
-          <div className="border-t border-[#c9beae] pt-4">
+          <div className="border-t border-[#e4e7ec] pt-4">
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
                 <p className="text-sm font-bold text-slate-800">반복 뒤집힘 vs 상대 편차</p>
@@ -370,13 +370,13 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
             <div className="mt-3 h-[270px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={exp1FlipData} margin={{ top: 8, right: 12, left: -14, bottom: 4 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#d9d0c2" vertical={false} />
-                  <XAxis dataKey="levelLabel" tick={{ fontSize: 10, fill: '#6f6558' }} axisLine={false} tickLine={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e5e7ec" vertical={false} />
+                  <XAxis dataKey="levelLabel" tick={{ fontSize: 10, fill: '#6b7280' }} axisLine={false} tickLine={false} />
                   <YAxis
                     domain={[0, 1]}
                     ticks={[0, 0.25, 0.5, 0.75, 1]}
                     tickFormatter={(v: number) => `${Math.round(v * 100)}%`}
-                    tick={{ fontSize: 10, fill: '#8a7e6f' }}
+                    tick={{ fontSize: 10, fill: '#8b93a1' }}
                     axisLine={false}
                     tickLine={false}
                   />
@@ -402,7 +402,7 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
         </div>
 
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <div className="border-t-2 border-t-[#6f8ba8] pt-3 text-xs leading-5 text-slate-700">
+          <div className="border-t-2 border-t-[#6f97e8] pt-3 text-xs leading-5 text-slate-700">
             <p className="font-bold">읽기 편차 5%</p>
             <p className="mt-1">
               평균 읽기 정확도 <b className="num">{pct(read5.accuracy_read_mean, 2)}</b> · 5회 다수결{' '}
@@ -410,7 +410,7 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
             </p>
             <p className="text-slate-500">반복 뒤집힘 {pct(read5.flip_rate, 1)} · 예상 읽기 클리핑 {read5.read_expected_clipped_cells_per_read_primary.toFixed(1)}셀/읽기</p>
           </div>
-          <div className="border-t-2 border-t-[#c1843a] pt-3 text-xs leading-5 text-slate-700">
+          <div className="border-t-2 border-t-[#c27c1e] pt-3 text-xs leading-5 text-slate-700">
             <p className="font-bold">소자 간 편차 5%</p>
             <p className="mt-1">
               평균 읽기 정확도 <b className="num">{pct(device5.accuracy_read_mean, 2)}</b> · 반복 뒤집힘{' '}
@@ -418,7 +418,7 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
             </p>
             <p className="text-slate-500">칩 불일치 {pct(device5.chip_disagreement_rate, 1)} · 주 칩 생성 클리핑 {device5.device_clipped_cells_primary}셀</p>
           </div>
-          <div className="border-t-2 border-t-[#6f9273] pt-3 text-xs leading-5 text-slate-700">
+          <div className="border-t-2 border-t-[#3d8f6e] pt-3 text-xs leading-5 text-slate-700">
             <p className="font-bold">둘 다 5%</p>
             <p className="mt-1">
               평균 읽기 정확도 <b className="num">{pct(both5Exp1.accuracy_read_mean, 2)}</b> · 5회 다수결{' '}
@@ -428,7 +428,7 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
           </div>
         </div>
 
-        <details className="mt-4 rounded-[2px] border border-[#d5cbbb]">
+        <details className="mt-4 rounded-lg border border-[#e8eaef]">
           <summary className="cursor-pointer px-4 py-3 text-xs font-semibold text-slate-600">
             실험 1 조건 18개 전체 표 보기 (정확도 · 뒤집힘 · 칩 불일치 · 클리핑)
           </summary>
@@ -479,10 +479,10 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
       </Card>
 
       {/* ================= Experiment 2 ================= */}
-      <Card className="pt-5 sm:pt-6">
+      <Card>
         <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <h3 className="font-display text-[19px] font-bold leading-[1.4] text-ink-900">어떤 대응 전략이 효과가 있는가</h3>
+            <h3 className="font-display text-[18px] font-bold leading-[1.4] tracking-[-0.015em] text-ink-900">어떤 대응 전략이 효과가 있는가</h3>
             <p className="mt-1 max-w-3xl text-xs leading-5 text-slate-500">
               검증 이미지 10,000장을 5개 가상 칩에서 10회씩 판정 시뮬레이션(총 50,000회 결정)했습니다. 고정 1·3·5회 다수결, 검증 조정 적응형 다수결,
               편차 고려 학습, 편차 고려 + 3회 다수결을 비교합니다.
@@ -501,7 +501,7 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
         />
 
         <div className="mt-5 grid grid-cols-1 gap-5 xl:grid-cols-12">
-          <div className="border-t border-[#c9beae] pt-4 xl:col-span-7">
+          <div className="border-t border-[#e4e7ec] pt-4 xl:col-span-7">
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
                 <p className="text-sm font-bold text-slate-800">정확도 vs 상대 편차 — {MODE_LABELS[exp2Mode]}</p>
@@ -514,13 +514,13 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
             <div className="mt-3 h-[280px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={exp2LineData} margin={{ top: 8, right: 12, left: -14, bottom: 4 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#d9d0c2" vertical={false} />
-                  <XAxis dataKey="levelLabel" tick={{ fontSize: 10, fill: '#6f6558' }} axisLine={false} tickLine={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e5e7ec" vertical={false} />
+                  <XAxis dataKey="levelLabel" tick={{ fontSize: 10, fill: '#6b7280' }} axisLine={false} tickLine={false} />
                   <YAxis
                     domain={[0, 1]}
                     ticks={[0, 0.25, 0.5, 0.75, 1]}
                     tickFormatter={(v: number) => `${Math.round(v * 100)}%`}
-                    tick={{ fontSize: 10, fill: '#8a7e6f' }}
+                    tick={{ fontSize: 10, fill: '#8b93a1' }}
                     axisLine={false}
                     tickLine={false}
                   />
@@ -542,7 +542,7 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
             </div>
           </div>
 
-          <div className="rounded-[2px] border border-[#d5cbbb] bg-[#faf6ef] p-4 xl:col-span-5">
+          <div className="rounded-lg border border-[#e8eaef] bg-[#f7f8fa] p-4 xl:col-span-5">
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
                 <p className="text-sm font-bold text-slate-800">
@@ -554,7 +554,7 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
               </div>
               <Badge tone="slate">{exp2Cond.condition_id}</Badge>
             </div>
-            <div className="mt-3 overflow-x-auto rounded-[2px] border border-[#c9beae]">
+            <div className="mt-3 overflow-x-auto rounded-lg border border-[#e4e7ec]">
               <table className="w-full min-w-[440px] text-left text-xs">
                 <thead className="bg-slate-50 text-[10.5px] text-slate-600">
                   <tr>
@@ -570,7 +570,7 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
                     <tr key={m} className={cn('border-t border-slate-100', m === 'variation_aware_fixed_3' && 'bg-amber-50/40')} title={exp2.methods[m]}>
                       <td className="px-3 py-2">
                         <span className="flex items-start gap-1.5">
-                          <span className="mt-1.5 h-2 w-2 shrink-0 rounded-[1px]" style={{ backgroundColor: METHOD_COLORS[m] ?? '#7d7264' }} />
+                          <span className="mt-1.5 h-2 w-2 shrink-0 rounded-[1px]" style={{ backgroundColor: METHOD_COLORS[m] ?? '#6f7683' }} />
                           <span>
                             <span className="block font-semibold leading-4 text-slate-800">{METHOD_LABELS[m] ?? m}</span>
                             <span className="text-[10.5px] font-medium text-slate-500">{m}</span>
@@ -579,10 +579,10 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
                       </td>
                       <td className="px-3 py-2">
                         <span className="num block font-semibold text-ink-900">{pct(metrics?.accuracy, 1)}</span>
-                        <span className="mt-1 block h-1.5 w-full overflow-hidden rounded-[1px] bg-slate-100">
+                        <span className="mt-1 block h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
                           <span
-                            className="block h-full rounded-[1px]"
-                            style={{ width: `${Math.max(0, Math.min(1, metrics?.accuracy ?? 0)) * 100}%`, backgroundColor: METHOD_COLORS[m] ?? '#7d7264' }}
+                            className="block h-full rounded-full"
+                            style={{ width: `${Math.max(0, Math.min(1, metrics?.accuracy ?? 0)) * 100}%`, backgroundColor: METHOD_COLORS[m] ?? '#6f7683' }}
                           />
                         </span>
                       </td>
@@ -612,10 +612,10 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
       </Card>
 
       {/* ================= Experiment 3 summary ================= */}
-      <Card className="pt-5 sm:pt-6">
+      <Card>
         <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <h3 className="font-display text-[19px] font-bold leading-[1.4] text-ink-900">변동을 나누고 판정 일치도를 보다</h3>
+            <h3 className="font-display text-[18px] font-bold leading-[1.4] tracking-[-0.015em] text-ink-900">변동을 나누고 판정 일치도를 보다</h3>
             <p className="mt-1 max-w-3xl text-xs leading-5 text-slate-500">
               30장 × 10칩 × 5회 = 1,500회 판정 여유를 사진·칩·상호작용·반복 성분으로 분해하고 κ로 판정 일치를 요약했습니다. %GRR은 100·σ_gauge/σ_total,
               진단의 Gauge 분산 기여는 100·σ²_gauge/σ²_total입니다. 아래는 대표 조건 4개이며 조건 18개 전체, 난이도별 표, 블라인드 연습은 화면 4에서 볼 수 있습니다.
@@ -625,7 +625,7 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
         </div>
 
         <div className="mt-5 grid grid-cols-1 gap-5 xl:grid-cols-12">
-          <div className="border-t border-[#c9beae] pt-4 xl:col-span-7">
+          <div className="border-t border-[#e4e7ec] pt-4 xl:col-span-7">
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
                 <p className="text-sm font-bold text-slate-800">조건별 분산 기여 (%) — 100% 누적</p>
@@ -633,41 +633,41 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
               </div>
               <LegendDots
                 items={[
-                  { label: '사진 간', color: '#a89a86' },
-                  { label: '칩 간', color: '#c1843a' },
-                  { label: '상호작용', color: '#6f8ba8' },
-                  { label: '반복', color: '#6f9273' },
+                  { label: '사진 간', color: '#9aa3b2' },
+                  { label: '칩 간', color: '#c27c1e' },
+                  { label: '상호작용', color: '#6f97e8' },
+                  { label: '반복', color: '#3d8f6e' },
                 ]}
               />
             </div>
             <div className="mt-3 h-[290px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={exp3StackData} margin={{ top: 8, right: 8, left: -16, bottom: 4 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#d9d0c2" vertical={false} />
-                  <XAxis dataKey="name" tick={{ fontSize: 10, fill: '#6f6558' }} axisLine={false} tickLine={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e5e7ec" vertical={false} />
+                  <XAxis dataKey="name" tick={{ fontSize: 10, fill: '#6b7280' }} axisLine={false} tickLine={false} />
                   <YAxis
                     domain={[0, 100]}
                     ticks={[0, 25, 50, 75, 100]}
                     tickFormatter={(v: number) => `${v}%`}
-                    tick={{ fontSize: 10, fill: '#8a7e6f' }}
+                    tick={{ fontSize: 10, fill: '#8b93a1' }}
                     axisLine={false}
                     tickLine={false}
                   />
                   <Tooltip
-                    cursor={{ fill: 'rgba(35, 31, 27, 0.05)' }}
+                    cursor={{ fill: 'rgba(22, 24, 29, 0.05)' }}
                     content={<ChartTooltip formatter={(value: number) => `${Number(value).toFixed(1)}%`} />}
                   />
-                  <Bar dataKey="image" name="사진 간" stackId="v" fill="#a89a86" barSize={42} />
-                  <Bar dataKey="chip" name="칩 간" stackId="v" fill="#c1843a" barSize={42} />
-                  <Bar dataKey="interaction" name="상호작용" stackId="v" fill="#6f8ba8" barSize={42} />
-                  <Bar dataKey="repeat" name="반복" stackId="v" fill="#6f9273" barSize={42} radius={[2, 2, 0, 0]} />
+                  <Bar dataKey="image" name="사진 간" stackId="v" fill="#9aa3b2" barSize={42} />
+                  <Bar dataKey="chip" name="칩 간" stackId="v" fill="#c27c1e" barSize={42} />
+                  <Bar dataKey="interaction" name="상호작용" stackId="v" fill="#6f97e8" barSize={42} />
+                  <Bar dataKey="repeat" name="반복" stackId="v" fill="#3d8f6e" barSize={42} radius={[2, 2, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
           </div>
 
           <div className="min-w-0 xl:col-span-5">
-            <div className="overflow-x-auto rounded-[2px] border border-[#c9beae]">
+            <div className="overflow-x-auto rounded-lg border border-[#e4e7ec]">
               <table className="w-full min-w-[430px] text-left text-xs">
                 <thead className="bg-slate-50 text-[10.5px] text-slate-600">
                   <tr>
@@ -698,7 +698,7 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
             </div>
             <div className="mt-3 space-y-2 text-xs leading-5 text-slate-600">
               {exp3Read5 && exp3Device5 && (
-                <p className="rounded-[2px] border border-[#ddd4c6] bg-[#f7f3ec] p-3.5">
+                <p className="rounded-lg border border-[#eceef2] bg-[#f7f8fa] p-3.5">
                   <span className="font-semibold text-slate-800">진단이 갈리는 지점:</span> 읽기 5%는 Gauge 변동 중 반복 성분이{' '}
                   <b className="num">{pct(exp3Read5.shares_of_gauge.repeat, 1)}</b>로 읽기 우세, 소자 간 5%는 칩 관련 성분이{' '}
                   <b className="num">{pct(exp3Device5.shares_of_gauge.chip_related, 1)}</b>로 칩 간 우세입니다. 둘 다 5%는 반복{' '}
@@ -706,7 +706,7 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
                   {pct(exp3.conditions.find((c) => c.condition_id === 'both_5')?.shares_of_gauge.chip_related ?? 0, 1)}입니다.
                 </p>
               )}
-              <p className="rounded-[2px] border border-[#ddd4c6] p-3.5 text-[11px] text-slate-500">
+              <p className="rounded-lg border border-[#eceef2] p-3.5 text-[11px] text-slate-500">
                 κ 요약: 같은 칩 반복 간 일치(within-chip Fleiss), 칩 간 일치(between-chip Fleiss), 정답 대비 일치(against-truth Cohen)를 조건별로 계산합니다.
                 블라인드 5세트 자동 분류기는 조건 종류·상대 크기에서 {pct(blind.accuracy_mode, 0)} 일치했지만, 같은 참조 격자를 사용한 최소 점검이며 사람
                 블라인드 테스트는 수행되지 않았습니다.
@@ -718,10 +718,10 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
       </Card>
 
       {/* ================= Experiment 4 ================= */}
-      <Card className="pt-5 sm:pt-6">
+      <Card>
         <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <h3 className="font-display text-[19px] font-bold leading-[1.4] text-ink-900">3σ 재판정 규칙 — 애매하면 다시 읽기</h3>
+            <h3 className="font-display text-[18px] font-bold leading-[1.4] tracking-[-0.015em] text-ink-900">3σ 재판정 규칙 — 애매하면 다시 읽기</h3>
             <p className="mt-1 max-w-3xl text-xs leading-5 text-slate-500">
               실험 3에서 같은 조건의 반복성 σ_repeat을 가져와 임계값 3σ를 정합니다. 첫 읽기의 판정 여유가 3σ보다 크면 바로 종료하고, 작으면 최대 5회까지
               한 번씩 더 읽어 다수결합니다. 공식 평가 데이터 10,000장, 칩 5개 × 10회 시뮬레이션입니다.
@@ -740,22 +740,22 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
         />
 
         <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-          <div className="border-t-2 border-t-[#993b31] pt-3">
+          <div className="border-t-2 border-t-[#c2403a] pt-3">
             <p className="text-[11px] font-semibold text-rose-900/70">3σ 재판정 임계값 ({exp4Cond.sigma_multiplier}×σ_repeat)</p>
             <p className="num mt-1.5 text-2xl font-semibold text-rose-900">{exp4Cond.three_sigma_threshold.toFixed(3)}</p>
             <p className="mt-1 text-[11px] text-rose-900/60">이 값보다 판정 여유가 작으면 추가로 읽습니다.</p>
           </div>
-          <div className="border-t border-[#bfb4a3] pt-3">
+          <div className="border-t border-[#d9dde4] pt-3">
             <p className="text-[11px] font-semibold text-slate-500">검증 조정 적응형 임계값</p>
             <p className="num mt-1.5 text-2xl font-semibold text-ink-900">{exp4Cond.validation_tuned_threshold.toFixed(3)}</p>
             <p className="mt-1 text-[11px] text-slate-500">검증 데이터에서 고른 비교 기준입니다.</p>
           </div>
-          <div className="border-t border-[#bfb4a3] pt-3">
+          <div className="border-t border-[#d9dde4] pt-3">
             <p className="text-[11px] font-semibold text-slate-500">실험 3에서 가져온 σ_repeat</p>
             <p className="num mt-1.5 text-2xl font-semibold text-teal-700">{exp4Cond.sigma_repeat_from_exp3.toFixed(3)}</p>
             <p className="mt-1 text-[11px] text-slate-500">같은 편차 조건의 반복성 표준편차입니다.</p>
           </div>
-          <div className="border-t border-[#bfb4a3] pt-3">
+          <div className="border-t border-[#d9dde4] pt-3">
             <p className="text-[11px] font-semibold text-slate-500">재판정 상한 · 결정 횟수</p>
             <p className="num mt-1.5 text-2xl font-semibold text-ink-900">최대 {exp4.max_reads}회</p>
             <p className="mt-1 text-[11px] text-slate-500">칩 {exp4.decision_trials}개 × 10회 반복 결정</p>
@@ -763,7 +763,7 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
         </div>
 
         <div className="mt-5 grid grid-cols-1 gap-5 xl:grid-cols-2">
-          <div className="border-t border-[#c9beae] pt-4">
+          <div className="border-t border-[#e4e7ec] pt-4">
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
                 <p className="text-sm font-bold text-slate-800">정확도 vs 상대 편차 — {MODE_LABELS[exp4Mode]}</p>
@@ -774,13 +774,13 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
             <div className="mt-3 h-[250px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={exp4AccData} margin={{ top: 8, right: 12, left: -14, bottom: 4 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#d9d0c2" vertical={false} />
-                  <XAxis dataKey="levelLabel" tick={{ fontSize: 10, fill: '#6f6558' }} axisLine={false} tickLine={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e5e7ec" vertical={false} />
+                  <XAxis dataKey="levelLabel" tick={{ fontSize: 10, fill: '#6b7280' }} axisLine={false} tickLine={false} />
                   <YAxis
                     domain={[0, 1]}
                     ticks={[0, 0.25, 0.5, 0.75, 1]}
                     tickFormatter={(v: number) => `${Math.round(v * 100)}%`}
-                    tick={{ fontSize: 10, fill: '#8a7e6f' }}
+                    tick={{ fontSize: 10, fill: '#8b93a1' }}
                     axisLine={false}
                     tickLine={false}
                   />
@@ -802,7 +802,7 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
             </div>
           </div>
 
-          <div className="border-t border-[#c9beae] pt-4">
+          <div className="border-t border-[#e4e7ec] pt-4">
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
                 <p className="text-sm font-bold text-slate-800">평균 읽기 횟수 vs 상대 편차 — {MODE_LABELS[exp4Mode]}</p>
@@ -813,13 +813,13 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
             <div className="mt-3 h-[250px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={exp4ReadData} margin={{ top: 8, right: 12, left: -18, bottom: 4 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#d9d0c2" vertical={false} />
-                  <XAxis dataKey="levelLabel" tick={{ fontSize: 10, fill: '#6f6558' }} axisLine={false} tickLine={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e5e7ec" vertical={false} />
+                  <XAxis dataKey="levelLabel" tick={{ fontSize: 10, fill: '#6b7280' }} axisLine={false} tickLine={false} />
                   <YAxis
                     domain={[1, 5]}
                     ticks={[1, 2, 3, 4, 5]}
                     tickFormatter={(v: number) => `${v}회`}
-                    tick={{ fontSize: 10, fill: '#8a7e6f' }}
+                    tick={{ fontSize: 10, fill: '#8b93a1' }}
                     axisLine={false}
                     tickLine={false}
                   />
@@ -843,7 +843,7 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
           </div>
         </div>
 
-        <div className="mt-5 overflow-x-auto rounded-[2px] border border-[#c9beae]">
+        <div className="mt-5 overflow-x-auto rounded-lg border border-[#e4e7ec]">
           <table className="w-full min-w-[820px] text-left text-xs">
             <thead className="bg-slate-50 text-[10.5px] text-slate-600">
               <tr>
@@ -864,7 +864,7 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
                   <tr key={m} className={cn('border-t border-slate-100', highlight && 'bg-rose-50/50')}>
                     <td className="px-3.5 py-2.5">
                       <span className="flex items-center gap-2">
-                        <span className="h-2 w-2 rounded-[1px]" style={{ backgroundColor: METHOD_COLORS[m] ?? '#7d7264' }} />
+                        <span className="h-2 w-2 rounded-[1px]" style={{ backgroundColor: METHOD_COLORS[m] ?? '#6f7683' }} />
                         <span className={cn('font-semibold', highlight ? 'text-rose-900' : 'text-slate-800')}>{METHOD_LABELS[m] ?? m}</span>
                         <span className="text-[10.5px] font-medium text-slate-500">{m}</span>
                       </span>
@@ -885,7 +885,7 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
         </div>
 
         <div className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-3">
-          <div className="border-t border-[#c9beae] pt-3 text-xs leading-5 text-slate-600">
+          <div className="border-t border-[#e4e7ec] pt-3 text-xs leading-5 text-slate-600">
             <p className="font-bold text-slate-800">읽기 5% — 적은 추가 읽기</p>
             <p className="mt-1">
               3σ <b className="num text-rose-900">{pct(exp4Read5.methods.three_sigma?.accuracy, 2)}</b> · 평균{' '}
@@ -894,7 +894,7 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
             </p>
             <p className="mt-1 text-[11px] text-slate-500">고정 1회 {pct(exp4Read5.methods.fixed_1?.accuracy, 2)} → 3σ {pct(exp4Read5.methods.three_sigma?.accuracy, 2)}</p>
           </div>
-          <div className="border-t border-[#c9beae] pt-3 text-xs leading-5 text-slate-600">
+          <div className="border-t border-[#e4e7ec] pt-3 text-xs leading-5 text-slate-600">
             <p className="font-bold text-slate-800">읽기 10% — 정확도와 비용의 교환</p>
             <p className="mt-1">
               3σ <b className="num text-rose-900">{pct(exp4Read10.methods.three_sigma?.accuracy, 2)}</b> · 평균{' '}
@@ -905,7 +905,7 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
               고정 1회 {pct(exp4Read10.methods.fixed_1?.accuracy, 2)} → 3σ {pct(exp4Read10.methods.three_sigma?.accuracy, 2)}. 3σ가 더 적게 읽지만 정확도는 조정 적응형보다 낮습니다.
             </p>
           </div>
-          <div className="border-t-2 border-t-[#c1843a] pt-3 text-xs leading-5 text-[#5d4219]">
+          <div className="border-t-2 border-t-[#c27c1e] pt-3 text-xs leading-5 text-[#6b4414]">
             <p className="font-bold">소자 간 5% — 재판정이 듣지 않는 조건</p>
             <p className="mt-1">
               σ_repeat {exp4Device5.sigma_repeat_from_exp3.toFixed(3)} → 3σ 임계값 {exp4Device5.three_sigma_threshold.toFixed(3)}
@@ -917,7 +917,7 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
           </div>
         </div>
 
-        <details className="mt-4 rounded-[2px] border border-[#d5cbbb]">
+        <details className="mt-4 rounded-lg border border-[#e8eaef]">
           <summary className="cursor-pointer px-4 py-3 text-xs font-semibold text-slate-600">
             3σ 재판정 규칙의 한계 {exp4.limitations.length}가지 보기
           </summary>
@@ -935,10 +935,10 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
 
       {/* ================= Final evaluation + data policy + exp5 ================= */}
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
-        <Card className="pt-5 sm:pt-6 xl:col-span-7">
+        <Card className="xl:col-span-7">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
             <div>
-              <h3 className="font-display text-[19px] font-bold leading-[1.4] text-ink-900">최종 평가 — 0% 편차에서 모델 자체의 성능</h3>
+              <h3 className="font-display text-[18px] font-bold leading-[1.4] tracking-[-0.015em] text-ink-900">최종 평가 — 0% 편차에서 모델 자체의 성능</h3>
               <p className="mt-1 text-xs leading-5 text-slate-500">
                 공식 MNIST test 10,000장을 편차 0% 조건에서 평가했습니다. 이 데이터는 학습, 조기 종료, 임계값 조정, 난이도 선정에 사용하지 않았습니다.
               </p>
@@ -947,24 +947,24 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
           </div>
 
           <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <div className="border-t border-[#bfb4a3] pt-3">
+            <div className="border-t border-[#d9dde4] pt-3">
               <p className="text-[11px] font-semibold text-slate-500">일반 float 모델</p>
               <p className="num mt-1.5 text-[28px] font-semibold leading-none text-ink-900">{pct(tm.plain_float_accuracy, 2)}</p>
               <p className="mt-1.5 text-[11px] text-slate-500">연속 가중치 기준</p>
             </div>
-            <div className="border-t-2 border-t-[#b8452c] pt-3">
+            <div className="border-t-2 border-t-[#2553d9] pt-3">
               <p className="text-[11px] font-semibold text-teal-800">기준 멤리스터 (64단계, 0% 편차)</p>
               <p className="num mt-1.5 text-[28px] font-semibold leading-none text-accent-teal">{pct(tm.baseline_memristor_clean_accuracy, 2)}</p>
               <p className="mt-1.5 text-[11px] text-slate-500">양자화 차이 {signedPp(tm.quantization_accuracy_gap_pp)}</p>
             </div>
-            <div className="border-t-2 border-t-[#c1843a] pt-3">
+            <div className="border-t-2 border-t-[#c27c1e] pt-3">
               <p className="text-[11px] font-semibold text-amber-900">편차 고려 학습 멤리스터 (0% 편차)</p>
               <p className="num mt-1.5 text-[28px] font-semibold leading-none text-amber-900">{pct(tm.variation_aware_memristor_clean_accuracy, 2)}</p>
               <p className="mt-1.5 text-[11px] text-slate-500">기준 대비 {signedPp(tm.variation_aware_vs_baseline_clean_gap_pp)}</p>
             </div>
           </div>
 
-          <div className="mt-4 grid gap-2 rounded-[2px] border border-[#c9beae] bg-[#fbf8f1] p-4 text-xs leading-5 text-slate-600">
+          <div className="mt-4 grid gap-2 rounded-lg border border-[#e4e7ec] bg-[#ffffff] p-4 text-xs leading-5 text-slate-600">
             <p>
               <span className="font-semibold text-slate-800">데이터 분리:</span> 학습 {manifest.data.sizes.train.toLocaleString()}장 · 검증{' '}
               {manifest.data.sizes.validation.toLocaleString()}장 · 최종 평가 {manifest.data.sizes.test.toLocaleString()}장 (분리 시드{' '}
@@ -982,21 +982,21 @@ export function ResultsScreen({ experiments, manifest }: ResultsScreenProps) {
           </div>
         </Card>
 
-        <Card className="pt-5 sm:pt-6 xl:col-span-5">
+        <Card className="xl:col-span-5">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <h3 className="font-display text-[19px] font-bold leading-[1.4] text-ink-900">실험 5 — 소자 비선형성은 보류</h3>
+              <h3 className="font-display text-[18px] font-bold leading-[1.4] tracking-[-0.015em] text-ink-900">실험 5 — 소자 비선형성은 보류</h3>
             </div>
             <Badge tone="amber">보류</Badge>
           </div>
 
-          <div className="mt-4 rounded-[2px] border border-[#e0cda9] bg-[#faf4e7] p-4">
+          <div className="mt-4 rounded-lg border border-[#ecd6b4] bg-[#fdf6ea] p-4">
             <p className="text-sm font-bold text-amber-950">검증된 소자 물리 모델이 아직 없습니다</p>
-            <p className="mt-2 text-xs leading-6 text-[#5d4219]">{exp5.note}</p>
-            <p className="mt-2 text-xs leading-6 text-[#5d4219]">
+            <p className="mt-2 text-xs leading-6 text-[#6b4414]">{exp5.note}</p>
+            <p className="mt-2 text-xs leading-6 text-[#6b4414]">
               실험 5의 임시 수치(비선형성 {exp5.provisional_nonlinearity_values.join(' / ')})는 검증되지 않은 값이므로 계산에 사용하지 않았습니다.
             </p>
-            <p className="mt-2 text-[10.5px] text-[#8b571b]">status: {exp5.status}</p>
+            <p className="mt-2 text-[10.5px] text-[#9a5c12]">status: {exp5.status}</p>
           </div>
 
           <div className="mt-4 space-y-2 text-[11px] leading-5 text-slate-500">

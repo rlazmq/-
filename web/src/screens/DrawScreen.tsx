@@ -41,10 +41,10 @@ interface DrawScreenProps {
 
 function SummaryChip({ label, value, tone }: { label: string; value: string; tone: 'teal' | 'amber' | 'slate' | 'blue' }) {
   const border = {
-    teal: 'border-t-[#b8452c]',
-    amber: 'border-t-[#c1843a]',
-    slate: 'border-t-[#bfb4a3]',
-    blue: 'border-t-[#6f8ba8]',
+    teal: 'border-t-[#2553d9]',
+    amber: 'border-t-[#c27c1e]',
+    slate: 'border-t-[#d9dde4]',
+    blue: 'border-t-[#6f97e8]',
   } as const;
   return (
     <div className={cn('border-t-2 pt-2.5', border[tone])}>
@@ -250,10 +250,10 @@ export function DrawScreen({ modelsFile, models, gaugeImages, manifest }: DrawSc
 
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
         {/* Drawing pad */}
-        <Card className="pt-5 sm:pt-6 xl:col-span-5">
+        <Card className="xl:col-span-5">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <h3 className="font-display text-[19px] font-bold leading-[1.4] text-ink-900">손글씨 숫자 그리기</h3>
+              <h3 className="font-display text-[18px] font-bold leading-[1.4] tracking-[-0.015em] text-ink-900">손글씨 숫자 그리기</h3>
             </div>
             <button type="button" onClick={clearCanvas} className="btn-ghost !px-3 !py-1.5 text-xs">
               <Eraser className="h-3.5 w-3.5" aria-hidden /> 지우기
@@ -267,19 +267,19 @@ export function DrawScreen({ modelsFile, models, gaugeImages, manifest }: DrawSc
                 width={CANVAS_SIZE}
                 height={CANVAS_SIZE}
                 aria-label="손글씨 숫자 입력 캔버스. 검은 배경에 흰색으로 숫자를 그리세요."
-                className="relative z-10 aspect-square w-full cursor-crosshair touch-none select-none rounded-[2px] border border-[#3a332c] bg-black"
+                className="relative z-10 aspect-square w-full cursor-crosshair touch-none select-none rounded-lg border border-[#2b2f38] bg-black"
                 onPointerDown={handlePointerDown}
                 onPointerMove={handlePointerMove}
                 onPointerUp={handlePointerUp}
                 onPointerCancel={handlePointerUp}
               />
               <div className="pointer-events-none absolute inset-x-3 top-3 z-20 flex items-center justify-between">
-                <span className="rounded-[2px] bg-black/60 px-2 py-0.5 text-[10.5px] text-white/75">280 × 280 canvas</span>
-                <span className="rounded-[2px] bg-black/60 px-2 py-0.5 text-[10.5px] text-white/75">흰색 · 굵은 획</span>
+                <span className="rounded-lg bg-black/60 px-2 py-0.5 text-[10.5px] text-white/75">280 × 280 canvas</span>
+                <span className="rounded-lg bg-black/60 px-2 py-0.5 text-[10.5px] text-white/75">흰색 · 굵은 획</span>
               </div>
               {!pixels && (
                 <div className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center text-center">
-                  <div className="rounded-[2px] border border-dashed border-white/30 bg-black/45 px-5 py-4">
+                  <div className="rounded-lg border border-dashed border-white/30 bg-black/45 px-5 py-4">
                     <p className="text-sm font-semibold text-white/90">여기에 숫자를 그려 보세요</p>
                     <p className="mt-1 text-[11px] leading-5 text-white/70">0부터 9까지, 굵게 그려도 자동으로 축소됩니다.</p>
                   </div>
@@ -298,7 +298,7 @@ export function DrawScreen({ modelsFile, models, gaugeImages, manifest }: DrawSc
           </div>
 
           {sampleInfo && (
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-y border-[#d5cbbb] py-2 text-[11.5px] text-slate-600">
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-y border-[#e8eaef] py-2 text-[11.5px] text-slate-600">
               <span>
                 불러온 검증 이미지 #{sampleInfo.image_id} · 정답 <b className="text-ink-900">{sampleInfo.true_label}</b> · {DIFFICULTY_LABELS[sampleInfo.difficulty]}
               </span>
@@ -306,7 +306,7 @@ export function DrawScreen({ modelsFile, models, gaugeImages, manifest }: DrawSc
             </div>
           )}
 
-          <div className="mt-4 flex items-center gap-4 border-t border-[#c9beae] pt-4">
+          <div className="mt-4 flex items-center gap-4 border-t border-[#e4e7ec] pt-4">
             <PixelImage pixels={previewPixels} size={72} className="border-slate-300" label="전처리된 28×28 입력 이미지" />
             <div className="min-w-0">
               <p className="text-xs font-bold text-slate-800">전처리된 28×28 입력</p>
@@ -328,7 +328,7 @@ export function DrawScreen({ modelsFile, models, gaugeImages, manifest }: DrawSc
 
         {/* Result */}
         <div className="space-y-5 xl:col-span-7">
-          <Card className="pt-5 sm:pt-6">
+          <Card>
             {!result || !pixels ? (
               <div className="flex min-h-[360px] flex-col items-center justify-center px-2 py-10 text-center">
                 <h3 className="font-display text-[24px] font-bold leading-[1.35] text-ink-900">아직 판정할 그림이 없습니다</h3>
@@ -341,8 +341,8 @@ export function DrawScreen({ modelsFile, models, gaugeImages, manifest }: DrawSc
                     ['02', '읽기', '새 읽기 잡음으로 추론'],
                     ['03', '비교', '다시 읽기로 흔들림 확인'],
                   ].map(([n, t, d]) => (
-                    <div key={n} className="border-t border-[#bfb4a3] pt-2.5">
-                      <span className="num font-display text-[15px] font-bold text-[#9c3924]">{n}</span>
+                    <div key={n} className="border-t border-[#d9dde4] pt-2.5">
+                      <span className="num font-display text-[15px] font-bold text-[#1b44bd]">{n}</span>
                       <p className="mt-1 text-[12.5px] font-semibold text-ink-900">{t}</p>
                       <p className="mt-0.5 text-[11.5px] leading-[1.6] text-slate-500">{d}</p>
                     </div>
@@ -353,7 +353,7 @@ export function DrawScreen({ modelsFile, models, gaugeImages, manifest }: DrawSc
               <div className="">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <h3 className="font-display text-[19px] font-bold leading-[1.4] text-ink-900">이번 읽기의 판정</h3>
+                    <h3 className="font-display text-[18px] font-bold leading-[1.4] tracking-[-0.015em] text-ink-900">이번 읽기의 판정</h3>
                   </div>
                   <div className="flex flex-wrap gap-2">
                     <Badge tone="blue">읽기 #{result.readNo}</Badge>
@@ -363,14 +363,14 @@ export function DrawScreen({ modelsFile, models, gaugeImages, manifest }: DrawSc
                 </div>
 
                 <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-[210px_1fr]">
-                  <div className="flex flex-col items-center justify-center px-2 py-2 text-center lg:border-r lg:border-[#d5cbbb] lg:pr-6">
+                  <div className="flex flex-col items-center justify-center px-2 py-2 text-center lg:border-r lg:border-[#e8eaef] lg:pr-6">
                     <p className="text-[11.5px] font-medium text-slate-500">예측 숫자</p>
                     <p className="num mt-1 font-display text-[82px] font-bold leading-[0.95] text-ink-900">{result.value.top1}</p>
                     <p className="mt-3 text-xs text-slate-500">
                       1등 확률 <span className="num font-semibold text-accent-teal">{pct(result.value.s1, 1)}</span>
                     </p>
                     {plainTop && (
-                      <div className={cn('mt-3 rounded-[2px] border px-2.5 py-1.5 text-[11px]', digitalDiffers ? 'border-[#e0cda9] bg-[#faf4e7] text-[#78501b]' : 'border-[#d5cbbb] text-slate-500')}>
+                      <div className={cn('mt-3 rounded-lg border px-2.5 py-1.5 text-[11px]', digitalDiffers ? 'border-[#ecd6b4] bg-[#fdf6ea] text-[#7f4d12]' : 'border-[#e8eaef] text-slate-500')}>
                         디지털 float 기준 <b className="num">{plainTop.top1}</b>
                         {digitalDiffers ? ' · 판정이 다릅니다' : ' · 판정 일치'}
                       </div>
@@ -385,10 +385,10 @@ export function DrawScreen({ modelsFile, models, gaugeImages, manifest }: DrawSc
                       <SummaryChip label="2등 점수" value={pct(result.value.s2, 2)} tone="slate" />
                     </div>
 
-                    <div className="mt-4 rounded-[2px] border border-[#e3c6bc] bg-[#fbf2ed] px-4 py-3">
+                    <div className="mt-4 rounded-lg border border-[#cdd8f2] bg-[#eef3fc] px-4 py-3">
                       <div className="flex flex-wrap items-baseline justify-between gap-2">
-                        <span className="text-xs font-semibold text-[#6f3023]">판정 여유 = 1등 점수 − 2등 점수</span>
-                        <span className="num font-display text-[24px] font-bold leading-none text-[#6f3023]">{result.value.margin.toFixed(4)}</span>
+                        <span className="text-xs font-semibold text-[#1b3fa8]">판정 여유 = 1등 점수 − 2등 점수</span>
+                        <span className="num font-display text-[24px] font-bold leading-none text-[#1b3fa8]">{result.value.margin.toFixed(4)}</span>
                       </div>
                       <p className="mt-1 text-[11.5px] text-slate-600">
                         {result.value.s1.toFixed(4)} − {result.value.s2.toFixed(4)} = {result.value.margin.toFixed(4)}
@@ -403,15 +403,15 @@ export function DrawScreen({ modelsFile, models, gaugeImages, manifest }: DrawSc
                           <div key={digit} className="flex items-center gap-2.5">
                             <span
                               className={cn(
-                                'num flex h-6 w-6 items-center justify-center rounded-[1px] text-[11px] font-semibold',
-                                isTop1 ? 'bg-accent-teal text-[#fbf8f1]' : isTop2 ? 'bg-[#f3e5cc] text-[#604018]' : 'bg-[#f1ebe1] text-slate-500',
+                                'num flex h-6 w-6 items-center justify-center rounded-md text-[11px] font-semibold',
+                                isTop1 ? 'bg-accent-teal text-[#ffffff]' : isTop2 ? 'bg-[#f8ecd8] text-[#6b4414]' : 'bg-[#f0f1f4] text-slate-500',
                               )}
                             >
                               {digit}
                             </span>
-                            <div className="h-2.5 flex-1 overflow-hidden rounded-[1px] bg-slate-100">
+                            <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-slate-100">
                               <div
-                                className={cn('h-full rounded-[1px] transition-all duration-200', isTop1 ? 'bg-accent-teal' : isTop2 ? 'bg-amber-400' : 'bg-slate-300')}
+                                className={cn('h-full rounded-full transition-all duration-200', isTop1 ? 'bg-accent-teal' : isTop2 ? 'bg-amber-400' : 'bg-slate-300')}
                                 style={{ width: `${Math.max(prob * 100, prob > 0 ? 1 : 0)}%` }}
                               />
                             </div>
@@ -426,7 +426,7 @@ export function DrawScreen({ modelsFile, models, gaugeImages, manifest }: DrawSc
                 </div>
 
                 {/* Read history */}
-                <div className="mt-5 border-t border-[#c9beae] pt-4">
+                <div className="mt-5 border-t border-[#e4e7ec] pt-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
                       <p className="font-display text-[16px] font-bold text-ink-900">읽기 이력</p>
@@ -447,19 +447,19 @@ export function DrawScreen({ modelsFile, models, gaugeImages, manifest }: DrawSc
                         <div
                           key={h.readNo}
                           className={cn(
-                            'min-w-[68px] rounded-[2px] border px-2.5 py-2 text-center',
-                            unstable ? 'border-[#d4ae74] bg-[#faf3e6]' : 'border-[#ddd4c6] bg-transparent',
+                            'min-w-[68px] rounded-lg border px-2.5 py-2 text-center',
+                            unstable ? 'border-[#dfb878] bg-[#fdf6ea]' : 'border-[#eceef2] bg-transparent',
                           )}
                         >
                           <p className="num text-[10.5px] text-slate-500">#{h.readNo}</p>
-                          <p className={cn('num text-lg font-semibold leading-tight', unstable ? 'text-[#78501b]' : 'text-ink-900')}>{h.digit}</p>
+                          <p className={cn('num text-lg font-semibold leading-tight', unstable ? 'text-[#7f4d12]' : 'text-ink-900')}>{h.digit}</p>
                           <p className="num text-[10.5px] text-slate-500">m {h.margin.toFixed(3)}</p>
                         </div>
                       );
                     })}
                   </div>
                   {history.length > 1 && history.some((h) => h.digit !== history[0].digit) && (
-                    <p className="mt-2.5 text-[11.5px] font-medium text-[#78501b]">
+                    <p className="mt-2.5 text-[11.5px] font-medium text-[#7f4d12]">
                       같은 입력인데 판정이 바뀌었습니다. 이것이 읽기 편차에 의한 판정 흔들림입니다.
                     </p>
                   )}
@@ -471,16 +471,16 @@ export function DrawScreen({ modelsFile, models, gaugeImages, manifest }: DrawSc
       </div>
 
       {/* Controls */}
-      <Card className="pt-5 sm:pt-6">
+      <Card>
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h3 className="font-display text-[19px] font-bold leading-[1.4] text-ink-900">칩과 편차 조건 바꾸기</h3>
+            <h3 className="font-display text-[18px] font-bold leading-[1.4] tracking-[-0.015em] text-ink-900">칩과 편차 조건 바꾸기</h3>
             <p className="mt-1 text-sm leading-6 text-slate-500">
               편차 크기는 전도도에 곱하는 상대 표준편차 ε의 표준편차(%)입니다. 전도도 범위 1.4–3.5 mS에 대한 %가 아닙니다.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <div className="inline-flex items-center gap-1 border-b border-[#c9beae]" role="tablist" aria-label="모델 선택">
+            <div className="inline-flex items-center gap-1 border-b border-[#e4e7ec]" role="tablist" aria-label="모델 선택">
               {(
                 [
                   ['baseline', '기준 모델'],
@@ -512,13 +512,13 @@ export function DrawScreen({ modelsFile, models, gaugeImages, manifest }: DrawSc
 
         <div className="mt-5 grid grid-cols-1 gap-x-6 gap-y-7 lg:grid-cols-3">
           {/* Read noise */}
-          <div className="border-t border-[#bfb4a3] pt-4">
+          <div className="border-t border-[#d9dde4] pt-4">
             <div className="flex items-center justify-between gap-2">
               <div>
                 <p className="font-display text-[16px] font-bold text-ink-900">{MODE_LABELS.read}</p>
                 <p className="text-[11px] text-slate-500">읽을 때마다 새로 생기는 잡음</p>
               </div>
-              <span className="num font-display text-[22px] font-bold leading-none text-[#9c3924]">{readPct}%</span>
+              <span className="num font-display text-[22px] font-bold leading-none text-[#1b44bd]">{readPct}%</span>
             </div>
             <input
               type="range"
@@ -532,7 +532,7 @@ export function DrawScreen({ modelsFile, models, gaugeImages, manifest }: DrawSc
             />
             <div className="num mt-2 flex justify-between text-[10.5px] text-slate-500">
               {levels.map((l) => (
-                <span key={l} className={cn(readPct === l && 'font-semibold text-[#9c3924]')}>
+                <span key={l} className={cn(readPct === l && 'font-semibold text-[#1b44bd]')}>
                   {l}
                 </span>
               ))}
@@ -541,13 +541,13 @@ export function DrawScreen({ modelsFile, models, gaugeImages, manifest }: DrawSc
           </div>
 
           {/* Device noise */}
-          <div className="border-t border-[#bfb4a3] pt-4">
+          <div className="border-t border-[#d9dde4] pt-4">
             <div className="flex items-center justify-between gap-2">
               <div>
                 <p className="font-display text-[16px] font-bold text-ink-900">{MODE_LABELS.device}</p>
                 <p className="text-[11px] text-slate-500">칩을 만들 때 한 번 고정되는 잡음</p>
               </div>
-              <span className="num font-display text-[22px] font-bold leading-none text-[#8b571b]">{devicePct}%</span>
+              <span className="num font-display text-[22px] font-bold leading-none text-[#9a5c12]">{devicePct}%</span>
             </div>
             <input
               type="range"
@@ -561,7 +561,7 @@ export function DrawScreen({ modelsFile, models, gaugeImages, manifest }: DrawSc
             />
             <div className="num mt-2 flex justify-between text-[10.5px] text-slate-500">
               {levels.map((l) => (
-                <span key={l} className={cn(devicePct === l && 'font-semibold text-[#8b571b]')}>
+                <span key={l} className={cn(devicePct === l && 'font-semibold text-[#9a5c12]')}>
                   {l}
                 </span>
               ))}
@@ -570,27 +570,27 @@ export function DrawScreen({ modelsFile, models, gaugeImages, manifest }: DrawSc
           </div>
 
           {/* Chip state */}
-          <div className="border-t border-[#bfb4a3] pt-4">
+          <div className="border-t border-[#d9dde4] pt-4">
             <div className="flex items-center justify-between gap-2">
               <p className="font-display text-[16px] font-bold text-ink-900">현재 가상 칩</p>
-              <span className="rounded-[2px] bg-[#ebe4d8] px-1.5 py-0.5 text-[10.5px] text-slate-600">seed {chipSeed.toString(16).toUpperCase().slice(0, 8)}</span>
+              <span className="rounded-lg bg-[#f0f1f4] px-1.5 py-0.5 text-[10.5px] text-slate-600">seed {chipSeed.toString(16).toUpperCase().slice(0, 8)}</span>
             </div>
             <div className="mt-4 grid grid-cols-2 gap-x-4 gap-y-4">
-              <div className="border-t border-[#cfc4b4] pt-2.5">
+              <div className="border-t border-[#e4e7ec] pt-2.5">
                 <p className="text-[11px] text-slate-500">고정 전도도 오프셋 SD</p>
                 <p className="num mt-1 font-display text-[16px] font-bold text-ink-900">{chip.realizedOffsetSdPct.toFixed(2)}%</p>
               </div>
-              <div className="border-t border-[#cfc4b4] pt-2.5">
+              <div className="border-t border-[#e4e7ec] pt-2.5">
                 <p className="text-[11px] text-slate-500">칩 생성 클리핑</p>
                 <p className="num mt-1 font-display text-[16px] font-bold text-ink-900">
                   {chip.clippedCells.toLocaleString()} <span className="text-[10.5px] font-normal text-slate-500">/ {chip.totalCells.toLocaleString()} 셀</span>
                 </p>
               </div>
-              <div className="border-t border-[#cfc4b4] pt-2.5">
+              <div className="border-t border-[#e4e7ec] pt-2.5">
                 <p className="text-[11px] text-slate-500">읽기 1회 기대 클리핑</p>
                 <p className="num mt-1 font-display text-[16px] font-bold text-ink-900">{session.expectedReadClippedCells.toFixed(1)} 셀</p>
               </div>
-              <div className="border-t border-[#cfc4b4] pt-2.5">
+              <div className="border-t border-[#e4e7ec] pt-2.5">
                 <p className="text-[11px] text-slate-500">이번 읽기 판정 여유</p>
                 <p className="num mt-1 font-display text-[16px] font-bold text-ink-900">{result ? result.value.margin.toFixed(4) : '—'}</p>
               </div>

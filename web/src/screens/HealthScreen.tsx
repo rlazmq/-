@@ -55,10 +55,10 @@ interface BlindGuess {
 }
 
 const VARIANCE_COLORS = {
-  image: '#a89a86',
-  chip: '#c1843a',
-  interaction: '#6f8ba8',
-  repeat: '#6f9273',
+  image: '#9aa3b2',
+  chip: '#c27c1e',
+  interaction: '#6f97e8',
+  repeat: '#3d8f6e',
 } as const;
 
 const FEATURE_LABELS: Record<string, string> = {
@@ -97,7 +97,7 @@ function fmtKappa(value: number | null | undefined): string {
 
 function MetricPill({ label, value }: { label: string; value: string }) {
   return (
-    <div className="border-t border-[#cfc4b4] pt-2">
+    <div className="border-t border-[#e4e7ec] pt-2">
       <p className="text-[11px] font-medium leading-[1.5] text-slate-500">{label}</p>
       <p className="num mt-0.5 font-display text-[16px] font-bold leading-tight text-ink-900">{value}</p>
     </div>
@@ -118,7 +118,7 @@ function KappaCard({
   detail: string;
 }) {
   return (
-    <div className="border-t border-[#bfb4a3] pt-3">
+    <div className="border-t border-[#d9dde4] pt-3">
       <p className="text-[12.5px] font-semibold text-ink-900">{title}</p>
       <p className="mt-0.5 min-h-[32px] text-[11.5px] leading-[1.55] text-slate-500">{subtitle}</p>
       <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2">
@@ -161,10 +161,10 @@ function BlindCasePanel({
   return (
     <div className="mt-5 grid grid-cols-1 gap-5 xl:grid-cols-12">
       {/* Diagnostic data */}
-      <div className="rounded-[2px] border border-[#d5cbbb] bg-[#faf6ef] p-4 sm:p-5 xl:col-span-7">
+      <div className="rounded-lg border border-[#e8eaef] bg-[#f7f8fa] p-4 sm:p-5 xl:col-span-7">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h4 className="font-display text-[15.5px] font-bold leading-[1.45] text-ink-900">세트 {blindCase.case_id} 진단 자료 (30장 × 10칩 × 5회)</h4>
+            <h4 className="font-display text-[15px] font-bold leading-[1.45] tracking-[-0.01em] text-ink-900">세트 {blindCase.case_id} 진단 자료 (30장 × 10칩 × 5회)</h4>
           </div>
           <Badge tone="slate">정답 비공개</Badge>
         </div>
@@ -183,7 +183,7 @@ function BlindCasePanel({
 
         <div className="mt-4">
           <p className="mb-1.5 text-[11px] font-semibold text-slate-500">분산 기여 (%)</p>
-          <div className="flex h-3 w-full overflow-hidden rounded-[1px] bg-slate-100">
+          <div className="flex h-3 w-full overflow-hidden rounded-full bg-slate-100">
             {[
               { v: pImage, c: VARIANCE_COLORS.image, label: '사진 간' },
               { v: pChip, c: VARIANCE_COLORS.chip, label: '칩 간' },
@@ -200,18 +200,18 @@ function BlindCasePanel({
             )}
           </div>
           <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-slate-500">
-            <span><span className="mr-1 inline-block h-2 w-2 rounded-[1px] bg-[#a89a86]" />사진 {pImage.toFixed(1)}%</span>
-            <span><span className="mr-1 inline-block h-2 w-2 rounded-sm bg-[#c1843a]" />칩 {pChip.toFixed(1)}%</span>
-            <span><span className="mr-1 inline-block h-2 w-2 rounded-sm bg-[#6f8ba8]" />상호작용 {pInter.toFixed(1)}%</span>
-            <span><span className="mr-1 inline-block h-2 w-2 rounded-sm bg-[#6f9273]" />반복 {pRepeat.toFixed(1)}%</span>
+            <span><span className="mr-1 inline-block h-2 w-2 rounded-[1px] bg-[#9aa3b2]" />사진 {pImage.toFixed(1)}%</span>
+            <span><span className="mr-1 inline-block h-2 w-2 rounded-sm bg-[#c27c1e]" />칩 {pChip.toFixed(1)}%</span>
+            <span><span className="mr-1 inline-block h-2 w-2 rounded-sm bg-[#6f97e8]" />상호작용 {pInter.toFixed(1)}%</span>
+            <span><span className="mr-1 inline-block h-2 w-2 rounded-sm bg-[#3d8f6e]" />반복 {pRepeat.toFixed(1)}%</span>
           </div>
         </div>
 
-        <div className="mt-5 border-t border-[#cfc4b4] pt-3.5">
+        <div className="mt-5 border-t border-[#e4e7ec] pt-3.5">
           <p className="mb-2 text-[11px] font-semibold text-slate-500">자동 분류기 입력 특징</p>
           <div className="flex flex-wrap gap-2">
             {blindCase.diagnostic_features.feature_names.map((name, i) => (
-              <span key={name} className="rounded-[2px] border border-[#cfc4b4] bg-transparent px-2 py-0.5 text-[11px] text-slate-600">
+              <span key={name} className="rounded-lg border border-[#e4e7ec] bg-transparent px-2 py-0.5 text-[11px] text-slate-600">
                 {FEATURE_LABELS[name] ?? name} = {blindCase.diagnostic_features.values[i].toFixed(3)}
               </span>
             ))}
@@ -222,7 +222,7 @@ function BlindCasePanel({
           <summary className="cursor-pointer font-semibold text-slate-600">난이도별 요약 보기</summary>
           <div className="mt-2 grid grid-cols-1 gap-1.5 sm:grid-cols-3">
             {difficultyOrder.map((diff) => (
-              <div key={diff} className="border-t border-[#cfc4b4] px-0.5 pt-2">
+              <div key={diff} className="border-t border-[#e4e7ec] px-0.5 pt-2">
                 <p className="font-semibold text-slate-700">{DIFFICULTY_LABELS[diff]}</p>
                 <p className="mt-1">다수결 정확도 {pct(d.difficulty_breakdown[diff].majority_accuracy, 1)}</p>
                 <p>반복 뒤집힘 {pct(d.difficulty_breakdown[diff].flip_rate_within_chip, 1)}</p>
@@ -234,8 +234,8 @@ function BlindCasePanel({
       </div>
 
       {/* Guess panel */}
-      <div className="border-t-2 border-t-[#231f1b] pt-4 xl:col-span-5">
-        <h4 className="font-display text-[15.5px] font-bold leading-[1.45] text-ink-900">이 세트의 편차, 무엇이 얼마나 클까요?</h4>
+      <div className="border-t border-[#e4e7ec] pt-5 xl:col-span-5 xl:border-l xl:border-t-0 xl:border-l-[#e4e7ec] xl:pl-6 xl:pt-0">
+        <h4 className="font-display text-[15px] font-bold leading-[1.45] tracking-[-0.01em] text-ink-900">이 세트의 편차, 무엇이 얼마나 클까요?</h4>
         <p className="mt-1.5 text-[11px] leading-5 text-slate-500">
           왼쪽 진단 자료만 보고 편차 종류와 상대 크기를 고르세요. 제출하면 정답과 자동 분류기 예측이 함께 공개됩니다.
         </p>
@@ -250,8 +250,8 @@ function BlindCasePanel({
                 disabled={revealed}
                 onClick={() => onDraftMode(m)}
                 className={cn(
-                  'rounded-[3px] border px-2 py-2.5 text-xs font-semibold transition disabled:cursor-not-allowed',
-                  draftMode === m ? 'border-accent-teal bg-accent-teal text-[#fbf8f1] disabled:opacity-100' : 'border-[#c9beae] bg-transparent text-slate-600 hover:border-[#8a7e6f] hover:bg-[#ebe4d8] hover:text-ink-900 disabled:opacity-50',
+                  'rounded-lg border px-2 py-2.5 text-xs font-semibold transition disabled:cursor-not-allowed',
+                  draftMode === m ? 'border-accent-teal bg-accent-teal text-[#ffffff] disabled:opacity-100' : 'border-[#e4e7ec] bg-transparent text-slate-600 hover:border-[#8b93a1] hover:bg-[#f0f1f4] hover:text-ink-900 disabled:opacity-50',
                 )}
               >
                 {BLIND_MODE_LABELS[m]}
@@ -270,8 +270,8 @@ function BlindCasePanel({
                 disabled={revealed}
                 onClick={() => onDraftSize(s)}
                 className={cn(
-                  'rounded-[3px] border px-2 py-2.5 text-[11.5px] font-semibold transition disabled:cursor-not-allowed',
-                  draftSize === s ? 'border-accent-teal bg-accent-teal text-[#fbf8f1] disabled:opacity-100' : 'border-[#c9beae] bg-transparent text-slate-600 hover:border-[#8a7e6f] hover:bg-[#ebe4d8] hover:text-ink-900 disabled:opacity-50',
+                  'rounded-lg border px-2 py-2.5 text-[11.5px] font-semibold transition disabled:cursor-not-allowed',
+                  draftSize === s ? 'border-accent-teal bg-accent-teal text-[#ffffff] disabled:opacity-100' : 'border-[#e4e7ec] bg-transparent text-slate-600 hover:border-[#8b93a1] hover:bg-[#f0f1f4] hover:text-ink-900 disabled:opacity-50',
                 )}
               >
                 {RELATIVE_SIZE_LABELS[s]}
@@ -294,10 +294,10 @@ function BlindCasePanel({
           <div className="mt-5 space-y-3 ">
             <div
               className={cn(
-                'rounded-[2px] border px-3.5 py-3',
+                'rounded-lg border px-3.5 py-3',
                 guess && guess.mode === blindCase.true_mode && guess.size === blindCase.true_relative_size
-                  ? 'border-[#c6d3c1] bg-[#f1f4ee]'
-                  : 'border-[#e0cda9] bg-[#faf4e7]',
+                  ? 'border-[#c2dfcf] bg-[#eef7f1]'
+                  : 'border-[#ecd6b4] bg-[#fdf6ea]',
               )}
             >
               <div className="flex items-center justify-between gap-2">
@@ -500,10 +500,10 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
 
       {/* Variance decomposition + Gauge shares */}
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
-        <Card className="pt-5 sm:pt-6 xl:col-span-7">
+        <Card className="xl:col-span-7">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
             <div>
-              <h3 className="font-display text-[19px] font-bold leading-[1.4] text-ink-900">판정 여유의 분산을 네 성분으로 나누기</h3>
+              <h3 className="font-display text-[18px] font-bold leading-[1.4] tracking-[-0.015em] text-ink-900">판정 여유의 분산을 네 성분으로 나누기</h3>
               <p className="mt-1 text-xs leading-5 text-slate-500">
                 관측값 = 판정 여유(소프트맥스 1등 − 2등). 균형 이원 확률효과 ANOVA, 음의 분산 추정은 0으로 절단합니다.
               </p>
@@ -511,7 +511,7 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
             <Badge tone="slate">{condition.condition_id}</Badge>
           </div>
 
-          <div className="mt-5 flex h-6 w-full overflow-hidden rounded-[1px] bg-slate-100">
+          <div className="mt-5 flex h-6 w-full overflow-hidden rounded-full bg-slate-100">
             {varianceRows.map((row) =>
               row.share > 0 ? (
                 <div
@@ -532,7 +532,7 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
             ))}
           </div>
 
-          <div className="mt-5 overflow-x-auto rounded-[2px] border border-[#c9beae]">
+          <div className="mt-5 overflow-x-auto rounded-lg border border-[#e4e7ec]">
             <table className="w-full min-w-[620px] text-left text-xs">
               <thead className="bg-slate-50 text-[10.5px] text-slate-600">
                 <tr>
@@ -550,7 +550,7 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
                       <span className="flex items-center gap-2 font-semibold text-slate-800">
                         <span className="h-2 w-2 rounded-[1px]" style={{ backgroundColor: row.color }} />
                         {row.label}
-                        {row.inGauge && <span className="rounded-[2px] bg-[#ebe4d8] px-1.5 py-0.5 text-[10.5px] font-semibold text-slate-600">Gauge</span>}
+                        {row.inGauge && <span className="rounded-lg bg-[#f0f1f4] px-1.5 py-0.5 text-[10.5px] font-semibold text-slate-600">Gauge</span>}
                       </span>
                     </td>
                     <td className="num px-3.5 py-2.5 text-right text-slate-600">
@@ -593,7 +593,7 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
               <b className="num text-slate-700">{pct(jm.pooled_chip_majority_accuracy, 1)}</b>
             </span>
             {condition.negative_raw_estimates.length > 0 ? (
-              <span className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#e0cda9] bg-[#faf4e7] px-2.5 py-1 font-medium text-[#78501b]">
+              <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#ecd6b4] bg-[#fdf6ea] px-2.5 py-1 font-medium text-[#7f4d12]">
                 <AlertTriangle className="h-3.5 w-3.5" aria-hidden />
                 음의 추정을 0으로 절단: {condition.negative_raw_estimates.join(', ')}
               </span>
@@ -603,10 +603,10 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
           </div>
         </Card>
 
-        <Card className="pt-5 sm:pt-6 xl:col-span-5">
+        <Card className="xl:col-span-5">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <h3 className="font-display text-[19px] font-bold leading-[1.4] text-ink-900">Gauge 변동은 어디서 오는가</h3>
+              <h3 className="font-display text-[18px] font-bold leading-[1.4] tracking-[-0.015em] text-ink-900">Gauge 변동은 어디서 오는가</h3>
               <p className="mt-1 text-xs leading-5 text-slate-500">
                 Gauge 안에서 각 성분이 차지하는 비중입니다. 칩 관련 = 칩 간 + 칩×사진 상호작용.
               </p>
@@ -615,7 +615,7 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
           </div>
 
           <div className="mt-5">
-            <div className="flex h-4 w-full overflow-hidden rounded-[1px] bg-slate-100">
+            <div className="flex h-4 w-full overflow-hidden rounded-full bg-slate-100">
               {gaugeShares.map((s) =>
                 s.share > 0 ? (
                   <div
@@ -638,19 +638,19 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
                     </span>
                     <span className="num font-semibold text-ink-900">{pct(s.share, 1)}</span>
                   </div>
-                  <div className="mt-1.5 h-2 overflow-hidden rounded-[1px] bg-slate-100">
-                    <div className="h-full rounded-[1px]" style={{ width: `${s.share * 100}%`, backgroundColor: s.color }} />
+                  <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-slate-100">
+                    <div className="h-full rounded-full" style={{ width: `${s.share * 100}%`, backgroundColor: s.color }} />
                   </div>
                 </div>
               ))}
-              <div className="flex items-center justify-between gap-2 border-t border-[#bfb4a3] pt-2.5 text-xs">
+              <div className="flex items-center justify-between gap-2 border-t border-[#d9dde4] pt-2.5 text-xs">
                 <span className="font-semibold text-slate-700">칩 관련 합계 (칩 + 상호작용)</span>
                 <span className="num font-semibold text-ink-900">{pct(condition.shares_of_gauge.chip_related, 1)}</span>
               </div>
             </div>
           </div>
 
-          <div className="mt-5 rounded-[2px] border border-[#d5cbbb] bg-[#faf6ef] p-4">
+          <div className="mt-5 rounded-lg border border-[#e8eaef] bg-[#f7f8fa] p-4">
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-bold text-slate-800">자동 진단</span>
               <span className="text-[10.5px] text-slate-500">{rec.diagnosis}</span>
@@ -658,15 +658,15 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
             <p className="mt-1.5 text-sm font-semibold leading-6 text-ink-900">{rec.diagnosis_summary_ko}</p>
             <p className="mt-1.5 text-xs leading-5 text-slate-600">{rec.rationale_ko}</p>
             <div className="mt-3 grid grid-cols-3 gap-2 text-center">
-              <div className="border-t border-[#cfc4b4] px-1 pt-2 text-center">
+              <div className="border-t border-[#e4e7ec] px-1 pt-2 text-center">
                 <p className="text-[10.5px] text-slate-500">무시 기준</p>
                 <p className="num mt-0.5 text-xs font-semibold text-slate-700">&lt; {rec.thresholds_used.gauge_pct_significance}%</p>
               </div>
-              <div className="border-t border-[#cfc4b4] px-1 pt-2 text-center">
+              <div className="border-t border-[#e4e7ec] px-1 pt-2 text-center">
                 <p className="text-[10.5px] text-slate-500">우세 기준</p>
                 <p className="num mt-0.5 text-xs font-semibold text-slate-700">≥ {pct(rec.thresholds_used.dominant_share, 0)}</p>
               </div>
-              <div className="border-t border-[#cfc4b4] px-1 pt-2 text-center">
+              <div className="border-t border-[#e4e7ec] px-1 pt-2 text-center">
                 <p className="text-[10.5px] text-slate-500">혼합 기준</p>
                 <p className="num mt-0.5 text-xs font-semibold text-slate-700">둘 다 ≥ {pct(rec.thresholds_used.mixed_share, 0)}</p>
               </div>
@@ -686,10 +686,10 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
       </div>
 
       {/* Kappa */}
-      <Card className="pt-5 sm:pt-6">
+      <Card>
         <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <h3 className="font-display text-[19px] font-bold leading-[1.4] text-ink-900">판정 일치도 — Cohen&apos;s κ · Fleiss&apos; κ</h3>
+            <h3 className="font-display text-[18px] font-bold leading-[1.4] tracking-[-0.015em] text-ink-900">판정 일치도 — Cohen&apos;s κ · Fleiss&apos; κ</h3>
             <p className="mt-1 text-xs leading-5 text-slate-500">
               우연히 일치할 수 있는 부분을 보정한 일치도입니다. 1에 가까울수록 일치, 0은 우연 수준, 음수는 우연보다 나쁜 일치입니다.
             </p>
@@ -745,7 +745,7 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
           />
         </div>
 
-        <div className="mt-4 rounded-[2px] border border-[#d5cbbb] bg-[#f7f3ec] p-4">
+        <div className="mt-4 rounded-lg border border-[#e8eaef] bg-[#f7f8fa] p-4">
           <p className="mb-1.5 flex items-center gap-1.5 text-xs font-bold text-slate-700">
             <AlertTriangle className="h-3.5 w-3.5 text-slate-500" aria-hidden /> κ 해석 시 주의
           </p>
@@ -761,10 +761,10 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
       </Card>
 
       {/* Recommendation */}
-      <Card className="pt-5 sm:pt-6">
+      <Card>
         <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <h3 className="font-display text-[19px] font-bold leading-[1.4] text-ink-900">진단에 따른 대응 권고</h3>
+            <h3 className="font-display text-[18px] font-bold leading-[1.4] tracking-[-0.015em] text-ink-900">진단에 따른 대응 권고</h3>
             <p className="mt-1 text-xs leading-5 text-slate-500">
               성분 비율 기반 진단과 같은 조건의 실험 2 실제 비교를 함께 제시합니다. 근거가 약하면 1차 권고를 무조건 채택하지 않습니다.
             </p>
@@ -773,7 +773,7 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
         </div>
 
         <div className="mt-5 grid grid-cols-1 gap-5 xl:grid-cols-12">
-          <div className="border-t border-[#c9beae] pt-4 xl:col-span-5">
+          <div className="border-t border-[#e4e7ec] pt-4 xl:col-span-5">
             <div className="flex items-start justify-between gap-3">
               <div>
                 <p className="text-[11px] font-semibold text-slate-500">진단 요약</p>
@@ -783,7 +783,7 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
             </div>
             <p className="mt-2.5 text-xs leading-6 text-slate-600">{rec.rationale_ko}</p>
 
-            <div className="mt-4 rounded-[2px] border border-[#d5cbbb] bg-[#f7f3ec] p-4">
+            <div className="mt-4 rounded-lg border border-[#e8eaef] bg-[#f7f8fa] p-4">
               <p className="text-[11px] font-semibold text-slate-500">1차 권고 전략</p>
               <p className="mt-1.5 text-xl font-bold text-ink-900">{strategy(rec.recommended_primary)}</p>
               <p className="mt-1 text-[10.5px] text-slate-500">{rec.recommended_primary}</p>
@@ -804,11 +804,11 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
             </div>
 
             <div className="mt-3 grid grid-cols-2 gap-2 text-[11px]">
-              <div className="border-t border-[#cfc4b4] px-0.5 pt-2">
+              <div className="border-t border-[#e4e7ec] px-0.5 pt-2">
                 <p className="text-slate-500">Gauge 분산 기여 (전체)</p>
                 <p className="num mt-0.5 font-display text-[16px] font-bold text-ink-900">{rec.gauge_pct_of_total.toFixed(1)}%</p>
               </div>
-              <div className="border-t border-[#cfc4b4] px-0.5 pt-2">
+              <div className="border-t border-[#e4e7ec] px-0.5 pt-2">
                 <p className="text-slate-500">Gauge 안 반복 비중</p>
                 <p className="num mt-0.5 font-display text-[16px] font-bold text-ink-900">{pct(rec.shares_of_gauge.repeat, 1)}</p>
               </div>
@@ -819,7 +819,7 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
                 <p className="text-[11px] font-semibold text-slate-500">실험 2 같은 조건 근거</p>
-                <h4 className="font-display text-[15.5px] font-bold leading-[1.45] text-ink-900">실제 판정 시뮬레이션 비교 {rec.evidence_condition ? `(${rec.evidence_condition})` : ''}</h4>
+                <h4 className="font-display text-[15px] font-bold leading-[1.45] tracking-[-0.01em] text-ink-900">실제 판정 시뮬레이션 비교 {rec.evidence_condition ? `(${rec.evidence_condition})` : ''}</h4>
               </div>
               {rec.evidence_supports_primary === null ? (
                 <Badge tone="slate"><Target className="h-3 w-3" /> 비교 대상 없음</Badge>
@@ -832,7 +832,7 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
 
             {rec.evidence.length > 0 ? (
               <>
-                <div className="mt-3 overflow-x-auto rounded-[2px] border border-[#c9beae]">
+                <div className="mt-3 overflow-x-auto rounded-lg border border-[#e4e7ec]">
                   <table className="w-full min-w-[620px] text-left text-xs">
                     <thead className="bg-slate-50 text-[10.5px] text-slate-600">
                       <tr>
@@ -882,13 +882,13 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
                 </p>
               </>
             ) : (
-              <div className="mt-3 rounded-[2px] border border-dashed border-[#c9beae] px-4 py-6 text-center">
+              <div className="mt-3 rounded-lg border border-dashed border-[#e4e7ec] px-4 py-6 text-center">
                 <p className="text-sm font-semibold text-slate-700">추가 해결책 비교가 필요하지 않은 조건입니다</p>
                 <p className="mx-auto mt-1.5 max-w-md text-xs leading-5 text-slate-500">{rec.evidence_note_ko}</p>
               </div>
             )}
 
-            <div className="mt-4 rounded-[2px] border border-[#d5cbbb] p-3.5 text-[11px] leading-5 text-slate-500">
+            <div className="mt-4 rounded-lg border border-[#e8eaef] p-3.5 text-[11px] leading-5 text-slate-500">
               <p><span className="font-semibold text-slate-700">채택 규칙:</span> {rec.adoption_rule_ko}</p>
               <p className="mt-1"><span className="font-semibold text-slate-700">면책:</span> {rec.disclaimer_ko}</p>
             </div>
@@ -897,17 +897,17 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
       </Card>
 
       {/* Difficulty breakdown */}
-      <Card className="pt-5 sm:pt-6">
+      <Card>
         <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <h3 className="font-display text-[19px] font-bold leading-[1.4] text-ink-900">난이도별 판정 안정성</h3>
+            <h3 className="font-display text-[18px] font-bold leading-[1.4] tracking-[-0.015em] text-ink-900">난이도별 판정 안정성</h3>
             <p className="mt-1 text-xs leading-5 text-slate-500">
               기준 모델의 clean 판정 여유 순으로 나눈 검증 이미지 30장(난이도별 10장)입니다. 어려운 이미지에서 어떤 지표가 무너지는지 봅니다.
             </p>
           </div>
           <Badge tone="slate">난이도별 10장</Badge>
         </div>
-        <div className="mt-4 overflow-x-auto rounded-[2px] border border-[#c9beae]">
+        <div className="mt-4 overflow-x-auto rounded-lg border border-[#e4e7ec]">
           <table className="w-full min-w-[760px] text-left text-xs">
             <thead className="bg-slate-50 text-[10.5px] text-slate-600">
               <tr>
@@ -950,10 +950,10 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
       </Card>
 
       {/* Blind practice */}
-      <Card className="pt-5 sm:pt-6">
+      <Card>
         <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <h3 className="font-display text-[19px] font-bold leading-[1.4] text-ink-900">블라인드 진단 연습 — 진단 자료만 보고 맞혀 보기</h3>
+            <h3 className="font-display text-[18px] font-bold leading-[1.4] tracking-[-0.015em] text-ink-900">블라인드 진단 연습 — 진단 자료만 보고 맞혀 보기</h3>
             <p className="mt-1 max-w-3xl text-xs leading-5 text-slate-500">
               숨겨진 조건 5세트의 진단 지표만 보고 편차 종류와 상대 크기를 추정합니다. 실제 답과 자동 분류기 예측은 제출 후에 공개됩니다.
             </p>
@@ -980,17 +980,17 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
                 type="button"
                 onClick={() => selectBlindCase(idx)}
                 className={cn(
-                  'inline-flex items-center gap-2 rounded-[3px] border px-3.5 py-2 text-xs font-semibold transition',
+                  'inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-semibold transition',
                   active
-                    ? 'border-accent-teal bg-accent-teal text-[#fbf8f1]'
-                    : 'border-[#c9beae] bg-transparent text-slate-600 hover:bg-[#ebe4d8] hover:text-ink-900',
+                    ? 'border-accent-teal bg-accent-teal text-[#ffffff]'
+                    : 'border-[#e4e7ec] bg-transparent text-slate-600 hover:bg-[#f0f1f4] hover:text-ink-900',
                 )}
               >
                 세트 {c.case_id}
                 {done ? (
-                  <CheckCircle2 className={cn('h-3.5 w-3.5', active ? 'text-[#fbf8f1]' : 'text-teal-700')} aria-hidden />
+                  <CheckCircle2 className={cn('h-3.5 w-3.5', active ? 'text-[#ffffff]' : 'text-teal-700')} aria-hidden />
                 ) : (
-                  <span className={cn('h-1.5 w-1.5 rounded-[1px]', active ? 'bg-[#fbf8f1]' : 'border border-[#9d9181] bg-transparent')} />
+                  <span className={cn('h-1.5 w-1.5 rounded-[1px]', active ? 'bg-[#ffffff]' : 'border border-[#9aa1ad] bg-transparent')} />
                 )}
               </button>
             );
@@ -1021,7 +1021,7 @@ export function HealthScreen({ experiments }: HealthScreenProps) {
           onSubmit={submitBlindGuess}
         />
 
-        <div className="mt-4 rounded-[2px] border border-[#d5cbbb] bg-[#f7f3ec] p-4">
+        <div className="mt-4 rounded-lg border border-[#e8eaef] bg-[#f7f8fa] p-4">
           <p className="mb-1.5 text-xs font-bold text-slate-700">블라인드 검증의 한계</p>
           <ul className="space-y-1 text-[11px] leading-5 text-slate-500">
             {blind.limitations.map((item) => (
